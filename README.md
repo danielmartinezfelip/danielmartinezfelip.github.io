@@ -16,9 +16,10 @@ manager: what is in the repository is what is served.
 | `teaching.html` | Teaching experience |
 | `curriculum_vitae.html` | CV (embedded PDF) |
 | `404.html` | Not-found page |
-| `styles.css` | All shared styling, including dark mode and print |
+| `styles.css` | All styling ("Lab Notebook" design), including dark mode and print |
+| `styles-classic.css` | The previous design, kept complete so you can switch back |
 | `site.js` | All shared behaviour (see below) |
-| `fonts/` | Self-hosted Inter (variable, latin + latin-ext) |
+| `fonts/` | Self-hosted IBM Plex Sans/Mono (current design) and Inter (classic design) |
 | `vendor/leaflet/` | Self-hosted Leaflet 1.9.4 for the conference map |
 | `scripts/` | Validation scripts run by CI |
 | `og-card.jpg` | 1200×630 social preview card |
@@ -38,6 +39,21 @@ CI will flag the mismatch.
 The home page's job-market-paper card is populated from `research.html` at
 runtime, so the paper's title, authors and status only need editing in one
 place.
+
+## Switching design
+
+All styling lives in one file, `styles.css`; no page has its own `<style>`
+block. The previous design is saved in full as `styles-classic.css`. To go
+back to it, swap the two files:
+
+```bash
+git mv styles.css styles-notebook.css
+git mv styles-classic.css styles.css
+```
+
+Commit and push, and the whole site uses the classic look again. Swap them
+back the same way to return to the notebook. If you add styles for new
+content, add them to both files so either design stays complete.
 
 ## Running locally
 
