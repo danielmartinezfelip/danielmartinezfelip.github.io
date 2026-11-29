@@ -22,208 +22,6 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
     <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
-    <style>
-        /* ── Timeline ─────────────────────────────────────────── */
-        .timeline {
-            list-style: none;
-            padding: 0;
-            margin: 8px 0 0;
-            position: relative;
-        }
-
-        /*
-         * Vertical line: CSS Grid gives exact track widths regardless of
-         * box-sizing. Tracks: 40px (year) | 20px (dot zone) | 1fr (content)
-         * Line center = 40 + 10 = 50px from left edge; adjusted to 45px.
-         */
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 49px;
-            top: 9px;
-            bottom: 9px;
-            width: 2px;
-            background: var(--border);
-            border-radius: 1px;
-        }
-
-        .tl-entry {
-            display: grid;
-            grid-template-columns: 40px 20px 1fr;
-            padding-bottom: 28px;
-        }
-        .tl-entry:last-child { padding-bottom: 0; }
-
-        /* Year label */
-        .tl-year {
-            grid-column: 1;
-            text-align: right;
-            padding-right: 6px;
-            font-size: 0.75em;
-            font-weight: 700;
-            color: var(--accent);
-            padding-top: 3px;
-            line-height: 1;
-        }
-
-        /* Dot — centered inside its 20px grid track */
-        .tl-dot-col {
-            grid-column: 2;
-            display: flex;
-            justify-content: center;
-            padding-top: 4px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .tl-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--accent);
-            flex-shrink: 0;
-        }
-
-        .tl-dot.attended {
-            background: var(--surface);
-            border: 2px solid var(--muted);
-        }
-
-        .tl-dot.upcoming {
-            background: var(--surface);
-            border: 2px dashed var(--accent);
-        }
-
-        .tl-tag {
-            display: inline-block;
-            font-size: 0.72em;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-top: 3px;
-        }
-
-        /* Content */
-        .tl-content {
-            grid-column: 3;
-            padding-left: 10px;
-            padding-top: 1px;
-        }
-
-        .tl-venue {
-            font-size: 0.91em;
-            font-weight: 600;
-            color: var(--text);
-            line-height: 1.4;
-        }
-
-        .tl-venue.attended {
-            font-weight: 400;
-            color: var(--muted);
-        }
-
-        .tl-meta {
-            font-size: 0.8em;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        /* ── Two-column layout ────────────────────────────────── */
-        .conf-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 36px;
-            align-items: start;
-        }
-
-        /* ── Map column ───────────────────────────────────────── */
-        .map-col {
-            position: sticky;
-            top: 110px;
-        }
-
-        #conf-map {
-            height: 460px;
-            border-radius: var(--radius-soft);
-            border: 1px solid var(--border);
-            background: var(--surface-alt);
-            /* Do NOT set overflow:hidden — Leaflet needs to overflow internally */
-        }
-
-        /* Shown only when Leaflet is unavailable, so the empty box explains itself */
-        #conf-map.map-unavailable {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 24px;
-            font-size: 0.86em;
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
-        /* Dark mode: invert+hue-rotate OSM tiles so they look dark naturally */
-        [data-theme="dark"] #conf-map .leaflet-tile-pane {
-            filter: invert(100%) hue-rotate(180deg) saturate(0.75) brightness(0.88);
-        }
-
-        /* Leaflet popup styled to match site */
-        .leaflet-popup-content-wrapper {
-            border-radius: 10px !important;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.14) !important;
-            font-family: 'Inter', 'Aptos', 'Segoe UI', sans-serif !important;
-            border: 1px solid rgba(15, 23, 42, 0.08) !important;
-        }
-        .leaflet-popup-content {
-            margin: 12px 14px !important;
-            line-height: 1.5 !important;
-        }
-        .leaflet-popup-tip-container {
-            display: none;
-        }
-
-        /* Map legend */
-        .map-legend {
-            display: flex;
-            gap: 18px;
-            margin-top: 10px;
-            flex-wrap: wrap;
-        }
-
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.78em;
-            color: var(--muted);
-            font-weight: 500;
-        }
-
-        .legend-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        .legend-dot.presented { background: var(--accent); }
-        .legend-dot.upcoming  { background: var(--surface); border: 2px dashed var(--accent); }
-        .legend-dot.attended  { background: var(--surface); border: 2px solid var(--muted); }
-
-        /* Marker base class (no Leaflet default icon styling) */
-        .conf-map-marker { background: none; border: none; }
-
-        @media (max-width: 820px) {
-            .conf-layout {
-                grid-template-columns: 1fr;
-            }
-            .map-col {
-                position: static;
-                order: -1;
-            }
-            #conf-map { height: 300px; }
-        }
-    </style>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -397,14 +195,16 @@
 
         /* Custom SVG markers matching the timeline dots */
         function makeIcon(type) {
+            /* Colours come from the stylesheet's tokens, so markers follow
+               the active design and light/dark theme. */
             var cfg = {
-                presented: { fill: '#2563eb', stroke: '#1d4ed8', dash: '' },
-                upcoming:  { fill: 'none',    stroke: '#2563eb', dash: 'stroke-dasharray="3 2"' },
-                attended:  { fill: 'none',    stroke: '#9ca3af', dash: '' }
-            }[type] || { fill: '#2563eb', stroke: '#1d4ed8', dash: '' };
+                presented: { fill: 'var(--accent)', stroke: 'var(--accent-strong)', dash: '' },
+                upcoming:  { fill: 'none',          stroke: 'var(--accent)',        dash: 'stroke-dasharray="3 2"' },
+                attended:  { fill: 'none',          stroke: 'var(--muted)',         dash: '' }
+            }[type] || { fill: 'var(--accent)', stroke: 'var(--accent-strong)', dash: '' };
 
             var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">'
-                + '<circle cx="7" cy="7" r="5" fill="' + cfg.fill + '" stroke="' + cfg.stroke + '" stroke-width="2" ' + cfg.dash + '/>'
+                + '<circle cx="7" cy="7" r="5" style="fill:' + cfg.fill + ';stroke:' + cfg.stroke + '" stroke-width="2" ' + cfg.dash + '/>'
                 + '</svg>';
 
             return L.divIcon({
@@ -465,11 +265,11 @@
         var bounds = [];
 
         venues.forEach(function (v) {
-            var labelColor = v.type === 'attended' ? '#9ca3af' : '#2563eb';
+            var labelColor = v.type === 'attended' ? 'var(--muted)' : 'var(--accent)';
             var label = v.tag ? v.tag : (v.type === 'attended' ? 'Attended' : 'Presented');
             var html = '<div style="max-width:210px">'
                 + '<strong style="font-size:0.84em;line-height:1.4;display:block;margin-bottom:3px">' + v.title + '</strong>'
-                + '<span style="color:#6b7280;font-size:0.79em">' + v.meta + '</span><br>'
+                + '<span style="color:var(--muted);font-size:0.79em">' + v.meta + '</span><br>'
                 + '<span style="color:' + labelColor + ';font-size:0.74em;font-weight:700;text-transform:uppercase;letter-spacing:0.05em">' + label + '</span>'
                 + '</div>';
 
