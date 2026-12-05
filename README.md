@@ -16,10 +16,10 @@ manager: what is in the repository is what is served.
 | `teaching.html` | Teaching experience |
 | `curriculum_vitae.html` | CV (embedded PDF) |
 | `404.html` | Not-found page |
-| `styles.css` | All styling ("Sidebar Profile" design), including dark mode and print |
-| `styles-notebook.css`, `styles-classic.css` | Earlier designs, kept complete so you can switch back |
+| `styles.css` | All styling ("Exhibition" design), including dark mode and print |
+| `styles-sidebar.css`, `styles-notebook.css`, `styles-classic.css` | Earlier designs, kept complete so you can switch back |
 | `site.js` | All shared behaviour (see below) |
-| `fonts/` | Self-hosted Public Sans (sidebar), IBM Plex Sans/Mono (notebook) and Inter (classic) |
+| `fonts/` | Self-hosted Hanken Grotesk (exhibition), Public Sans (sidebar), IBM Plex Sans/Mono (notebook) and Inter (classic) |
 | `vendor/leaflet/` | Self-hosted Leaflet 1.9.4 for the conference map |
 | `scripts/` | Validation scripts run by CI |
 | `og-card.jpg` | 1200×630 social preview card |
@@ -48,26 +48,27 @@ place.
 ## Switching design
 
 All styling lives in one file, `styles.css`; no page has its own `<style>`
-block. Three complete designs are kept in the repository:
+block. Four complete designs are kept in the repository:
 
 | File | Design |
 |---|---|
-| `styles.css` | **Sidebar Profile** (live): green sidebar with photo, menu and contacts |
+| `styles.css` | **Exhibition** (live): gallery wall, framed photo and map, papers as museum labels |
+| `styles-sidebar.css` | Sidebar Profile: green sidebar with photo, menu and contacts |
 | `styles-notebook.css` | Lab Notebook: graph paper, ruled sheets, IBM Plex |
 | `styles-classic.css` | The original design: white cards, Inter |
 
 To use a different design, swap it into `styles.css`. For example, to
-switch to the notebook:
+switch to the sidebar design:
 
 ```bash
-git mv styles.css styles-sidebar.css
-git mv styles-notebook.css styles.css
+git mv styles.css styles-exhibition.css
+git mv styles-sidebar.css styles.css
 ```
 
 Commit and push, and the whole site uses that design. The header on every
 page includes the sidebar's photo, role line and contact links; the other
-two designs hide them, so no HTML needs to change when you switch. If you add
-styles for new content, add them to all three files so each design stays
+designs hide them, so no HTML needs to change when you switch. If you add
+styles for new content, add them to every design file so each stays
 complete.
 
 ## Running locally
