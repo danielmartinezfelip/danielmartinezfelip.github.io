@@ -27,12 +27,18 @@ SITE = "https://danielmartinezfelip.github.io"
 # the sitemap/canonical checks — it is noindex and not a crawlable URL.
 PAGES = [
     "index.html",
-    "research.html",
-    "conferences.html",
-    "teaching.html",
     "curriculum_vitae.html",
 ]
 ALL_HTML = PAGES + ["404.html"]
+
+# The site is one page (index.html). The old section pages stay as tiny
+# redirects so existing links still land in the right section; each must
+# point at a section that exists on index.html.
+REDIRECTS = {
+    "research.html": "research",
+    "conferences.html": "conferences",
+    "teaching.html": "teaching",
+}
 
 VOID = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
@@ -126,9 +132,15 @@ def check_internal_links() -> None:
                 if anchor and anchor not in ids:
                     fail("links", f"{page}: '{href}' points at no element on the page")
                 continue
-            target = (ROOT / href.lstrip("/")).resolve()
+            path, _, anchor = href.partition("#")
+            target = (ROOT / path.lstrip("/")).resolve()
             if not target.exists():
                 fail("links", f"{page}: href '{href}' does not exist on disk")
+            elif anchor and target.suffix == ".html":
+                t = TagBalance()
+                t.feed(target.read_text(encoding="utf-8"))
+                if anchor not in t.ids:
+                    fail("links", f"{page}: '{href}' points at no element in {path}")
 
         for src in p.srcs:
             if src.startswith(("http://", "https://", "data:")):
@@ -272,7 +284,7 @@ def check_no_cdn_dependencies() -> None:
     """Fonts and Leaflet are vendored; a CDN reference means one crept back."""
     banned = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "unpkg.com",
               "fonts.googleapis.com", "fonts.gstatic.com"]
-    for path in ALL_HTML + ["styles.css", "site.js"]:
+    for path in ALL_HTML + list(REDIRECTS) + ["styles.css", "site.js"]:
         s = strip_comments(read(path), path)
         for host in banned:
             if host in s:
@@ -307,6 +319,25 @@ def check_accessibility_basics() -> None:
                 fail("a11y", f"{page}: <img> without alt attribute: {img[:60]}")
 
 
+def check_redirects() -> None:
+    p = TagBalance()
+    p.feed(read("index.html"))
+    ids = set(p.ids)
+    for page, anchor in REDIRECTS.items():
+        if not (ROOT / page).exists():
+            fail("redirects", f"{page}: missing (old links would 404)")
+            continue
+        s = read(page)
+        if anchor not in ids:
+            fail("redirects", f"{page}: index.html has no id=\"{anchor}\"")
+        if f'content="0; url=index.html#{anchor}"' not in s:
+            fail("redirects", f"{page}: meta refresh should go to index.html#{anchor}")
+        if f"location.replace('index.html#{anchor}')" not in s:
+            fail("redirects", f"{page}: script redirect should go to index.html#{anchor}")
+        if 'name="robots" content="noindex"' not in s:
+            fail("redirects", f"{page}: should be noindex")
+
+
 # --------------------------------------------------------------------------
 def main() -> int:
     for check in (
@@ -319,6 +350,7 @@ def main() -> int:
         check_no_cdn_dependencies,
         check_footer_date_single_source,
         check_accessibility_basics,
+        check_redirects,
     ):
         check()
 

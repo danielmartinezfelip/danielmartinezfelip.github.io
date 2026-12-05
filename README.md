@@ -8,18 +8,21 @@ manager: what is in the repository is what is served.
 
 ## Layout
 
+The site is **one page**: `index.html` holds About, Research,
+Conferences & Seminars and Teaching. A contents rail on the left keeps the
+photo, name, CV button and links in view and highlights the section being
+read; on phones it becomes a sticky strip of section names.
+
 | Path | Purpose |
 |---|---|
-| `index.html` | Home / about |
-| `research.html` | Publications, under review, work in progress, thesis |
-| `conferences.html` | Talks timeline + map |
-| `teaching.html` | Teaching experience |
-| `curriculum_vitae.html` | CV (embedded PDF) |
+| `index.html` | The whole site: about, research (publications, under review, work in progress, thesis), talks timeline + map, teaching |
+| `research.html`, `conferences.html`, `teaching.html` | Tiny redirects to the matching section of `index.html`, so old links and bookmarks still work |
+| `curriculum_vitae.html` | CV (embedded PDF); the CV button opens the same PDF as a pop-up |
 | `404.html` | Not-found page |
-| `styles.css` | All styling ("Man Page" design), including dark mode and print |
-| `styles-exhibition.css`, `styles-sidebar.css`, `styles-notebook.css`, `styles-classic.css` | Earlier designs, kept complete so you can switch back |
+| `styles.css` | All styling ("One page" layout: Newsreader + IBM Plex Sans), including dark mode and print |
+| `styles-manpage.css`, `styles-exhibition.css`, `styles-sidebar.css`, `styles-notebook.css`, `styles-classic.css` | Earlier designs, written for the previous multi-page layout |
 | `site.js` | All shared behaviour (see below) |
-| `fonts/` | Self-hosted IBM Plex Mono (man page, notebook), Hanken Grotesk (exhibition), Public Sans (sidebar), IBM Plex Sans (notebook) and Inter (classic) |
+| `fonts/` | Self-hosted Newsreader and IBM Plex Sans (live), plus the fonts of the earlier designs |
 | `vendor/leaflet/` | Self-hosted Leaflet 1.9.4 for the conference map |
 | `scripts/` | Validation scripts run by CI |
 | `og-card.jpg` | 1200×630 social preview card |
@@ -27,8 +30,8 @@ manager: what is in the repository is what is served.
 ### Shared code lives in `site.js`
 
 Theme toggle, the document modal (CV and thesis summary), abstract toggles,
-BibTeX cite buttons, the scroll-to-top button, the mobile menu, and the
-footer date are all defined once in `site.js` and apply to every page that
+BibTeX cite buttons, the scroll-to-top button, the contents-rail highlight,
+the mobile menu (CV and 404 pages), and the footer date are all defined once in `site.js` and apply to every page that
 loads it. Don't copy them back into individual pages.
 
 The footer's "last updated" text comes from a single `SITE_UPDATED` constant
@@ -41,36 +44,34 @@ A pull request that changes any page, stylesheet, script, image or font
 fails the `updated-date` check until `SITE_UPDATED` and the footer
 fallbacks say the current month.
 
-The home page's job-market-paper card is populated from `research.html` at
-runtime, so the paper's title, authors and status only need editing in one
-place.
-
-## Switching design
+## Layout and designs
 
 All styling lives in one file, `styles.css`; no page has its own `<style>`
-block. Five complete designs are kept in the repository:
+block.
+
+The previous **multi-page layout** (separate Home, Research, Conferences
+and Teaching pages) is saved in the git history: it is commit `4c4f2ad`, the
+last version before the one-page layout. To bring it back, restore those
+files from that commit:
+
+```bash
+git checkout 4c4f2ad -- index.html research.html conferences.html teaching.html \
+    curriculum_vitae.html 404.html styles.css site.js sitemap.xml scripts/validate_site.py
+```
+
+The earlier designs below were written for that multi-page layout. To use
+one, restore the multi-page layout first, then swap the design into
+`styles.css` (for example `git mv styles.css styles-onepage.css` and
+`git mv styles-sidebar.css styles.css`).
 
 | File | Design |
 |---|---|
-| `styles.css` | **Man Page** (live): the site set as a Unix manual page, IBM Plex Mono, menu as `[--options]` |
+| `styles.css` | **One page** (live): contents rail, Newsreader + IBM Plex Sans |
+| `styles-manpage.css` | Man Page: the site set as a Unix manual page, IBM Plex Mono |
 | `styles-exhibition.css` | Exhibition: gallery wall, framed photo and map, papers as museum labels |
 | `styles-sidebar.css` | Sidebar Profile: green sidebar with photo, menu and contacts |
 | `styles-notebook.css` | Lab Notebook: graph paper, ruled sheets, IBM Plex |
 | `styles-classic.css` | The original design: white cards, Inter |
-
-To use a different design, swap it into `styles.css`. For example, to
-switch to the sidebar design:
-
-```bash
-git mv styles.css styles-manpage.css
-git mv styles-sidebar.css styles.css
-```
-
-Commit and push, and the whole site uses that design. The header on every
-page includes the sidebar's photo, role line and contact links; the other
-designs hide them, so no HTML needs to change when you switch. If you add
-styles for new content, add them to every design file so each stays
-complete.
 
 ## Running locally
 
@@ -78,9 +79,7 @@ complete.
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. Opening the files directly with `file://`
-mostly works, but the home page's job-market card will not populate, because
-it fetches `research.html`.
+Then open <http://localhost:8000>.
 
 ## Checks
 
@@ -91,7 +90,9 @@ python3 scripts/check_links.py     # external links — needs network
 
 `validate_site.py` runs on every pull request and must pass. It checks HTML
 tag balance and duplicate ids, that internal links and in-page anchors
-resolve, canonical URLs, JSON-LD parses, the sitemap matches the real pages,
+resolve (including links to sections such as `index.html#research`),
+canonical URLs, JSON-LD parses, the sitemap matches the real pages, the old
+page addresses still redirect to existing sections,
 that no CDN dependency has crept back in, that the footer fallback date
 agrees with `site.js`, and that the declared `og:image` dimensions match the
 actual image file.
@@ -105,10 +106,11 @@ block a merge.
 
 ## Adding a publication
 
-Edit `research.html` only. Each entry is a `.paper-entry` block; copy an
-existing one. The `Cite` button reads its BibTeX from the button's `data-bib`
-attribute. Adding the `badge-jmp` badge marks an entry as the job market
-paper, which is what the home page card looks for.
+Edit the Research section of `index.html`. Each entry is a `.paper-entry`
+block inside the right sub-section (`#publications`, `#under-review`,
+`#work-in-progress`, `#phd-thesis`); copy an existing one. The `Cite` button
+reads its BibTeX from the button's `data-bib` attribute. The `badge-jmp`
+badge marks the job market paper.
 
 ## Custom domain
 

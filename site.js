@@ -6,10 +6,11 @@
      · Footer "last updated" stamp
      · Theme toggle
      · Document modal (CV, thesis summary, …)
-     · Abstract toggles          (research.html)
-     · BibTeX cite buttons       (research.html)
+     · Abstract toggles          (index.html, Research)
+     · BibTeX cite buttons       (index.html, Research)
      · Scroll-to-top button
-     · Mobile hamburger menu
+     · Contents rail highlight   (index.html)
+     · Mobile hamburger menu     (pages with a plain header nav)
    --------------------------------------------------------- */
 (function () {
     'use strict';
@@ -187,11 +188,51 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
+    /* ── Contents rail: highlight the section being read ───── */
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('nav.toc a[href^="#"]'));
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+        var byId = {};
+        tocLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+
+        var setCurrent = function (id) {
+            var link = byId[id];
+            if (!link) return;
+            /* A sub-section also marks its parent section ("Research"). */
+            var parentItem = link.parentElement.parentElement.closest('li');
+            var parentLink = parentItem ? parentItem.querySelector(':scope > a') : null;
+            tocLinks.forEach(function (a) {
+                var on = a === link || a === parentLink;
+                a.classList.toggle('is-current', on);
+                if (a === link) { a.setAttribute('aria-current', 'location'); }
+                else { a.removeAttribute('aria-current'); }
+            });
+            /* Keep the current item visible in the phone strip. */
+            var strip = link.closest('nav.toc > ul');
+            if (strip && strip.scrollWidth > strip.clientWidth) {
+                var target = parentLink || link;
+                strip.scrollTo({ left: target.offsetLeft - 16, behavior: 'smooth' });
+            }
+        };
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) setCurrent(entry.target.id);
+            });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+
+        Object.keys(byId).forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) observer.observe(el);
+        });
+    }
+
     /* ── Mobile hamburger menu ─────────────────────────────── */
     var header = document.querySelector('header');
     var nav = header ? header.querySelector('nav') : null;
 
-    if (header && nav) {
+    /* The one-page contents rail (nav.toc) stays visible on phones as a
+       sticky strip, so it gets no hamburger. */
+    if (header && nav && !nav.classList.contains('toc')) {
         nav.classList.add('nav-collapsible');
         nav.id = nav.id || 'site-nav';
 
