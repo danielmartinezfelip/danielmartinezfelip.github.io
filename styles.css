@@ -1,74 +1,92 @@
 /* ============================================================
    Shared styles — danielmartinezfelip.github.io
-   Design: "Man Page" — the site set as a Unix manual page: one
-   monospace typeface, bold upper-case section names (NAME, ABOUT ME,
-   PUBLICATIONS…) at the margin with the text indented beneath, links
-   underlined, the menu written as command options ([--research]),
-   and a running head and foot on every page.
-   Other complete designs are kept beside this one:
-     styles-exhibition.css ("Exhibition")
-     styles-sidebar.css    ("Sidebar Profile")
-     styles-notebook.css   ("Lab Notebook")
-     styles-classic.css    (the original design)
-   See README.md ("Switching design").
+   Layout: "One page". index.html holds the whole site (About,
+   Research, Conferences & Seminars, Teaching); a contents rail on the
+   left keeps the photo, name, CV button and links in view and
+   highlights the section being read. On phones the rail's contents
+   become a sticky strip at the top.
+   Newsreader for reading, IBM Plex Sans for interface text.
+
+   Earlier designs (styled for the previous multi-page layout) are
+   kept beside this file: styles-manpage.css, styles-exhibition.css,
+   styles-sidebar.css, styles-notebook.css, styles-classic.css.
+   See README.md ("Layout and designs").
    ============================================================ */
 
-/* IBM Plex Mono (400, 700, 400 italic), self-hosted — no third-party
-   font requests. SIL Open Font License, see fonts/IBM-Plex-OFL.txt.
+/* Newsreader (variable, optical size + weight) and IBM Plex Sans
+   (variable), self-hosted — no third-party font requests. SIL Open
+   Font License: fonts/Newsreader-OFL.txt, fonts/IBM-Plex-OFL.txt.
    latin-ext carries the accented characters (Martínez-Felip, Castellón). */
 @font-face {
-    font-family: 'IBM Plex Mono';
+    font-family: 'Newsreader';
     font-style: normal;
-    font-weight: 400;
+    font-weight: 200 800;
     font-display: swap;
-    src: url('fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+    src: url('fonts/newsreader-latin-opsz-normal.woff2') format('woff2-variations');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-    font-family: 'IBM Plex Mono';
+    font-family: 'Newsreader';
     font-style: normal;
-    font-weight: 400;
+    font-weight: 200 800;
     font-display: swap;
-    src: url('fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
+    src: url('fonts/newsreader-latin-ext-opsz-normal.woff2') format('woff2-variations');
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-    font-family: 'IBM Plex Mono';
-    font-style: normal;
-    font-weight: 700;
+    font-family: 'Newsreader';
+    font-style: italic;
+    font-weight: 200 800;
     font-display: swap;
-    src: url('fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2');
+    src: url('fonts/newsreader-latin-opsz-italic.woff2') format('woff2-variations');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-    font-family: 'IBM Plex Mono';
-    font-style: normal;
-    font-weight: 700;
+    font-family: 'Newsreader';
+    font-style: italic;
+    font-weight: 200 800;
     font-display: swap;
-    src: url('fonts/ibm-plex-mono-latin-ext-700-normal.woff2') format('woff2');
+    src: url('fonts/newsreader-latin-ext-opsz-italic.woff2') format('woff2-variations');
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-    font-family: 'IBM Plex Mono';
-    font-style: italic;
-    font-weight: 400;
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 100 700;
     font-display: swap;
-    src: url('fonts/ibm-plex-mono-latin-400-italic.woff2') format('woff2');
+    src: url('fonts/ibm-plex-sans-latin-wght-normal.woff2') format('woff2-variations');
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-    font-family: 'IBM Plex Mono';
-    font-style: italic;
-    font-weight: 400;
+    font-family: 'IBM Plex Sans';
+    font-style: normal;
+    font-weight: 100 700;
     font-display: swap;
-    src: url('fonts/ibm-plex-mono-latin-ext-400-italic.woff2') format('woff2');
+    src: url('fonts/ibm-plex-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-style: italic;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url('fonts/ibm-plex-sans-latin-wght-italic.woff2') format('woff2-variations');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'IBM Plex Sans';
+    font-style: italic;
+    font-weight: 100 700;
+    font-display: swap;
+    src: url('fonts/ibm-plex-sans-latin-ext-wght-italic.woff2') format('woff2-variations');
     unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* --- Variables -------------------------------------------- */
 :root {
     color-scheme: light dark;
-    --font-sans: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+    --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
     --background: #f1f1ef;
     --surface: #ffffff;
@@ -1804,300 +1822,332 @@ body.page-cv {
 }
 
 /* ============================================================
-   Man Page layer
-   No cards, shadows or rounded corners. Section names sit bold and
-   upper-case at the left margin; everything else is indented beneath
-   them. Links and buttons are underlined text; badges are boxed flags;
-   the job market paper's flag is the one inverted mark.
+   One page layer
    ============================================================ */
 
 :root {
-    --background: #fbfbf7;
-    --surface: #fbfbf7;
-    --surface-alt: #f0f0ea;
-    --text: #1b1b1b;
-    --muted: #5e5e58;
-    --accent: #1b1b1b;
-    --accent-strong: #000000;
-    --link: #1b1b1b;
+    --background: #fdfcf9;
+    --surface: #fdfcf9;
+    --surface-alt: #f3f1ec;
+    --text: #1c1d21;
+    --muted: #5f6169;
+    --accent: #a3361f;
+    --accent-strong: #7f2915;
+    --link: #1c1d21;
     --ok: #2f6b45;
-    --rule: #1b1b1b;
-    --border: rgba(27, 27, 27, 0.18);
+    --rule: #1c1d21;
+    --border: #e3e1dc;
     --shadow: none;
     --shadow-hover: none;
     --radius: 0;
     --radius-soft: 0;
-    --indent: 7ch;
+    --rail: 250px;
 }
 
-/* Dark: a terminal reading the same page. */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --background: #121411;
-        --surface: #121411;
-        --surface-alt: #1b1e1a;
-        --text: #dcdfd3;
-        --muted: #9a9e92;
-        --accent: #dcdfd3;
-        --accent-strong: #ffffff;
-        --link: #dcdfd3;
+        --background: #17181b;
+        --surface: #17181b;
+        --surface-alt: #222327;
+        --text: #e9e7e2;
+        --muted: #a4a59f;
+        --accent: #e8866b;
+        --accent-strong: #f3a48d;
+        --link: #e9e7e2;
         --ok: #8fcf9f;
-        --rule: #dcdfd3;
-        --border: rgba(220, 223, 211, 0.2);
+        --rule: #e9e7e2;
+        --border: #34353a;
     }
 }
 
 [data-theme="dark"] {
-    --background: #121411;
-    --surface: #121411;
-    --surface-alt: #1b1e1a;
-    --text: #dcdfd3;
-    --muted: #9a9e92;
-    --accent: #dcdfd3;
-    --accent-strong: #ffffff;
-    --link: #dcdfd3;
+    --background: #17181b;
+    --surface: #17181b;
+    --surface-alt: #222327;
+    --text: #e9e7e2;
+    --muted: #a4a59f;
+    --accent: #e8866b;
+    --accent-strong: #f3a48d;
+    --link: #e9e7e2;
     --ok: #8fcf9f;
-    --rule: #dcdfd3;
-    --border: rgba(220, 223, 211, 0.2);
+    --rule: #e9e7e2;
+    --border: #34353a;
 }
 
 body {
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
+    font-family: var(--font-serif);
+    font-size: 1.0625rem;
     font-weight: 400;
-    line-height: 1.65;
+    line-height: 1.6;
     letter-spacing: 0;
 }
 
-strong, b { font-weight: 700; }
-em, i { font-style: italic; }
+strong, b { font-weight: 600; }
+
+/* Links read as underlined text, never coloured buttons. */
+a,
+.content a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+a:hover,
+.content a:hover {
+    color: var(--text);
+    text-decoration-color: currentColor;
+}
 
 /* Sidebar-only header items belong to styles-sidebar.css. */
 .sidebar-photo,
 .sidebar-role,
 .sidebar-contact { display: none; }
 
-.container {
-    width: min(1000px, 92%);
-    padding: 0 0 40px;
+/* --- Layout: rail + reading column ------------------------- */
+.layout {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    max-width: 1180px;
+    margin: 0 auto;
+    min-height: 100vh;
 }
 
-/* --- Running head: NAME(1) on the left, the options on the right */
-header {
-    position: static;
-    padding: 22px 0 10px;
+/* --- The rail ---------------------------------------------- */
+header.rail {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    display: block;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: 36px 24px 32px 28px;
     background: transparent;
     border: 0;
+    border-right: 1px solid var(--border);
     border-radius: 0;
     box-shadow: none;
-    gap: 6px 16px;
-}
-
-header.card:hover { box-shadow: none; }
-
-h1 {
+    box-sizing: border-box;
     font-family: var(--font-sans);
-    font-size: 1em;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: uppercase;
 }
 
-h1::after { content: '(1)'; font-weight: 400; }
+.rail-photo {
+    width: 128px;
+    height: 128px;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 50%;
+    display: block;
+    margin-bottom: 16px;
+}
 
-header h2 { display: none; }
-
-nav ul li { margin: 0 0 0 0.6ch; }
-
-nav ul li a {
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
+.rail h1 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    margin: 0;
     color: var(--text);
-    font-weight: 400;
-    text-transform: lowercase;
 }
 
-nav ul li a::before { content: '[--'; }
-nav ul li a::after { content: ']'; }
+.rail-role {
+    margin: 6px 0 0;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
 
-nav ul li a:hover,
-nav ul li a.nav-active {
+.rail-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.cv-button {
+    display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--text);
     color: var(--text);
-    background: transparent;
-    border-color: transparent;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+    font: 600 0.8rem/1.4 var(--font-sans);
+    letter-spacing: 0.04em;
+    text-decoration: none;
 }
 
-nav ul li a.nav-active { font-weight: 700; text-decoration-thickness: 2px; }
+.cv-button:hover {
+    background: var(--text);
+    color: var(--background);
+}
 
 .theme-toggle {
-    border: 1px solid var(--text);
+    border: 1px solid var(--border);
     border-radius: 0;
     background: transparent;
-}
-
-/* --- Page body --------------------------------------------- */
-.content {
-    margin-top: 0;
-    padding: 6px 0 0 var(--indent);
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.card:hover { box-shadow: none; }
-
-/* Section names: bold capitals at the margin. */
-h2,
-.section-heading h2 {
-    font-family: var(--font-sans);
-    font-size: 1em;
-    font-weight: 700;
-    line-height: 1.65;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
     color: var(--text);
-    margin: 26px 0 4px calc(-1 * var(--indent));
 }
 
-.profile-main > h2:first-child { margin-top: 10px; }
-
-.section-heading {
-    display: block;
-    border: 0;
+.rail-links {
+    list-style: none;
+    margin: 16px 0 0;
     padding: 0;
+    display: grid;
+    gap: 2px;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+/* Contents */
+nav.toc { margin: 28px 0 0; }
+
+nav.toc ul {
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: block;
 }
 
-.page-section { margin-top: 0; }
-.page-section:first-child .section-heading h2 { margin-top: 10px; }
+nav.toc li { margin: 0; }
 
-.content p { max-width: 80ch; }
-
-/* Links: ink, underlined. */
-.content a,
-.site-footer a {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-}
-
-.content a:hover,
-.site-footer a:hover {
-    color: var(--text);
-    text-decoration-thickness: 2px;
-}
-
-/* Sub-headings (years) sit half-way in. */
-.year-label {
-    margin: 16px 0 4px calc(-0.5 * var(--indent));
-    font-size: 1em;
-    font-weight: 700;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--text);
-}
-
-/* --- Papers and courses: option-style entries -------------- */
-.paper-entry,
-.paper-entry:last-child,
-.teaching-entry,
-.teaching-entry:last-child {
-    margin: 0;
-    padding: 12px 0 14px;
+nav.toc a {
+    display: block;
+    padding: 4px 0 4px 12px;
     border: 0;
+    border-left: 2px solid transparent;
     border-radius: 0;
     background: transparent;
+    color: var(--muted);
+    font: 500 0.88rem/1.4 var(--font-sans);
+    text-decoration: none;
+}
+
+nav.toc ul ul a {
+    padding-left: 24px;
+    font-size: 0.82rem;
+}
+
+nav.toc a:hover {
+    color: var(--text);
+    background: transparent;
+}
+
+nav.toc a.is-current {
+    color: var(--text);
+    border-left-color: var(--accent);
+}
+
+/* --- Reading column ---------------------------------------- */
+.one-page main {
+    padding: 40px 48px 32px;
+    min-width: 0;
+}
+
+.page-part {
+    padding: 8px 0 34px;
+    scroll-margin-top: 16px;
+}
+
+.page-part + .page-part {
+    border-top: 1px solid var(--border);
+    padding-top: 34px;
+}
+
+.subsection { scroll-margin-top: 16px; }
+
+.one-page main h2,
+.one-page main h3 {
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 16px;
+}
+
+.one-page main h2 { color: var(--text); font-size: 0.8rem; }
+
+.one-page main .subsection h3 { margin-top: 26px; }
+.one-page main .subsection:first-of-type h3 { margin-top: 0; }
+
+.one-page main p { max-width: 68ch; }
+
+.quick-facts {
+    margin: 0 0 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     box-shadow: none;
-    font-size: 1em;
+    font: 400 0.9rem/1.6 var(--font-sans);
+}
+
+.quick-facts ul { list-style: none; margin: 0; padding: 0; }
+.quick-facts strong { font-weight: 600; color: var(--text); }
+
+/* --- Papers ------------------------------------------------ */
+.paper-entry,
+.paper-entry:last-child {
+    margin: 0 0 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 .paper-entry > p { margin: 0; }
 
-.paper-title,
-.course-title {
+.paper-title {
     display: block;
-    font-size: 1em;
-    font-weight: 700;
-    line-height: 1.5;
+    font-size: 1.04em;
+    font-weight: 600;
+    line-height: 1.35;
 }
 
-.paper-authors,
-.course-meta {
+.paper-authors {
     display: block;
     font-style: normal;
     color: var(--muted);
+    font-size: 0.95em;
 }
 
-/* Everything under a title is indented again, like an option's text. */
-.paper-entry > .paper-meta,
-.paper-entry > .paper-pipeline,
-.paper-entry > .paper-actions,
-.paper-entry > .abstract-body,
-.paper-entry > .paper-keywords,
-.paper-entry > p > .paper-authors,
-.teaching-entry > .course-meta,
-.teaching-entry > .course-responsibilities {
-    margin-left: 4ch;
-}
-
-.paper-meta { margin-top: 2px; color: var(--muted); }
+.paper-meta { margin-top: 0; font-size: 0.93em; }
 .paper-meta-item,
-.paper-status { display: block; font-style: normal; color: var(--muted); }
-.paper-meta-item::before { content: none; }
-.paper-status em { font-style: italic; }
+.paper-status { color: var(--muted); font-weight: 400; }
 
-.course-responsibilities { margin-top: 4px; }
-
-/* Badges: small boxed flags; the JMP flag is inverted. */
-.paper-badges { gap: 1ch; margin-bottom: 4px; }
+.paper-badges { gap: 10px; margin-bottom: 4px; }
 
 .badge,
 .badge-jmp,
 .badge-oa,
 .badge-forthcoming {
-    padding: 0 6px;
-    border: 1px solid var(--text);
+    padding: 0;
+    border: 0;
     border-radius: 0;
     background: transparent;
-    color: var(--text);
-    font-size: 0.78em;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: lowercase;
+    color: var(--muted);
+    font: 600 0.66rem/1.6 var(--font-sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-.badge-jmp {
-    background: var(--text);
-    color: var(--background);
-    font-weight: 700;
-}
+.badge-jmp { color: var(--accent); }
 
-/* Buttons become bracketed, underlined words. */
-.paper-actions { gap: 4px 2ch; margin-top: 6px; }
+.paper-actions { gap: 4px 16px; margin-top: 8px; }
 
 .preprint-button,
 .replication-button,
 .abstract-toggle,
 .cite-btn,
-.jmp-card-actions a,
 .notfound-links a {
     padding: 0;
     border: 0;
     border-radius: 0;
     background: transparent;
     color: var(--text);
-    font-family: var(--font-sans);
-    font-size: 0.9em;
-    font-weight: 400;
+    font: 500 0.8rem/1.6 var(--font-sans);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     text-underline-offset: 3px;
 }
 
@@ -2105,280 +2155,254 @@ h2,
 .replication-button:hover,
 .abstract-toggle:hover,
 .cite-btn:hover,
-.jmp-card-actions a:hover,
 .notfound-links a:hover,
 .notfound-links a.primary {
     background: transparent;
     border-color: transparent;
     color: var(--text);
-    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
 }
 
-.cite-btn.copied {
-    background: transparent;
+.cite-btn.copied { background: transparent; border: 0; color: var(--ok); }
+
+.abstract-body {
+    margin-top: 10px;
+    padding: 12px 16px;
     border: 0;
-    color: var(--ok);
+    border-radius: 0;
+    background: var(--surface-alt);
+    font-size: 0.95em;
+    max-width: 72ch;
 }
 
-/* Keywords: a comma-separated list, as in a man page's SEE ALSO. */
-.paper-keywords { gap: 0 1ch; margin-top: 6px; }
+.paper-keywords { gap: 0; margin-top: 8px; }
 
 .keyword-tag {
     padding: 0;
     border: 0;
     border-radius: 0;
     background: transparent;
-    font-size: 0.88em;
     color: var(--muted);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    font: 400 0.78rem/1.6 var(--font-sans);
 }
 
-.keyword-tag:not(:last-child)::after {
-    content: ',';
-    display: inline-block;
-    text-decoration: none;
-}
-
-.abstract-body,
-.statement-card {
-    border: 0;
-    border-left: 2px solid var(--text);
-    border-radius: 0;
-    background: transparent;
-    padding-left: 2ch;
-}
+.keyword-tag:not(:last-child)::after { content: '\00a0·\00a0'; }
 
 .paper-pipeline { margin-top: 8px; }
+.pipeline-stage { border-radius: 0; font-family: var(--font-sans); }
 
-.pipeline-stage {
-    border-radius: 0;
-    font-family: var(--font-sans);
-}
+/* --- Conferences ------------------------------------------- */
+.conf-layout { gap: 32px; }
 
-.pipeline-stage.active {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--background);
-}
-
-.section-empty-note { padding-top: 0; }
-
-/* --- Home -------------------------------------------------- */
-.profile-layout {
-    flex-direction: row-reverse;
-    gap: 40px;
-}
-
-.profile-sidebar { flex: 0 0 170px; padding-top: 14px; }
-
-.profile-sidebar img {
-    box-sizing: border-box;
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: cover;
-    object-position: 50% 30%;
-    border: 1px solid var(--text);
-    border-radius: 0;
-    box-shadow: none;
-}
-
-.photo-caption {
-    margin-top: 6px;
-    text-align: center;
-    font-size: 0.8em;
-    line-height: 1.45;
-    color: var(--muted);
-}
-
-/* The contact links read as a SEE ALSO list: email(1), uji(5)… */
-.contact-icons {
-    display: block;
-    margin-top: 18px;
-    font-size: 0.9em;
-}
-
-.contact-icons::before {
-    content: 'SEE ALSO';
-    display: block;
-    font-weight: 700;
-    margin-bottom: 2px;
-}
-
-.contact-link {
-    display: block;
-    color: var(--text) !important;
-    text-transform: lowercase;
-}
-
-.contact-link svg { display: none; }
-.contact-link span { text-decoration: underline; text-underline-offset: 3px; }
-.contact-link span::after { display: inline-block; text-decoration: none; }
-.contact-link:nth-child(1) span::after { content: '(1)'; }
-.contact-link:nth-child(2) span::after { content: '(5)'; }
-.contact-link:nth-child(3) span::after,
-.contact-link:nth-child(4) span::after { content: '(7)'; }
-.contact-link:hover { text-decoration: none; }
-.contact-link:hover span { text-decoration-thickness: 2px; }
-
-.quick-facts {
-    margin: 0 0 12px;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-.quick-facts ul { margin: 0; padding: 0; }
-.quick-facts strong { color: var(--text); }
-
-.jmp-card {
-    margin: 14px 0 18px;
-    padding: 12px 2ch 14px;
-    border: 1px solid var(--text);
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-}
-
-.jmp-card:hover { border-color: var(--text); box-shadow: none; }
-
-.jmp-card-labels { gap: 1ch; }
-
-.jmp-card-label,
-.jmp-card-label-oa {
-    padding: 0 6px;
-    border: 1px solid var(--text);
-    border-radius: 0;
-    background: transparent;
-    color: var(--text);
-    font-size: 0.78em;
-    font-weight: 400;
-    letter-spacing: 0;
-    text-transform: lowercase;
-}
-
-.jmp-card-labels .jmp-card-label:first-child {
-    background: var(--text);
-    color: var(--background);
-    font-weight: 700;
-}
-
-.oa-label { color: var(--muted); font-weight: 400; letter-spacing: 0; }
-
-.jmp-card-title { font-size: 1em; font-weight: 700; }
-.jmp-card-authors,
-.jmp-card-status { color: var(--muted); }
-
-.jmp-card-actions a.primary {
-    background: transparent;
-    border: 0;
-    color: var(--text);
-}
-
-/* --- Conferences: a HISTORY list --------------------------- */
 .timeline::before,
 .tl-dot-col { display: none; }
 
 .tl-entry {
-    grid-template-columns: 6ch minmax(0, 1fr);
-    padding-bottom: 12px;
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding-bottom: 14px;
 }
 
 .tl-year {
     text-align: left;
-    padding: 0;
-    font-size: 1em;
-    font-weight: 700;
-    color: var(--text);
+    padding: 2px 0 0;
+    font: 600 0.8rem/1.6 var(--font-sans);
+    color: var(--muted);
 }
 
 .tl-content { grid-column: 2; padding: 0; }
 .tl-venue { font-weight: 400; }
 .tl-venue.attended { font-style: italic; }
-.tl-meta { color: var(--muted); }
-.tl-tag { color: var(--text); font-weight: 700; }
+.tl-meta { color: var(--muted); font-size: 0.9em; }
 
 .map-col { top: 24px; }
 
 #conf-map {
-    border: 1px solid var(--text);
+    border: 1px solid var(--border);
     border-radius: 0;
     box-shadow: none;
 }
 
-/* --- CV page ----------------------------------------------- */
-.page-cv .content { padding-left: 0; }
+.map-legend { font-family: var(--font-sans); }
 
-.page-cv .pdf-container iframe {
-    border: 1px solid var(--text);
-    border-radius: 0;
+/* --- Teaching ---------------------------------------------- */
+.teaching-entry,
+.teaching-entry:last-child {
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     box-shadow: none;
 }
 
+.course-title { display: block; font-weight: 600; font-size: 1.04em; }
+.course-meta { display: block; font-style: normal; color: var(--muted); font-size: 0.93em; }
+.course-responsibilities { margin: 4px 0 0; }
+
+/* --- Footer ------------------------------------------------ */
+.one-page .site-footer,
+.site-footer {
+    margin-top: 8px;
+    padding: 18px 0 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    font: 400 0.8rem/1.6 var(--font-sans);
+    color: var(--muted);
+}
+
+.footer-updated { opacity: 1; }
+
+/* --- Pop-up (CV, thesis summary) --------------------------- */
 .cv-modal,
 .cv-modal-header,
 .cv-modal-body iframe,
-.cv-close { border-radius: 0; box-shadow: none; }
+.cv-close { border-radius: 0; }
 
-/* --- Running foot ------------------------------------------ */
-.site-footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px 3ch;
-    margin-top: 40px;
-    padding: 10px 0 0;
+.cv-modal-title { font-family: var(--font-sans); }
+
+/* --- CV page and 404: a plain header line ------------------ */
+.container {
+    width: min(1100px, 92%);
+    padding: 0 0 40px;
+}
+
+.container > header {
+    position: static;
+    padding: 22px 0 14px;
     background: transparent;
     border: 0;
-    border-top: 1px dashed var(--border);
+    border-bottom: 1px solid var(--border);
     border-radius: 0;
     box-shadow: none;
-    font-size: 0.85em;
+    font-family: var(--font-sans);
+}
+
+.container > header h1 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.container > header h2 { display: none; }
+
+.container > header nav ul li a {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: var(--muted);
-    text-align: left;
+    font-weight: 500;
+    text-decoration: none;
 }
 
-.site-footer::after {
-    content: 'MARTÍNEZ-FELIP(1)';
+.container > header nav ul li a:hover,
+.container > header nav ul li a.nav-active {
+    color: var(--text);
+    background: transparent;
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
 
-.footer-links { gap: 0 2ch; }
-.footer-updated { opacity: 1; }
+.content {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    border-radius: 0;
+}
 
-/* --- 404 --------------------------------------------------- */
-.notfound-code { font-weight: 700; color: var(--text); letter-spacing: 0; }
+.page-cv .pdf-container iframe { border: 1px solid var(--border); border-radius: 0; }
 
-/* --- Phones ------------------------------------------------ */
-@media (max-width: 768px) {
-    :root { --indent: 3ch; }
-    body { font-size: 0.9rem; }
-    header { padding: 14px 0 8px; }
-    .profile-layout { flex-direction: column; gap: 8px; }
-    .profile-sidebar { flex: none; width: 100%; padding-top: 0; display: flex; gap: 16px; align-items: flex-start; }
-    .profile-sidebar figure { flex: 0 0 120px; margin: 0; }
-    .contact-icons { margin-top: 0; }
-    .paper-entry > .paper-meta,
-    .paper-entry > .paper-pipeline,
-    .paper-entry > .paper-actions,
-    .paper-entry > .abstract-body,
-    .paper-entry > .paper-keywords,
-    .paper-entry > p > .paper-authors,
-    .teaching-entry > .course-meta,
-    .teaching-entry > .course-responsibilities { margin-left: 2ch; }
-    .paper-entry > .paper-pipeline { margin-left: 0; }
-    .tl-entry { grid-template-columns: 1fr; }
+.notfound-code { font-family: var(--font-serif); color: var(--text); }
+
+/* --- Phones and narrow screens ----------------------------- */
+@media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+
+    /* The rail's parts become ordinary blocks; the contents become a
+       strip that stays at the top while scrolling. */
+    header.rail { display: contents; }
+
+    /* Everything sits in the one column; photo and name share row 1. */
+    .rail-photo,
+    .rail-id,
+    nav.toc,
+    .one-page main { grid-column: 1; }
+
+    .rail-photo {
+        grid-row: 1;
+        width: 96px;
+        height: 96px;
+        margin: 20px 0 0 16px;
+    }
+
+    .rail-id {
+        grid-row: 1;
+        margin: 20px 16px 0 128px;
+        font-family: var(--font-sans);
+    }
+
+    .rail-links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 10px; }
+    .rail-actions { margin-top: 12px; }
+
+    nav.toc {
+        grid-row: 2;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin: 18px 0 0;
+        background: var(--background);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+    }
+
+    nav.toc > ul {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding: 0 8px;
+    }
+
+    nav.toc > ul::-webkit-scrollbar { display: none; }
+    nav.toc ul ul { display: none; }
+
+    nav.toc a {
+        white-space: nowrap;
+        padding: 10px 8px;
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+    }
+
+    nav.toc a.is-current { border-bottom-color: var(--accent); }
+
+    .one-page main { grid-row: 3; padding: 24px 16px 28px; }
+    .page-part,
+    .subsection { scroll-margin-top: 56px; }
+
+    .tl-entry { grid-template-columns: minmax(0, 1fr); }
     .tl-year:empty { display: none; }
     .tl-content { grid-column: 1; }
+
+    .container > header { padding: 14px 0 10px; }
     nav.nav-collapsible ul li { margin: 0; }
-    nav.nav-collapsible ul li a { text-align: left; padding: 6px 0; }
-    .site-footer::after { content: none; }
+    nav.nav-collapsible ul li a { text-align: left; padding: 8px 0; }
 }
 
 /* --- Print ------------------------------------------------- */
 @media print {
-    .content { padding-left: 0; }
-    h2, .section-heading h2 { margin-left: 0; }
+    .layout { display: block; }
+    header.rail { position: static; border: 0; max-height: none; }
+    nav.toc, .rail-actions, .theme-toggle { display: none; }
 }
+
+/* Linked titles read in ink, like the rest of the text. */
+.paper-title a,
+.tl-venue a {
+    color: var(--text);
+}
+
+.paper-meta-item::before { content: none; }
+.course-responsibilities { color: var(--text); }
+
+.page-cv .site-footer { border: 0; border-top: 1px solid var(--border); border-radius: 0; }
