@@ -21,5 +21,5 @@ a new date.
 ## Other site conventions
 
 See `README.md`: shared behaviour lives in `site.js`, all styling in
-`styles.css` (alternative designs in `styles-sidebar.css`,
-`styles-notebook.css` and `styles-classic.css`), and `python3 scripts/validate_site.py` must pass.
+`styles.css` (alternative designs in `styles-exhibition.css`,
+`styles-sidebar.css`, `styles-notebook.css` and `styles-classic.css`), and `python3 scripts/validate_site.py` must pass.
