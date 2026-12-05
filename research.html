@@ -3,16 +3,520 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- The site is now a single page (index.html). This address is kept so
-         old links, bookmarks and search results still land in the right
-         section. -->
-    <title>Research - Daniel Martínez-Felip</title>
-    <meta name="robots" content="noindex">
-    <link rel="canonical" href="https://danielmartinezfelip.github.io/#research">
-    <meta http-equiv="refresh" content="0; url=index.html#research">
-    <script>location.replace('index.html#research');</script>
+    <title>Daniel Martínez-Felip - Research</title>
+    <meta name="description" content="Research by Daniel Martínez-Felip on social norms, cooperative behaviour, and behavioural economics. Working papers and publications.">
+    <meta property="og:title" content="Research — Daniel Martínez-Felip">
+    <meta property="og:description" content="Working papers and research on social norms, cooperative behaviour, and behavioural economics.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://danielmartinezfelip.github.io/research.html">
+    <meta property="og:image" content="https://danielmartinezfelip.github.io/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Daniel Martínez-Felip — PhD, University of Western Australia. Behavioural and experimental economics.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Research — Daniel Martínez-Felip">
+    <meta name="twitter:description" content="Working papers and research on social norms, cooperative behaviour, and behavioural economics.">
+    <meta name="twitter:image" content="https://danielmartinezfelip.github.io/og-card.jpg">
+    <link rel="canonical" href="https://danielmartinezfelip.github.io/research.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ScholarlyArticle",
+                "@id": "https://doi.org/10.1016/j.socec.2026.102559",
+                "headline": "How does experienced behaviour change normative expectations regarding socially beneficial actions?",
+                "name": "How does experienced behaviour change normative expectations regarding socially beneficial actions?",
+                "author": [
+                    { "@type": "Person", "name": "Daniel Martínez-Felip", "url": "https://danielmartinezfelip.github.io/" },
+                    { "@type": "Person", "name": "Steven G.M. Schilizzi" },
+                    { "@type": "Person", "name": "Chi Nguyen" }
+                ],
+                "datePublished": "2026",
+                "isPartOf": {
+                    "@type": "Periodical",
+                    "name": "Journal of Behavioral and Experimental Economics",
+                    "issn": "2214-8043"
+                },
+                "volumeNumber": "122",
+                "pagination": "102559",
+                "identifier": "https://doi.org/10.1016/j.socec.2026.102559",
+                "sameAs": "https://www.sciencedirect.com/science/article/pii/S2214804326000509",
+                "isAccessibleForFree": true,
+                "keywords": [
+                    "Social norms",
+                    "Normative expectations",
+                    "Normative change",
+                    "Laboratory experiments",
+                    "Collective action problems"
+                ]
+            },
+            {
+                "@type": "Thesis",
+                "@id": "https://doi.org/10.26182/nr7e-j345",
+                "name": "The interaction of non-financial incentives and normative expectations in the dynamics of cooperative behaviour",
+                "inSupportOf": "Doctor of Philosophy",
+                "author": {
+                    "@type": "Person",
+                    "name": "Daniel Martínez-Felip",
+                    "url": "https://danielmartinezfelip.github.io/"
+                },
+                "datePublished": "2026-07-27",
+                "publisher": {
+                    "@type": "CollegeOrUniversity",
+                    "name": "The University of Western Australia",
+                    "url": "https://www.uwa.edu.au/"
+                },
+                "identifier": "https://doi.org/10.26182/nr7e-j345",
+                "url": "https://research-repository.uwa.edu.au/en/publications/the-interaction-of-non-financial-incentives-and-normative-expecta/"
+            }
+        ]
+    }
+    </script>
+    <style>
+        /* --- Research section layout ---------------------------- */
+        .section-empty-note {
+            padding: 14px 0 4px;
+            font-size: 0.88em;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* --- Flat paper entries --------------------------------- */
+        .paper-entry {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .paper-entry:last-child {
+            border-bottom: none;
+            padding-bottom: 4px;
+        }
+        .paper-entry p {
+            margin: 0;
+        }
+
+        /* --- Badges --------------------------------------------- */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 8px;
+            border-radius: 99px;
+            font-size: 0.68em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .badge-jmp {
+            background: rgba(124, 58, 237, 0.08);
+            border: 1px solid rgba(124, 58, 237, 0.3);
+            color: #7c3aed;
+        }
+        .badge-oa {
+            background: rgba(217, 119, 6, 0.08);
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            color: #d97706;
+        }
+        .badge-forthcoming {
+            background: rgba(5, 150, 105, 0.08);
+            border: 1px solid rgba(5, 150, 105, 0.3);
+            color: #059669;
+        }
+
+        .paper-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 7px;
+        }
+
+        /* --- Paper content -------------------------------------- */
+        .paper-title {
+            font-size: 1.02em;
+            line-height: 1.4;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .paper-title a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .paper-title a:hover {
+            text-decoration: underline;
+        }
+        .paper-authors {
+            display: block;
+            margin-top: 3px;
+            color: var(--muted);
+            font-style: normal;
+            font-size: 0.88em;
+        }
+        .paper-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin-top: 5px;
+            font-size: 0.84em;
+        }
+        .paper-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--muted);
+        }
+        .paper-meta-item::before {
+            content: '·';
+            margin-right: 4px;
+        }
+        .paper-meta-item:first-child::before {
+            content: none;
+        }
+        .paper-status {
+            font-weight: 600;
+        }
+
+        /* --- Action buttons ------------------------------------- */
+        .paper-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+            align-items: center;
+        }
+        .preprint-button,
+        .replication-button {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            padding: 3px 11px;
+            color: var(--muted);
+            font-family: 'Inter', 'Aptos', 'Segoe UI', sans-serif;
+            font-size: 0.82em;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .preprint-button:hover,
+        .replication-button:hover {
+            color: var(--text);
+            border-color: var(--accent);
+            background-color: rgba(37, 99, 235, 0.06);
+            text-decoration: none;
+        }
+        .abstract-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            padding: 3px 11px;
+            color: var(--muted);
+            font-family: 'Inter', 'Aptos', 'Segoe UI', sans-serif;
+            font-size: 0.82em;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .abstract-toggle:hover {
+            color: var(--text);
+            border-color: var(--accent);
+            background-color: rgba(37, 99, 235, 0.06);
+        }
+        .abstract-toggle .toggle-icon {
+            font-size: 0.8em;
+            transition: transform 0.25s ease;
+            display: inline-block;
+        }
+        .abstract-toggle.open .toggle-icon {
+            transform: rotate(180deg);
+        }
+        .abstract-body {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 13px;
+            border-radius: 8px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            font-size: 0.88em;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .abstract-body.open {
+            display: block;
+            animation: fadeIn 0.2s ease-out both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .abstract-toggle .toggle-icon { transition: none; }
+        }
+
+        /* --- Keywords ------------------------------------------- */
+        .paper-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .keyword-tag {
+            font-size: 0.7em;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            font-family: inherit;
+        }
+    </style>
 </head>
 <body>
-    <p>This page has moved: <a href="index.html#research">Research</a>.</p>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="container">
+        <header class="card">
+            <div class="header-brand">
+                <h1>Daniel Martínez-Felip</h1>
+                <h2>Research</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="research.html" class="nav-active">Research</a></li>
+                    <li><a href="conferences.html">Conferences &amp; Seminars</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="curriculum_vitae.html" data-cv-trigger>CV</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+        </header>
+
+        <main class="content card" id="main-content">
+
+            <!-- ── Publications ─────────────────────────────────── -->
+            <div class="page-section">
+                <div class="section-heading">
+                    <h2>Publications</h2>
+                </div>
+
+                <div class="paper-entry">
+                    <div class="paper-badges">
+                        <span class="badge badge-forthcoming">Forthcoming</span>
+                    </div>
+                    <p>
+                        <strong class="paper-title">Norm heterogeneity and the emergence of cooperation: A spatial agent-based model of conditional cooperation</strong>
+                        <em class="paper-authors">with Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell</em>
+                    </p>
+                    <div class="paper-meta">
+                        <span class="paper-meta-item paper-status"><em>Journal of Artificial Societies and Social Simulation (JASSS)</em></span>
+                        <span class="paper-meta-item">Presented at <em>7th World Congress of Environmental and Resource Economists (WCERE 2026)</em></span>
+                    </div>
+                    <div class="paper-actions">
+                        <a class="preprint-button" href="https://doi.org/10.31235/osf.io/4tfvj_v1">Preprint</a>
+                        <a class="replication-button" href="https://osf.io/ptu9s" target="_blank" rel="noopener">Replication</a>
+                        <button class="abstract-toggle" data-abstract-toggle="abstract-3" type="button">
+                            Abstract <span class="toggle-icon">▾</span>
+                        </button>
+                        <button class="cite-btn" type="button" data-bib="@article{martinezfelip2026normheterogeneity,
+  title        = {Norm heterogeneity and the emergence of cooperation: {A} spatial agent-based model of conditional cooperation},
+  author       = {Mart{\'i}nez-Felip, Daniel and Schilizzi, Steven G.M. and Nguyen, Chi and Pannell, David J.},
+  journal      = {Journal of Artificial Societies and Social Simulation},
+  year         = {forthcoming},
+  note         = {Preprint available at https://doi.org/10.31235/osf.io/4tfvj\_v1}
+}">Cite</button>
+                    </div>
+                    <div class="abstract-body" id="abstract-3">
+                        The resolution of collective-action problems often depends on social norms and pressure to conform to group behaviour, yet individuals typically differ in how strongly they perceive and internalise these norms. While existing models of norm change and social tipping often assume homogeneous and static normative expectations, recent evidence suggests substantial heterogeneity in the perceived norm strength. We study how different compositions of such heterogeneity within a community shape the emergence and internalisation of cooperative behaviour. We develop a spatial agent-based model in which agents follow a conditional-cooperation norm but differ in norm strength, characterised as either tight or loose. Agents interact locally and update their cooperation thresholds endogenously through a combination of payoff-driven learning and social learning from experiencing group behaviour. Our results show that introducing a moderate share of loose-norm individuals into otherwise tight-dominated communities can facilitate the emergence of cooperative tipping points by enabling cooperation to seed and spread locally, even when agents place zero weight on social-relative-to-financial learning. However, whether cooperation becomes internalised and persists depends critically on the relative weight given to social and financial learning. A higher weight on social learning amplifies local behavioural feedbacks, sharpens tipping-point dynamics, and allows agents with tight social norms to internalise cooperation such that it can be sustained with fewer cooperating group members. Once cooperation spreads, conformity pressure stabilises cooperative behaviour among loose-social-norm agents. Taken together, our findings highlight the importance of community composition and norm-strength heterogeneity for collective-action dynamics, and show how heterogeneity in perceived norm strength can generate abrupt and persistent transitions in cooperative behaviour.
+                    </div>
+                    <div class="paper-keywords">
+                        <span class="keyword-tag">social norms</span>
+                        <span class="keyword-tag">conditional cooperation</span>
+                        <span class="keyword-tag">norm strength heterogeneity</span>
+                        <span class="keyword-tag">social tipping points</span>
+                        <span class="keyword-tag">spatial agent-based model</span>
+                    </div>
+                </div>
+
+                <div class="year-label">2026</div>
+
+                <div class="paper-entry">
+                    <div class="paper-badges">
+                        <span class="badge badge-jmp">Job Market Paper</span>
+                        <span class="badge badge-oa">Open Access</span>
+                    </div>
+                    <p>
+                        <strong class="paper-title"><a href="https://doi.org/10.1016/j.socec.2026.102559" target="_blank" rel="noopener">How does experienced behaviour change normative expectations regarding socially beneficial actions?</a></strong>
+                        <em class="paper-authors">with Steven G.M. Schilizzi and Chi Nguyen</em>
+                    </p>
+                    <div class="paper-meta">
+                        <span class="paper-meta-item paper-status"><em>Journal of Behavioral and Experimental Economics</em></span>
+                    </div>
+                    <div class="paper-actions">
+                        <a class="replication-button" href="https://osf.io/v4q9b/files/osfstorage" target="_blank" rel="noopener">Replication</a>
+                        <button class="abstract-toggle" data-abstract-toggle="abstract-1" type="button">
+                            Abstract <span class="toggle-icon">▾</span>
+                        </button>
+                        <button class="cite-btn" type="button" data-bib="@article{MARTINEZFELIP2026102559,
+title = {How does experienced behaviour change normative expectations regarding socially beneficial actions?},
+journal = {Journal of Behavioral and Experimental Economics},
+volume = {122},
+pages = {102559},
+year = {2026},
+issn = {2214-8043},
+doi = {https://doi.org/10.1016/j.socec.2026.102559},
+url = {https://www.sciencedirect.com/science/article/pii/S2214804326000509},
+author = {Daniel Martinez-Felip and Steven G.M. Schilizzi and Chi Nguyen},
+keywords = {Social norms, Normative expectations, Normative change, Laboratory experiments, Collective action problems},
+abstract = {Social norms, understood as shared expectations of appropriate behaviour, can help resolve collective action problems by making salient collectively beneficial equilibria. However, achieving long-lasting behaviour of this type remains challenging, partly because how different social contexts shape individuals’ normative expectations is not well understood. This study uses a controlled laboratory experiment to collect panel data on how individuals’ normative expectations regarding public good (PG) contributions evolve across two sequential social contexts. Using the Krupka and Weber’s (2013) method, we elicited expectations at three points: before a repeated PG game, after it, and after a subsequent PG game in which group members can convey a normative signal through a social exclusion mechanism. Participants first experienced declining contributions in the Baseline PG game, followed by higher contributions when the exclusion mechanism was introduced. After the initial decline, participants’ norm profiles in uncooperative scenarios clustered around lower contributions. Conversely, after experiencing higher contributions under the exclusion mechanism—which provided a cooperative normative signal—normative expectations shifted towards favouring greater contributions. This effect was strongest among participants who initially perceived loose norms. Our findings highlight heterogeneity in how norms are perceived and change, offering experimental evidence on the factors that drive beneficial normative change.}
+}">Cite</button>
+                    </div>
+                    <div class="abstract-body" id="abstract-1">
+                        Social norms, understood as shared expectations of appropriate behaviour, can help resolve collective action problems by making salient collectively beneficial equilibria. However, achieving long-lasting behaviour of this type remains challenging, partly because how different social contexts shape individuals' normative expectations is not well understood. This study uses a controlled laboratory experiment to collect panel data on how individuals' normative expectations regarding public good (PG) contributions evolve across two sequential social contexts. Using Krupka and Weber's (2013) method, we elicited expectations at three points: before a repeated PG game, after it, and after a subsequent PG game in which group members can convey a normative signal through a social exclusion mechanism. Participants first experienced declining contributions in the Baseline PG game, followed by higher contributions when the exclusion mechanism was introduced. After the initial decline, participants' norm profiles in uncooperative scenarios clustered around lower contributions. Conversely, after experiencing higher contributions under the exclusion mechanism—which provided a cooperative normative signal—normative expectations shifted towards favouring greater contributions. This effect was strongest among participants who initially perceived loose norms. Our findings highlight heterogeneity in how norms are perceived and change, offering experimental evidence on the factors that drive beneficial normative change.
+                    </div>
+                    <div class="paper-keywords">
+                        <span class="keyword-tag">social norms</span>
+                        <span class="keyword-tag">normative expectations</span>
+                        <span class="keyword-tag">normative change</span>
+                        <span class="keyword-tag">laboratory experiments</span>
+                        <span class="keyword-tag">collective-action problems</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Under Review ──────────────────────────────────── -->
+            <div class="page-section">
+                <div class="section-heading">
+                    <h2>Under Review</h2>
+                </div>
+
+                <div class="paper-entry">
+                    <p>
+                        <strong class="paper-title">From disapproval to social exclusion: the endogenous formation of non-financial incentives for collectively beneficial behaviours</strong>
+                        <em class="paper-authors">with Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell</em>
+                    </p>
+                    <div class="paper-meta">
+                        <span class="paper-meta-item">Submitted 2026</span>
+                    </div>
+                    <div class="paper-pipeline">
+                        <div class="pipeline-step"><span class="pipeline-stage done">Draft</span></div>
+                        <div class="pipeline-connector"></div>
+                        <div class="pipeline-step"><span class="pipeline-stage done">Submitted</span></div>
+                        <div class="pipeline-connector"></div>
+                        <div class="pipeline-step"><span class="pipeline-stage active">Under Review</span></div>
+                        <div class="pipeline-connector"></div>
+                        <div class="pipeline-step"><span class="pipeline-stage">Accepted</span></div>
+                        <div class="pipeline-connector"></div>
+                        <div class="pipeline-step"><span class="pipeline-stage">Published</span></div>
+                    </div>
+                    <div class="paper-actions">
+                        <a class="preprint-button" href="https://doi.org/10.2139/ssrn.6865317">Preprint</a>
+                        <a class="replication-button" href="https://osf.io/v4q9b/files/osfstorage" target="_blank" rel="noopener">Replication</a>
+                        <button class="abstract-toggle" data-abstract-toggle="abstract-2" type="button">
+                            Abstract <span class="toggle-icon">▾</span>
+                        </button>
+                        <button class="cite-btn" type="button" data-bib="@misc{martinezfelip2026exclusion,
+  title        = {From disapproval to social exclusion: the endogenous formation of non-financial incentives for collectively beneficial behaviours},
+  author       = {Mart{\'i}nez-Felip, Daniel and Schilizzi, Steven G.M. and Nguyen, Chi and Pannell, David J.},
+  year         = {2026},
+  howpublished = {SocArXiv preprint},
+  doi          = {10.31235/osf.io/j7usg\_v1},
+  url          = {https://doi.org/10.31235/osf.io/j7usg\_v1}
+}">Cite</button>
+                    </div>
+                    <div class="abstract-body" id="abstract-2">
+                        In analysing potential policy responses to improve outcomes in collective-action problems, economists often focus on financial disincentives to reduce the expected gains from free-riding and thereby promote within-group cooperation. In this study, we investigate the potential for groups to develop non-financial disincentives to free riding, thereby promoting convergence towards collectively beneficial actions. Using a within-subjects laboratory experiment, participants play two multi-period public goods games sequentially: without and then with non-financial incentives activated by allowing for the endogenous formation of a social exclusion mechanism. Participants can choose to bear a personal cost to allow them to assign exclusion tickets to other participants whose contributions to the public good they judge negatively. The member(s) who accumulate the most tickets are excluded from a group activity that involves no monetary payoffs and is not linked to the main game. We show that the threat of exclusion, and later the experience of it, acts as a non-financial social disincentive to free ride. Lower contributors receive more exclusion tickets, and the presence of the exclusion mechanism reverses the typical decline in contributions. Moreover, experiencing exclusion strengthens the effectiveness of the subsequent exclusion threat. Willingness to incur personal costs to assign exclusion tickets increases over time. This pattern is mainly driven by normative expectations, particularly among individuals who perceive low tolerance for deviation as group contributions become more dispersed. In the absence of financial disincentives, these patterns show how non-financial incentives, shaped by more cooperative normative expectations, can foster group coordination and higher public-good contributions.
+                    </div>
+                    <div class="paper-keywords">
+                        <span class="keyword-tag">non-financial incentives</span>
+                        <span class="keyword-tag">social dilemmas</span>
+                        <span class="keyword-tag">public-goods game</span>
+                        <span class="keyword-tag">social exclusion</span>
+                        <span class="keyword-tag">laboratory experiments</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Work in Progress ──────────────────────────────── -->
+            <div class="page-section">
+                <div class="section-heading">
+                    <h2>Work in Progress</h2>
+                </div>
+
+                <div class="paper-entry">
+                    <p>
+                        <strong class="paper-title">Co-evolving networks and norms: How communities converge or polarise in collective action</strong>
+                    </p>
+                    <div class="paper-meta">
+                        <span class="paper-meta-item">In preparation</span>
+                    </div>
+                </div>
+
+                <div class="paper-entry">
+                    <p>
+                        <strong class="paper-title">How can endogenous solution mechanisms be effective for reducing harmful environmental impacts from inappropriate economic incentives?</strong>
+                        <em class="paper-authors">with Steven G.M. Schilizzi</em>
+                    </p>
+                    <div class="paper-meta">
+                        <span class="paper-meta-item">In preparation</span>
+                    </div>
+                </div>
+
+                <div class="paper-entry">
+                    <p>
+                        <strong class="paper-title">Economic experiments and agent-based models: beyond just complementarities</strong>
+                        <em class="paper-authors">with Steven G.M. Schilizzi and Chi Nguyen</em>
+                    </p>
+                    <div class="paper-meta">
+                        <span class="paper-meta-item">In preparation</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ── Thesis ────────────────────────────────────────── -->
+            <div class="page-section">
+                <div class="section-heading">
+                    <h2>PhD Thesis</h2>
+                </div>
+
+                <div class="paper-entry">
+                    <p>
+                        <strong class="paper-title"><a href="https://doi.org/10.26182/nr7e-j345" target="_blank" rel="noopener">The interaction of non-financial incentives and normative expectations in the dynamics of cooperative behaviour</a></strong>
+                        <em class="paper-authors">Doctoral Thesis · Centre for Environmental Economics and Policy, Department of Agriculture and Resource Economics, The University of Western Australia</em>
+                    </p>
+                    <div class="paper-meta">
+                        <span class="paper-meta-item paper-status">Doctor of Philosophy · Awarded 27 July 2026</span>
+                        <span class="paper-meta-item">Supervisors: Steven G.M. Schilizzi, Chi Nguyen, David J. Pannell, and Uwe Latacz-Lohmann (external)</span>
+                    </div>
+                    <div class="paper-actions">
+                        <a class="preprint-button" href="https://research-repository.uwa.edu.au/en/publications/the-interaction-of-non-financial-incentives-and-normative-expecta/" target="_blank" rel="noopener">UWA Repository</a>
+                        <button class="abstract-toggle" data-abstract-toggle="abstract-thesis" type="button">
+                            Abstract <span class="toggle-icon">▾</span>
+                        </button>
+                    </div>
+                    <div class="abstract-body" id="abstract-thesis">
+                        Communities face collective-action problems where free-riding undermines cooperation. This thesis asks how cooperation can emerge, stabilise, and self-sustain without financial incentives, focusing on normative expectations and non-financial social mechanisms. Combining laboratory experiments and agent-based modelling, it shows that normative expectations are not fixed but respond dynamically to experienced group behaviour. Non-financial incentives, activated through a social-exclusion mechanism, reverse declining contributions, with enforcement driven by cooperative normative expectations. Heterogeneity in perceived norm strength shapes how individuals update expectations and enforce norms, and can be key to triggering cooperative tipping points. Together, the findings show that non-financial incentives can sustain norm-consistent cooperation.
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="site-footer card">
+            <div class="footer-links">
+                <a href="mailto:martinezfelipd@gmail.com">Email</a>
+                <a href="https://scholar.google.com/citations?user=IZFSPNoAAAAJ&hl=en">Google Scholar</a>
+                <a href="https://orcid.org/0009-0000-6979-904X">ORCID</a>
+            </div>
+            <div>© 2026 Daniel Martínez-Felip · <span class="footer-updated">Updated December 2026</span></div>
+        </footer>
+    </div>
+
+    <script src="site.js"></script>
 </body>
 </html>

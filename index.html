@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daniel Martínez-Felip</title>
+    <title>Daniel Martínez-Felip - About</title>
     <meta name="description" content="Daniel Martínez-Felip — PhD, University of Western Australia (UWA). Research on behavioural economics, social norms, and cooperative behaviour.">
     <meta property="og:title" content="Daniel Martínez-Felip">
     <meta property="og:description" content="PhD, University of Western Australia (UWA). Research on behavioural economics, social norms, and cooperative behaviour.">
@@ -20,7 +20,6 @@
     <link rel="canonical" href="https://danielmartinezfelip.github.io/">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
     <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
     <script type="application/ld+json">
     {
@@ -61,426 +60,346 @@
         ]
     }
     </script>
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "ScholarlyArticle",
-                "@id": "https://doi.org/10.1016/j.socec.2026.102559",
-                "headline": "How does experienced behaviour change normative expectations regarding socially beneficial actions?",
-                "name": "How does experienced behaviour change normative expectations regarding socially beneficial actions?",
-                "author": [
-                    { "@type": "Person", "name": "Daniel Martínez-Felip", "url": "https://danielmartinezfelip.github.io/" },
-                    { "@type": "Person", "name": "Steven G.M. Schilizzi" },
-                    { "@type": "Person", "name": "Chi Nguyen" }
-                ],
-                "datePublished": "2026",
-                "isPartOf": {
-                    "@type": "Periodical",
-                    "name": "Journal of Behavioral and Experimental Economics",
-                    "issn": "2214-8043"
-                },
-                "volumeNumber": "122",
-                "pagination": "102559",
-                "identifier": "https://doi.org/10.1016/j.socec.2026.102559",
-                "sameAs": "https://www.sciencedirect.com/science/article/pii/S2214804326000509",
-                "isAccessibleForFree": true,
-                "keywords": [
-                    "Social norms",
-                    "Normative expectations",
-                    "Normative change",
-                    "Laboratory experiments",
-                    "Collective action problems"
-                ]
-            },
-            {
-                "@type": "Thesis",
-                "@id": "https://doi.org/10.26182/nr7e-j345",
-                "name": "The interaction of non-financial incentives and normative expectations in the dynamics of cooperative behaviour",
-                "inSupportOf": "Doctor of Philosophy",
-                "author": {
-                    "@type": "Person",
-                    "name": "Daniel Martínez-Felip",
-                    "url": "https://danielmartinezfelip.github.io/"
-                },
-                "datePublished": "2026-07-27",
-                "publisher": {
-                    "@type": "CollegeOrUniversity",
-                    "name": "The University of Western Australia",
-                    "url": "https://www.uwa.edu.au/"
-                },
-                "identifier": "https://doi.org/10.26182/nr7e-j345",
-                "url": "https://research-repository.uwa.edu.au/en/publications/the-interaction-of-non-financial-incentives-and-normative-expecta/"
-            }
-        ]
+<style>
+    /* --- Profile / sidebar ---------------------------------- */
+    .profile-photo {
+        margin: 0;
     }
-    </script>
+    .photo-caption {
+        margin-top: 8px;
+        font-size: 0.85em;
+        color: var(--muted);
+        text-align: center;
+    }
+    .contact-icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 10px;
+        justify-content: center;
+    }
+    .contact-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--muted) !important;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    .contact-link:hover {
+        color: var(--accent-strong) !important;
+    }
+    .contact-link svg {
+        margin-bottom: 4px;
+        height: 1em;
+        width: auto;
+    }
+    .contact-link span {
+        font-size: 0.75em;
+        text-align: center;
+        white-space: nowrap;
+    }
+    .sidebar h2:first-of-type {
+        margin-top: 24px;
+    }
+    /* --- Quick facts / current work ------------------------- */
+    .quick-facts {
+        margin: 12px 0 14px;
+        padding: 12px 14px;
+        border-radius: var(--radius-soft);
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        font-size: 0.9em;
+    }
+    .quick-facts ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 5px;
+        color: var(--muted);
+    }
+    .quick-facts strong {
+        color: var(--text);
+    }
+    .current-work-banner {
+        margin: 0 0 16px;
+        padding: 10px 14px;
+        border-radius: var(--radius-soft);
+        background: rgba(37, 99, 235, 0.04);
+        border: 1px solid rgba(37, 99, 235, 0.18);
+    }
+    .current-work-label {
+        font-size: 0.7em;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--accent);
+        margin-bottom: 4px;
+    }
+    .current-work-title {
+        margin: 0 0 3px;
+        font-weight: 600;
+        font-size: 0.92em;
+        color: var(--text);
+    }
+    .current-work-status {
+        margin: 0;
+        font-size: 0.83em;
+        color: var(--muted);
+    }
+    .sidebar-section {
+        margin-bottom: 16px;
+    }
+    .sidebar-section p {
+        margin: 6px 0;
+        line-height: 1.6;
+    }
+    /* --- JMP feature card ----------------------------------- */
+    .jmp-card {
+        margin: 14px 0 16px;
+        padding: 14px 16px;
+        border-radius: var(--radius-soft);
+        background: rgba(124, 58, 237, 0.04);
+        border: 1px solid rgba(124, 58, 237, 0.18);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .jmp-card:hover {
+        border-color: rgba(124, 58, 237, 0.3);
+        box-shadow: var(--shadow-hover);
+    }
+    .jmp-card-label {
+        font-size: 0.7em;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: #7c3aed;
+        margin-bottom: 6px;
+    }
+    .jmp-card-title {
+        font-weight: 700;
+        font-size: 0.97em;
+        color: var(--text);
+        margin: 0 0 4px;
+        line-height: 1.4;
+    }
+    .jmp-card-title a {
+        color: #7c3aed;
+        text-decoration: none;
+    }
+    .jmp-card-title a:hover {
+        text-decoration: underline;
+    }
+    .jmp-card-authors {
+        font-size: 0.84em;
+        color: var(--muted);
+        margin: 0 0 3px;
+        font-style: normal;
+    }
+    .jmp-card-status {
+        font-size: 0.84em;
+        color: var(--muted);
+        font-weight: 600;
+        margin: 0 0 10px;
+    }
+    .jmp-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+    }
+    .jmp-card-actions a {
+        font-size: 0.84em;
+        font-weight: 600;
+        padding: 3px 11px;
+        border-radius: 99px;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+    }
+    .jmp-card-actions a:hover {
+        color: var(--text);
+        border-color: var(--accent);
+        background-color: rgba(37, 99, 235, 0.06);
+        text-decoration: none;
+    }
+    .jmp-card-actions a.primary {
+        background: rgba(124, 58, 237, 0.08);
+        border-color: rgba(124, 58, 237, 0.3);
+        color: #7c3aed;
+    }
+    .jmp-card-actions a.primary:hover {
+        background: rgba(124, 58, 237, 0.12);
+        border-color: rgba(124, 58, 237, 0.4);
+    }
+    .oa-label {
+        color: #d97706;
+        font-weight: 600;
+    }
+    .jmp-card-labels {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 6px;
+    }
+    .jmp-card-labels .jmp-card-label {
+        margin-bottom: 0;
+    }
+    .jmp-card-label-oa {
+        color: #d97706;
+    }
+    /* --- News section (uncomment HTML below to activate) ----
+    .news-section {
+        margin-top: 28px;
+    }
+    .news-list {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0 0;
+        display: grid;
+        gap: 10px;
+    }
+    .news-list li {
+        display: flex;
+        gap: 14px;
+        align-items: baseline;
+        font-size: 0.93em;
+        line-height: 1.5;
+    }
+    .news-date {
+        flex-shrink: 0;
+        font-weight: 600;
+        color: var(--accent);
+        min-width: 70px;
+        font-size: 0.88em;
+    }
+    --------------------------------------------------------- */
+</style>
 </head>
-<body class="one-page">
+<body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="layout">
-        <header class="rail">
-            <img class="rail-photo" src="Daniel_MartinezFelip.jpg" alt="Daniel Martínez-Felip" width="616" height="426">
-            <div class="rail-id">
+    <div class="container">
+        <header class="card">
+            <div class="header-brand">
                 <h1>Daniel Martínez-Felip</h1>
-                <p class="rail-role">Behavioural and Experimental Economist<br>PhD, University of Western Australia (UWA)</p>
-                <div class="rail-actions">
-                    <a class="cv-button" href="curriculum_vitae.html" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1kkBXlPWw7fP7WqRtiiAlXHvcyDDM0kmU/preview" data-modal-title="Curriculum Vitae">CV</a>
-                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
-                </div>
-                <ul class="rail-links">
-                    <li><a href="mailto:martinezfelipd@gmail.com">Email</a></li>
-                    <li><a href="https://www.uji.es/institucional/estructura/personal?p_departamento=93&amp;p_profesor=557126">UJI</a></li>
-                    <li><a href="https://orcid.org/0009-0000-6979-904X">ORCID</a></li>
-                    <li><a href="https://scholar.google.com/citations?user=IZFSPNoAAAAJ&amp;hl=en">Google Scholar</a></li>
-                </ul>
             </div>
-            <nav class="toc" aria-label="Sections">
+            <nav>
                 <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#research">Research</a>
-                        <ul>
-                            <li><a href="#publications">Publications</a></li>
-                            <li><a href="#under-review">Under review</a></li>
-                            <li><a href="#work-in-progress">Work in progress</a></li>
-                            <li><a href="#phd-thesis">PhD thesis</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="#conferences">Conferences &amp; Seminars</a></li>
-                    <li><a href="#teaching">Teaching</a></li>
+                    <li><a href="index.html" class="nav-active">Home</a></li>
+                    <li><a href="research.html">Research</a></li>
+                    <li><a href="conferences.html">Conferences &amp; Seminars</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
+                    <li><a href="curriculum_vitae.html" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1kkBXlPWw7fP7WqRtiiAlXHvcyDDM0kmU/preview" data-modal-title="Curriculum Vitae">CV</a></li>
                 </ul>
             </nav>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
         </header>
-        <main id="main-content">
-            <section class="page-part" id="about" aria-labelledby="about-title">
-                <h2 id="about-title">About</h2>
-                <div class="quick-facts">
+        <main class="content card" id="main-content">
+            <div class="profile-layout">
+                <div class="profile-sidebar">
+                    <figure class="profile-photo">
+                        <img src="Daniel_MartinezFelip.jpg" alt="Daniel Martínez Felip">
+                        <figcaption class="photo-caption">PhD · University of Western Australia (UWA)</figcaption>
+                    </figure>
+
+                    <div class="contact-icons">
+                        <a href="mailto:martinezfelipd@gmail.com" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
+                                <path d="M2 6.2A2.2 2.2 0 0 1 4.2 4h15.6A2.2 2.2 0 0 1 22 6.2v.5l-9.51 5.33a1 1 0 0 1-.98 0L2 6.7v-.5zm0 2.79 9.03 5.06a2 2 0 0 0 1.94 0L22 8.99v8.81A2.2 2.2 0 0 1 19.8 20H4.2A2.2 2.2 0 0 1 2 17.8V8.99z"/>
+                            </svg>
+                            <span>Email</span>
+                        </a>
+                        <a href="https://www.uji.es/institucional/estructura/personal?p_departamento=93&amp;p_profesor=557126" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
+                                <path d="M12 3 1 8l11 5 9-4.09V15a1 1 0 0 0 2 0V8L12 3zM5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82l-6.16 2.8a2 2 0 0 1-1.68 0L5 13.18z"/>
+                            </svg>
+                            <span>UJI</span>
+                        </a>
+                        <a href="https://orcid.org/0009-0000-6979-904X" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
+                                <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947-.525 0-.946-.422-.946-.947 0-.516.421-.947.946-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.588-1.444 3.588-3.722 0-2.016-1.088-3.722-3.588-3.722h-2.297z"/>
+                            </svg>
+                            <span>ORCiD</span>
+                        </a>
+                        <a href="https://scholar.google.com/citations?user=IZFSPNoAAAAJ&hl=en" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
+                                <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+                            </svg>
+                            <span>Scholar</span>
+                        </a>
+                    </div>
+
+                    <!-- Resources section commented out
+                    <div class="sidebar-section">
+                        <h2>Resources</h2>
+                        <p><a href="https://www.otree.org/">oTree</a></p>
+                        <p><a href="https://cran.r-project.org/">R Project</a> & <a href="https://posit.co/">RStudio</a></p>
+                        <p><a href="https://www.latex-project.org/get/">LaTeX</a> & <a href="https://www.texstudio.org/">TeXstudio</a></p>
+                        <p><a href="https://www.zotero.org/">Zotero</a> & <a href="https://retorque.re/zotero-better-bibtex/">Better BibTeX</a></p>
+                        <p><a href="https://pandoc.org/">Pandoc</a></p>
+                    </div>
+                    -->
+                </div>
+                <div class="profile-main">
+                    <!--
+                    <div class="job-market-banner">
+                        <span class="job-market-dot" aria-hidden="true"></span>
+                        <span class="job-market-text"><strong>On the job market</strong> · Available for positions starting 2026. <a href="curriculum_vitae.html" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1kkBXlPWw7fP7WqRtiiAlXHvcyDDM0kmU/preview" data-modal-title="Curriculum Vitae">View CV</a></span>
+                    </div>
+                    -->
+                    <h2>About Me</h2>
+                    <div class="quick-facts card">
                         <ul>
                             <li><strong>Location:</strong> Castellón de la Plana, Spain</li>
-                            <li><strong>Research interests:</strong> Behavioural and experimental economics · Collective action · Social change · Norms · Institutions </li>
+                            <li><strong>Research interests:</strong> Behavioural and experimental economics · Collective action · Social change · Norms · Institutions <!-- · AI --></li>
                         </ul>
                     </div>
-                <p>I completed my PhD at the University of Western Australia (UWA), supervised by Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell. Using laboratory experiments and agent-based modelling, my PhD focused on studying the role of social norms and incentive mechanisms in shaping cooperative behaviour and collective action. My job market paper has been published in the <em>Journal of Behavioral and Experimental Economics</em>. My thesis is available online <a href="https://research-repository.uwa.edu.au/en/publications/the-interaction-of-non-financial-incentives-and-normative-expecta/" target="_blank" rel="noopener">here</a>; for a summary of the thesis and the main findings of each chapter, see <a href="https://drive.google.com/file/d/1JQnQrwjociHyd4RyVjcxcjJ1sLwfFOoq/view?usp=drivesdk" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1JQnQrwjociHyd4RyVjcxcjJ1sLwfFOoq/preview" data-modal-title="PhD Thesis Summary">this document</a>.</p>
-                <p>My research interests include the economics of behaviour and behavioural change, collective action, and social change. More specifically, my current work focuses on the modelling and experimental study of the interplay between actual behaviour and normative expectations in collective action problems: which norms emerge and under what conditions, how they are sustained or destabilised, and when prosocial norms can arise endogenously without continuous external enforcement. I am also particularly interested in the drivers of endogenous behavioural change, both prosocial and antisocial, and the social enforcement mechanisms behind such dynamics, including norm breakdown and polarisation.</p>
-            </section>
-            <section class="page-part" id="research" aria-labelledby="research-title">
-                <h2 id="research-title">Research</h2>
+                    <div class="jmp-card">
+                        <div class="jmp-card-labels">
+                            <div class="jmp-card-label">Job Market Paper</div>
+                            <div class="jmp-card-label jmp-card-label-oa">Open Access</div>
+                        </div>
+                        <p class="jmp-card-title"><a href="https://doi.org/10.1016/j.socec.2026.102559" target="_blank" rel="noopener">How does experienced behaviour change normative expectations regarding socially beneficial actions?</a></p>
+                        <p class="jmp-card-authors">with Steven G.M. Schilizzi and Chi Nguyen</p>
+                        <p class="jmp-card-status">Published · <em>Journal of Behavioral and Experimental Economics</em> · <span class="oa-label">Open Access</span></p>
+                        <div class="jmp-card-actions">
+                            <a href="research.html">All Research →</a>
+                        </div>
+                    </div>
 
-            <div class="subsection" id="publications">
-                <h3>Publications</h3>
+                    <!-- RESEARCH STATEMENT — remove comment tags to activate
+                    <div class="statement-card">
+                        <div class="statement-card-label">Research Statement</div>
+                        <p class="statement-excerpt">My research asks how normative expectations change — not just how they constrain behaviour, but when and why people update what they consider appropriate. I combine laboratory experiments and spatial agent-based models to identify the mechanisms behind cooperative tipping points and explore how institutional design can steer communities toward durable behavioural change.</p>
+                        <button class="statement-more-btn" type="button">Read full statement →</button>
+                        <div class="statement-full">
+                            A central claim in my research is that norms and behaviour are jointly determined: observed behaviour updates what people regard as appropriate, which in turn shapes future choices. This bidirectional causation makes cooperation both fragile and engineerable — small shifts in community composition, in the signals people observe, or in institutional rules can trigger persistent, system-level changes in collective outcomes. My experimental work traces how individual normative expectations shift as behaviour unfolds, using panel elicitation to generate evidence on the mechanisms of normative change that are difficult to identify from observational data alone. My theoretical work uses spatial agent-based models to examine how heterogeneity in individuals' normative commitments determines whether cooperative tipping points can seed locally and diffuse — and what this implies for the timing and targeting of policy interventions. A broader question runs through this research: how do collective expectations adapt when the environment changes rapidly? The economics of artificial intelligence is a natural extension of this agenda — as AI systems reshape the social and informational contexts in which expectations form, understanding how people revise their perceptions of appropriate behaviour, and how those perceptions aggregate into collective responses, becomes both urgent and tractable with the tools I develop.
+                        </div>
+                    </div>
+                    -->
 
-                <div class="paper-entry">
-                    <div class="paper-badges">
-                        <span class="badge badge-forthcoming">Forthcoming</span>
-                    </div>
-                    <p>
-                        <strong class="paper-title">Norm heterogeneity and the emergence of cooperation: A spatial agent-based model of conditional cooperation</strong>
-                        <em class="paper-authors">with Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell</em>
-                    </p>
-                    <div class="paper-meta">
-                        <span class="paper-meta-item paper-status"><em>Journal of Artificial Societies and Social Simulation (JASSS)</em></span>
-                        <span class="paper-meta-item">Presented at <em>7th World Congress of Environmental and Resource Economists (WCERE 2026)</em></span>
-                    </div>
-                    <div class="paper-actions">
-                        <a class="preprint-button" href="https://doi.org/10.31235/osf.io/4tfvj_v1">Preprint</a>
-                        <a class="replication-button" href="https://osf.io/ptu9s" target="_blank" rel="noopener">Replication</a>
-                        <button class="abstract-toggle" data-abstract-toggle="abstract-3" type="button">
-                            Abstract <span class="toggle-icon">▾</span>
-                        </button>
-                        <button class="cite-btn" type="button" data-bib="@article{martinezfelip2026normheterogeneity,
-  title        = {Norm heterogeneity and the emergence of cooperation: {A} spatial agent-based model of conditional cooperation},
-  author       = {Mart{\'i}nez-Felip, Daniel and Schilizzi, Steven G.M. and Nguyen, Chi and Pannell, David J.},
-  journal      = {Journal of Artificial Societies and Social Simulation},
-  year         = {forthcoming},
-  note         = {Preprint available at https://doi.org/10.31235/osf.io/4tfvj\_v1}
-}">Cite</button>
-                    </div>
-                    <div class="abstract-body" id="abstract-3">
-                        The resolution of collective-action problems often depends on social norms and pressure to conform to group behaviour, yet individuals typically differ in how strongly they perceive and internalise these norms. While existing models of norm change and social tipping often assume homogeneous and static normative expectations, recent evidence suggests substantial heterogeneity in the perceived norm strength. We study how different compositions of such heterogeneity within a community shape the emergence and internalisation of cooperative behaviour. We develop a spatial agent-based model in which agents follow a conditional-cooperation norm but differ in norm strength, characterised as either tight or loose. Agents interact locally and update their cooperation thresholds endogenously through a combination of payoff-driven learning and social learning from experiencing group behaviour. Our results show that introducing a moderate share of loose-norm individuals into otherwise tight-dominated communities can facilitate the emergence of cooperative tipping points by enabling cooperation to seed and spread locally, even when agents place zero weight on social-relative-to-financial learning. However, whether cooperation becomes internalised and persists depends critically on the relative weight given to social and financial learning. A higher weight on social learning amplifies local behavioural feedbacks, sharpens tipping-point dynamics, and allows agents with tight social norms to internalise cooperation such that it can be sustained with fewer cooperating group members. Once cooperation spreads, conformity pressure stabilises cooperative behaviour among loose-social-norm agents. Taken together, our findings highlight the importance of community composition and norm-strength heterogeneity for collective-action dynamics, and show how heterogeneity in perceived norm strength can generate abrupt and persistent transitions in cooperative behaviour.
-                    </div>
-                    <div class="paper-keywords">
-                        <span class="keyword-tag">social norms</span>
-                        <span class="keyword-tag">conditional cooperation</span>
-                        <span class="keyword-tag">norm strength heterogeneity</span>
-                        <span class="keyword-tag">social tipping points</span>
-                        <span class="keyword-tag">spatial agent-based model</span>
-                    </div>
-                </div>
+                    <p>I completed my PhD at the University of Western Australia (UWA), supervised by Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell. Using laboratory experiments and agent-based modelling, my PhD focused on studying the role of social norms and incentive mechanisms in shaping cooperative behaviour and collective action. My job market paper has been published in the <em>Journal of Behavioral and Experimental Economics</em>. My thesis is available online <a href="https://research-repository.uwa.edu.au/en/publications/the-interaction-of-non-financial-incentives-and-normative-expecta/" target="_blank" rel="noopener">here</a>; for a summary of the thesis and the main findings of each chapter, see <a href="https://drive.google.com/file/d/1JQnQrwjociHyd4RyVjcxcjJ1sLwfFOoq/view?usp=drivesdk" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1JQnQrwjociHyd4RyVjcxcjJ1sLwfFOoq/preview" data-modal-title="PhD Thesis Summary">this document</a>.</p>
 
-                <div class="paper-entry">
-                    <div class="paper-badges">
-                        <span class="badge badge-jmp">Job Market Paper</span>
-                        <span class="badge badge-oa">Open Access</span>
+                    <h2>Research Interests</h2>
+                    <p> My research interests include the economics of behaviour and behavioural change, collective action, and social change<!-- , and the role of AI in shaping economic and social dynamics -->. More specifically, my current work focuses on the modelling and experimental study of the interplay between actual behaviour and normative expectations in collective action problems: which norms emerge and under what conditions, how they are sustained or destabilised, and when prosocial norms can arise endogenously without continuous external enforcement. I am also particularly interested in the drivers of endogenous behavioural change, both prosocial and antisocial, and the social enforcement mechanisms behind such dynamics, including norm breakdown and polarisation. <!-- A related interest is how AI transforms the contexts in which norms form, and how people revise their sense of appropriate behaviour as AI systems become embedded in economic and social life. -->
+</p>
+
+                    <!-- NEWS SECTION — remove the comment tags below to activate
+                    <div class="news-section">
+                        <h2>News &amp; Updates</h2>
+                        <ul class="news-list">
+                            <li>
+                                <span class="news-date">Month Year</span>
+                                <span>Description of news item.</span>
+                            </li>
+                        </ul>
                     </div>
-                    <p>
-                        <strong class="paper-title"><a href="https://doi.org/10.1016/j.socec.2026.102559" target="_blank" rel="noopener">How does experienced behaviour change normative expectations regarding socially beneficial actions?</a></strong>
-                        <em class="paper-authors">with Steven G.M. Schilizzi and Chi Nguyen</em>
-                    </p>
-                    <div class="paper-meta">
-                        <span class="paper-meta-item paper-status"><em>Journal of Behavioral and Experimental Economics</em></span>
-                    </div>
-                    <div class="paper-actions">
-                        <a class="replication-button" href="https://osf.io/v4q9b/files/osfstorage" target="_blank" rel="noopener">Replication</a>
-                        <button class="abstract-toggle" data-abstract-toggle="abstract-1" type="button">
-                            Abstract <span class="toggle-icon">▾</span>
-                        </button>
-                        <button class="cite-btn" type="button" data-bib="@article{MARTINEZFELIP2026102559,
-title = {How does experienced behaviour change normative expectations regarding socially beneficial actions?},
-journal = {Journal of Behavioral and Experimental Economics},
-volume = {122},
-pages = {102559},
-year = {2026},
-issn = {2214-8043},
-doi = {https://doi.org/10.1016/j.socec.2026.102559},
-url = {https://www.sciencedirect.com/science/article/pii/S2214804326000509},
-author = {Daniel Martinez-Felip and Steven G.M. Schilizzi and Chi Nguyen},
-keywords = {Social norms, Normative expectations, Normative change, Laboratory experiments, Collective action problems},
-abstract = {Social norms, understood as shared expectations of appropriate behaviour, can help resolve collective action problems by making salient collectively beneficial equilibria. However, achieving long-lasting behaviour of this type remains challenging, partly because how different social contexts shape individuals’ normative expectations is not well understood. This study uses a controlled laboratory experiment to collect panel data on how individuals’ normative expectations regarding public good (PG) contributions evolve across two sequential social contexts. Using the Krupka and Weber’s (2013) method, we elicited expectations at three points: before a repeated PG game, after it, and after a subsequent PG game in which group members can convey a normative signal through a social exclusion mechanism. Participants first experienced declining contributions in the Baseline PG game, followed by higher contributions when the exclusion mechanism was introduced. After the initial decline, participants’ norm profiles in uncooperative scenarios clustered around lower contributions. Conversely, after experiencing higher contributions under the exclusion mechanism—which provided a cooperative normative signal—normative expectations shifted towards favouring greater contributions. This effect was strongest among participants who initially perceived loose norms. Our findings highlight heterogeneity in how norms are perceived and change, offering experimental evidence on the factors that drive beneficial normative change.}
-}">Cite</button>
-                    </div>
-                    <div class="abstract-body" id="abstract-1">
-                        Social norms, understood as shared expectations of appropriate behaviour, can help resolve collective action problems by making salient collectively beneficial equilibria. However, achieving long-lasting behaviour of this type remains challenging, partly because how different social contexts shape individuals' normative expectations is not well understood. This study uses a controlled laboratory experiment to collect panel data on how individuals' normative expectations regarding public good (PG) contributions evolve across two sequential social contexts. Using Krupka and Weber's (2013) method, we elicited expectations at three points: before a repeated PG game, after it, and after a subsequent PG game in which group members can convey a normative signal through a social exclusion mechanism. Participants first experienced declining contributions in the Baseline PG game, followed by higher contributions when the exclusion mechanism was introduced. After the initial decline, participants' norm profiles in uncooperative scenarios clustered around lower contributions. Conversely, after experiencing higher contributions under the exclusion mechanism—which provided a cooperative normative signal—normative expectations shifted towards favouring greater contributions. This effect was strongest among participants who initially perceived loose norms. Our findings highlight heterogeneity in how norms are perceived and change, offering experimental evidence on the factors that drive beneficial normative change.
-                    </div>
-                    <div class="paper-keywords">
-                        <span class="keyword-tag">social norms</span>
-                        <span class="keyword-tag">normative expectations</span>
-                        <span class="keyword-tag">normative change</span>
-                        <span class="keyword-tag">laboratory experiments</span>
-                        <span class="keyword-tag">collective-action problems</span>
-                    </div>
+                    -->
                 </div>
             </div>
-            <div class="subsection" id="under-review">
-                <h3>Under Review</h3>
-
-                <div class="paper-entry">
-                    <p>
-                        <strong class="paper-title">From disapproval to social exclusion: the endogenous formation of non-financial incentives for collectively beneficial behaviours</strong>
-                        <em class="paper-authors">with Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell</em>
-                    </p>
-                    <div class="paper-meta">
-                        <span class="paper-meta-item">Submitted 2026</span>
-                    </div>
-                    <div class="paper-pipeline">
-                        <div class="pipeline-step"><span class="pipeline-stage done">Draft</span></div>
-                        <div class="pipeline-connector"></div>
-                        <div class="pipeline-step"><span class="pipeline-stage done">Submitted</span></div>
-                        <div class="pipeline-connector"></div>
-                        <div class="pipeline-step"><span class="pipeline-stage active">Under Review</span></div>
-                        <div class="pipeline-connector"></div>
-                        <div class="pipeline-step"><span class="pipeline-stage">Accepted</span></div>
-                        <div class="pipeline-connector"></div>
-                        <div class="pipeline-step"><span class="pipeline-stage">Published</span></div>
-                    </div>
-                    <div class="paper-actions">
-                        <a class="preprint-button" href="https://doi.org/10.2139/ssrn.6865317">Preprint</a>
-                        <a class="replication-button" href="https://osf.io/v4q9b/files/osfstorage" target="_blank" rel="noopener">Replication</a>
-                        <button class="abstract-toggle" data-abstract-toggle="abstract-2" type="button">
-                            Abstract <span class="toggle-icon">▾</span>
-                        </button>
-                        <button class="cite-btn" type="button" data-bib="@misc{martinezfelip2026exclusion,
-  title        = {From disapproval to social exclusion: the endogenous formation of non-financial incentives for collectively beneficial behaviours},
-  author       = {Mart{\'i}nez-Felip, Daniel and Schilizzi, Steven G.M. and Nguyen, Chi and Pannell, David J.},
-  year         = {2026},
-  howpublished = {SocArXiv preprint},
-  doi          = {10.31235/osf.io/j7usg\_v1},
-  url          = {https://doi.org/10.31235/osf.io/j7usg\_v1}
-}">Cite</button>
-                    </div>
-                    <div class="abstract-body" id="abstract-2">
-                        In analysing potential policy responses to improve outcomes in collective-action problems, economists often focus on financial disincentives to reduce the expected gains from free-riding and thereby promote within-group cooperation. In this study, we investigate the potential for groups to develop non-financial disincentives to free riding, thereby promoting convergence towards collectively beneficial actions. Using a within-subjects laboratory experiment, participants play two multi-period public goods games sequentially: without and then with non-financial incentives activated by allowing for the endogenous formation of a social exclusion mechanism. Participants can choose to bear a personal cost to allow them to assign exclusion tickets to other participants whose contributions to the public good they judge negatively. The member(s) who accumulate the most tickets are excluded from a group activity that involves no monetary payoffs and is not linked to the main game. We show that the threat of exclusion, and later the experience of it, acts as a non-financial social disincentive to free ride. Lower contributors receive more exclusion tickets, and the presence of the exclusion mechanism reverses the typical decline in contributions. Moreover, experiencing exclusion strengthens the effectiveness of the subsequent exclusion threat. Willingness to incur personal costs to assign exclusion tickets increases over time. This pattern is mainly driven by normative expectations, particularly among individuals who perceive low tolerance for deviation as group contributions become more dispersed. In the absence of financial disincentives, these patterns show how non-financial incentives, shaped by more cooperative normative expectations, can foster group coordination and higher public-good contributions.
-                    </div>
-                    <div class="paper-keywords">
-                        <span class="keyword-tag">non-financial incentives</span>
-                        <span class="keyword-tag">social dilemmas</span>
-                        <span class="keyword-tag">public-goods game</span>
-                        <span class="keyword-tag">social exclusion</span>
-                        <span class="keyword-tag">laboratory experiments</span>
-                    </div>
-                </div>
-            </div>
-            <div class="subsection" id="work-in-progress">
-                <h3>Work in Progress</h3>
-
-                <div class="paper-entry">
-                    <p>
-                        <strong class="paper-title">Co-evolving networks and norms: How communities converge or polarise in collective action</strong>
-                    </p>
-                    <div class="paper-meta">
-                        <span class="paper-meta-item">In preparation</span>
-                    </div>
-                </div>
-
-                <div class="paper-entry">
-                    <p>
-                        <strong class="paper-title">How can endogenous solution mechanisms be effective for reducing harmful environmental impacts from inappropriate economic incentives?</strong>
-                        <em class="paper-authors">with Steven G.M. Schilizzi</em>
-                    </p>
-                    <div class="paper-meta">
-                        <span class="paper-meta-item">In preparation</span>
-                    </div>
-                </div>
-
-                <div class="paper-entry">
-                    <p>
-                        <strong class="paper-title">Economic experiments and agent-based models: beyond just complementarities</strong>
-                        <em class="paper-authors">with Steven G.M. Schilizzi and Chi Nguyen</em>
-                    </p>
-                    <div class="paper-meta">
-                        <span class="paper-meta-item">In preparation</span>
-                    </div>
-                </div>
-
-            </div>
-            <div class="subsection" id="phd-thesis">
-                <h3>PhD Thesis</h3>
-
-                <div class="paper-entry">
-                    <p>
-                        <strong class="paper-title"><a href="https://doi.org/10.26182/nr7e-j345" target="_blank" rel="noopener">The interaction of non-financial incentives and normative expectations in the dynamics of cooperative behaviour</a></strong>
-                        <em class="paper-authors">Doctoral Thesis · Centre for Environmental Economics and Policy, Department of Agriculture and Resource Economics, The University of Western Australia</em>
-                    </p>
-                    <div class="paper-meta">
-                        <span class="paper-meta-item paper-status">Doctor of Philosophy · Awarded 27 July 2026</span>
-                        <span class="paper-meta-item">Supervisors: Steven G.M. Schilizzi, Chi Nguyen, David J. Pannell, and Uwe Latacz-Lohmann (external)</span>
-                    </div>
-                    <div class="paper-actions">
-                        <a class="preprint-button" href="https://research-repository.uwa.edu.au/en/publications/the-interaction-of-non-financial-incentives-and-normative-expecta/" target="_blank" rel="noopener">UWA Repository</a>
-                        <button class="abstract-toggle" data-abstract-toggle="abstract-thesis" type="button">
-                            Abstract <span class="toggle-icon">▾</span>
-                        </button>
-                    </div>
-                    <div class="abstract-body" id="abstract-thesis">
-                        Communities face collective-action problems where free-riding undermines cooperation. This thesis asks how cooperation can emerge, stabilise, and self-sustain without financial incentives, focusing on normative expectations and non-financial social mechanisms. Combining laboratory experiments and agent-based modelling, it shows that normative expectations are not fixed but respond dynamically to experienced group behaviour. Non-financial incentives, activated through a social-exclusion mechanism, reverse declining contributions, with enforcement driven by cooperative normative expectations. Heterogeneity in perceived norm strength shapes how individuals update expectations and enforce norms, and can be key to triggering cooperative tipping points. Together, the findings show that non-financial incentives can sustain norm-consistent cooperation.
-                    </div>
-                </div>
-            </div>
-            </section>
-            <section class="page-part" id="conferences" aria-labelledby="conferences-title">
-                <h2 id="conferences-title">Conferences &amp; Seminars</h2>
-            <div class="conf-layout">
-
-                <!-- ── Timeline column ────────────────────────── -->
-                <div class="timeline-col">
-                    <ul class="timeline">
-
-                        <li class="tl-entry">
-                            <span class="tl-year">2026</span>
-                            <div class="tl-dot-col"><span class="tl-dot"></span></div>
-                            <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://wcere2026.org/" target="_blank" rel="noopener">7th World Congress of Environmental and Resource Economists (WCERE)</a></div>
-                                <div class="tl-meta">Carcavelos, Portugal · July 2026</div>
-                                <div class="tl-meta">Session: Thresholds, Cooperation, and Behaviour</div>
-                            </div>
-                        </li>
-
-                        <li class="tl-entry">
-                            <span class="tl-year"></span>
-                            <div class="tl-dot-col"><span class="tl-dot"></span></div>
-                            <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://www.aares.org.au/conference-2026/" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
-                                <div class="tl-meta">Adelaide, Australia · Feb 2026</div>
-                            </div>
-                        </li>
-
-                        <li class="tl-entry">
-                            <span class="tl-year">2025</span>
-                            <div class="tl-dot-col"><span class="tl-dot"></span></div>
-                            <div class="tl-content">
-                                <div class="tl-venue">Presentation at the Department of Economics, Universitat Jaume I</div>
-                                <div class="tl-meta">Castellón de la Plana, Spain · Oct 2025</div>
-                            </div>
-                        </li>
-
-                        <li class="tl-entry">
-                            <span class="tl-year"></span>
-                            <div class="tl-dot-col"><span class="tl-dot"></span></div>
-                            <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://sites.unica.it/beencagliari/" target="_blank" rel="noopener">14th Behavioral and Experimental Economics Network (BEEN) Meeting</a></div>
-                                <div class="tl-meta">University of Cagliari, Italy · Sep 2025</div>
-                            </div>
-                        </li>
-
-                        <li class="tl-entry">
-                            <span class="tl-year"></span>
-                            <div class="tl-dot-col"><span class="tl-dot"></span></div>
-                            <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://www.aares.org.au/events/AARES-2025-Conference" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
-                                <div class="tl-meta">Brisbane, Australia · Feb 2025</div>
-                            </div>
-                        </li>
-
-                        <li class="tl-entry">
-                            <span class="tl-year">2024</span>
-                            <div class="tl-dot-col"><span class="tl-dot"></span></div>
-                            <div class="tl-content">
-                                <div class="tl-venue">Presentation and session chair at the <a href="https://sites.google.com/view/reecap/reecap-events/other-events-and-webinars/2024-webinars?authuser=0" target="_blank" rel="noopener">REECAP Webinar</a></div>
-                                <div class="tl-meta">Online · Nov 2024</div>
-                            </div>
-                        </li>
-
-                        <li class="tl-entry">
-                            <span class="tl-year"></span>
-                            <div class="tl-dot-col"><span class="tl-dot"></span></div>
-                            <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://www.aares.org.au/AARES2024" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
-                                <div class="tl-meta">Canberra, Australia · Feb 2024</div>
-                            </div>
-                        </li>
-
-                        <li class="tl-entry">
-                            <span class="tl-year">2022</span>
-                            <div class="tl-dot-col"><span class="tl-dot attended"></span></div>
-                            <div class="tl-content">
-                                <div class="tl-venue attended">Attended the International Conference on Human Capital Investments</div>
-                                <div class="tl-meta">Loyola University, Spain · Jun 2022</div>
-                            </div>
-                        </li>
-
-                    </ul>
-                </div><!-- /.timeline-col -->
-
-                <!-- ── Map column ─────────────────────────────── -->
-                <div class="map-col">
-                    <div id="conf-map" aria-label="Interactive map of conference locations"></div>
-                    <div class="map-legend" aria-hidden="true">
-                        <span class="legend-item"><span class="legend-dot presented"></span>Presented</span>
-                        <span class="legend-item"><span class="legend-dot upcoming"></span>Forthcoming</span>
-                        <span class="legend-item"><span class="legend-dot attended"></span>Attended</span>
-                    </div>
-                </div><!-- /.map-col -->
-
-            </div><!-- /.conf-layout -->
-            </section>
-            <section class="page-part" id="teaching" aria-labelledby="teaching-title">
-                <h2 id="teaching-title">Teaching</h2>
-                <div class="teaching-entry">
-                    <strong class="course-title">Industrial Organisation (EC1031)</strong>
-                    <em class="course-meta">Jaume I University · 2026 – Present</em>
-                    <p class="course-responsibilities">Teaching the full unit for this 4th-year compulsory unit, covering market structure and concentration, barriers to entry, strategic interaction between firms (Cournot, Stackelberg, and Bertrand competition), collusion and its detection, price discrimination, and product differentiation and advertising.</p>
-                </div>
-
-                <div class="teaching-entry">
-                    <strong class="course-title">Introduction to Decision Theory and Game Theory (FC2413/AE2413) </strong>
-                    <em class="course-meta">Jaume I University · 2026 – Present</em>
-                    <p class="course-responsibilities">Teaching both the theory (lectures) and the practical sessions of this 2nd-year compulsory unit. Lectures cover the theoretical foundations of decision theory and game theory (normal- and extensive-form games, repeated games, Bayesian games, auctions, and cooperative games), and the practical sessions work through problem sets with students on the same topics.</p>
-                </div>
-
-                <div class="teaching-entry">
-                    <strong class="course-title">Business and the Environment (ECON 3323)</strong>
-                    <em class="course-meta">The University of Western Australia · 2025</em>
-                    <p class="course-responsibilities">Collaborated with the unit coordinator (Prof. Steven Schilizzi) to achieve the fifth learning objective of this unit: to understand the experimental design principles needed for investigating business behaviour in environmental contexts.</p>
-                </div>
-
-                <div class="teaching-entry">
-                    <strong class="course-title">Environmental Economics (ECON 1120)</strong>
-                    <em class="course-meta">The University of Western Australia · 2024</em>
-                    <p class="course-responsibilities">Tutor: conducted weekly tutorials guiding undergraduate students through economic problem sets and analytical assignments.</p>
-                </div>
-            </section>
-            <footer class="site-footer">
+        </main>
+        <footer class="site-footer card">
             <div class="footer-links">
                 <a href="mailto:martinezfelipd@gmail.com">Email</a>
                 <a href="https://scholar.google.com/citations?user=IZFSPNoAAAAJ&hl=en">Google Scholar</a>
@@ -488,141 +407,28 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
             </div>
             <div>© 2026 Daniel Martínez-Felip · <span class="footer-updated">Updated December 2026</span></div>
         </footer>
-        </main>
     </div>
-    <script src="vendor/leaflet/leaflet.js"></script>
     <script>
-    (function () {
-        'use strict';
+        /* Sync JMP card from research.html — single source of truth */
+        (function () {
+            fetch('research.html')
+                .then(function (r) { return r.text(); })
+                .then(function (html) {
+                    var doc = new DOMParser().parseFromString(html, 'text/html');
+                    var jmpEntry = Array.from(doc.querySelectorAll('.paper-entry'))
+                        .find(function (el) { return el.querySelector('.badge-jmp'); });
+                    if (!jmpEntry) return;
 
-        /* Guard: if Leaflet failed to load, say so instead of leaving an
-           unexplained empty box where the map should be. */
-        if (typeof L === 'undefined') {
-            var el = document.getElementById('conf-map');
-            if (el) {
-                el.classList.add('map-unavailable');
-                el.textContent = 'The map could not be loaded. All locations are listed in the timeline.';
-            }
-            var legend = document.querySelector('.map-legend');
-            if (legend) legend.style.display = 'none';
-            return;
-        }
+                    var title   = jmpEntry.querySelector('.paper-title');
+                    var authors = jmpEntry.querySelector('.paper-authors');
+                    var status  = jmpEntry.querySelector('.paper-status');
 
-        var map = L.map('conf-map', {
-            scrollWheelZoom: false,
-            zoomControl: true,
-            attributionControl: true,
-            /* worldCopyJump: when panning past the antimeridian Leaflet snaps
-               the viewport back to the original world, so markers always show
-               and the map still feels like a continuous loop. */
-            worldCopyJump: true
-        });
-
-        /* Remove the "Leaflet" self-promotion prefix; keep OSM credit (required). */
-        map.attributionControl.setPrefix('');
-
-        /* OSM tiles — no API key, no subdomains, universally reliable.
-           Dark mode is handled by CSS filter on .leaflet-tile-pane. */
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-            maxZoom: 19
-        }).addTo(map);
-
-        /* Custom SVG markers matching the timeline dots */
-        function makeIcon(type) {
-            /* Colours come from the stylesheet's tokens, so markers follow
-               the active design and light/dark theme. */
-            var cfg = {
-                presented: { fill: 'var(--accent)', stroke: 'var(--accent-strong)', dash: '' },
-                upcoming:  { fill: 'none',          stroke: 'var(--accent)',        dash: 'stroke-dasharray="3 2"' },
-                attended:  { fill: 'none',          stroke: 'var(--muted)',         dash: '' }
-            }[type] || { fill: 'var(--accent)', stroke: 'var(--accent-strong)', dash: '' };
-
-            var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">'
-                + '<circle cx="7" cy="7" r="5" style="fill:' + cfg.fill + ';stroke:' + cfg.stroke + '" stroke-width="2" ' + cfg.dash + '/>'
-                + '</svg>';
-
-            return L.divIcon({
-                html: svg,
-                className: 'conf-map-marker',
-                iconSize: [14, 14],
-                iconAnchor: [7, 7],
-                popupAnchor: [0, -10]
-            });
-        }
-
-        /* Conference data — Online events are omitted from the map */
-        var venues = [
-            {
-                lat: 38.688, lng: -9.333,
-                type: 'presented',
-                title: '7th World Congress of Environmental and Resource Economists (WCERE)',
-                meta: 'Carcavelos, Portugal · July 2026 · Session: Thresholds, Cooperation, and Behaviour'
-            },
-            {
-                lat: -34.929, lng: 138.601,
-                type: 'presented',
-                title: 'Australasian Agricultural and Resource Economics Society (AARES) Conference',
-                meta: 'Adelaide, Australia · Feb 2026'
-            },
-            {
-                lat: 39.986, lng: -0.051,
-                type: 'presented',
-                title: 'Department of Economics, Universitat Jaume I',
-                meta: 'Castellón de la Plana, Spain · Oct 2025'
-            },
-            {
-                lat: 39.224, lng: 9.122,
-                type: 'presented',
-                title: '14th Behavioral and Experimental Economics Network (BEEN) Meeting',
-                meta: 'University of Cagliari, Italy · Sep 2025'
-            },
-            {
-                lat: -27.470, lng: 153.025,
-                type: 'presented',
-                title: 'Australasian Agricultural and Resource Economics Society (AARES) Conference',
-                meta: 'Brisbane, Australia · Feb 2025'
-            },
-            {
-                lat: -35.281, lng: 149.130,
-                type: 'presented',
-                title: 'Australasian Agricultural and Resource Economics Society (AARES) Conference',
-                meta: 'Canberra, Australia · Feb 2024'
-            },
-            {
-                lat: 37.388, lng: -5.975,
-                type: 'attended',
-                title: 'International Conference on Human Capital Investments',
-                meta: 'Loyola University, Spain · Jun 2022'
-            }
-        ];
-
-        var bounds = [];
-
-        venues.forEach(function (v) {
-            var labelColor = v.type === 'attended' ? 'var(--muted)' : 'var(--accent)';
-            var label = v.tag ? v.tag : (v.type === 'attended' ? 'Attended' : 'Presented');
-            var html = '<div style="max-width:210px">'
-                + '<strong style="font-size:0.84em;line-height:1.4;display:block;margin-bottom:3px">' + v.title + '</strong>'
-                + '<span style="color:var(--muted);font-size:0.79em">' + v.meta + '</span><br>'
-                + '<span style="color:' + labelColor + ';font-size:0.74em;font-weight:700;text-transform:uppercase;letter-spacing:0.05em">' + label + '</span>'
-                + '</div>';
-
-            L.marker([v.lat, v.lng], { icon: makeIcon(v.type) })
-                .addTo(map)
-                .bindPopup(html, { maxWidth: 240 });
-
-            bounds.push([v.lat, v.lng]);
-        });
-
-        if (bounds.length) {
-            map.fitBounds(bounds, { padding: [32, 32] });
-        }
-
-        /* Force Leaflet to recalculate tile positions after the sticky
-           column layout has fully settled (avoids the grey-square bug). */
-        setTimeout(function () { map.invalidateSize(); }, 150);
-    })();
+                    if (title)   document.querySelector('.jmp-card-title').innerHTML      = title.innerHTML;
+                    if (authors) document.querySelector('.jmp-card-authors').textContent  = authors.textContent;
+                    if (status)  document.querySelector('.jmp-card-status').innerHTML     = status.innerHTML;
+                })
+                .catch(function () {}); /* silently keep static fallback on failure */
+        })();
     </script>
     <script src="site.js"></script>
 </body>
