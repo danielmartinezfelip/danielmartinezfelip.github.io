@@ -21,36 +21,71 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
     <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+    <style>
+        /* --- CV-specific overrides ------------------------------ */
+        body {
+            height: 100vh;         /* exact viewport; no scroll on CV page */
+        }
+        .container {
+            width: min(1200px, 94%);
+            display: flex;
+            flex-direction: column;
+        }
+        header h2 {
+            margin-bottom: 10px;
+        }
+        .pdf-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: calc(100vh - 180px);
+            padding: 24px 0 0;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            display: block;
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+        .site-footer {
+            border-radius: 999px;   /* pill shape on CV page */
+        }
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 18px;
+            }
+            .pdf-container {
+                height: calc(100vh - 160px);
+            }
+            .site-footer {
+                border-radius: 24px;
+            }
+        }
+    </style>
 </head>
-<body class="page-cv">
+<body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="container">
         <header class="card">
-            <img class="sidebar-photo" src="Daniel_MartinezFelip.jpg" alt="" width="124" height="124">
             <div class="header-brand">
                 <h1>Daniel Martínez-Felip</h1>
                 <h2>Curriculum Vitae</h2>
             </div>
-            <p class="sidebar-role">Behavioural and Experimental Economist<br>PhD, University of Western Australia (UWA)</p>
             <nav>
                 <ul>
-                    <li><a href="index.html#about">About</a></li>
-                    <li><a href="index.html#research">Research</a></li>
-                    <li><a href="index.html#conferences">Conferences &amp; Seminars</a></li>
-                    <li><a href="index.html#teaching">Teaching</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="research.html">Research</a></li>
+                    <li><a href="conferences.html">Conferences &amp; Seminars</a></li>
+                    <li><a href="teaching.html">Teaching</a></li>
                     <li><a href="curriculum_vitae.html" class="nav-active">CV</a></li>
                 </ul>
             </nav>
             <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
-            <div class="sidebar-contact">
-                <p>Castellón de la Plana, Spain</p>
-                <ul>
-                    <li><a href="mailto:martinezfelipd@gmail.com">Email</a></li>
-                    <li><a href="https://www.uji.es/institucional/estructura/personal?p_departamento=93&amp;p_profesor=557126">UJI</a></li>
-                    <li><a href="https://orcid.org/0009-0000-6979-904X">ORCID</a></li>
-                    <li><a href="https://scholar.google.com/citations?user=IZFSPNoAAAAJ&amp;hl=en">Google Scholar</a></li>
-                </ul>
-            </div>
         </header>
 
         <main class="pdf-container" id="main-content">

@@ -9,36 +9,75 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/styles.css">
     <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+    <style>
+        .notfound {
+            text-align: center;
+            padding: 40px 0 24px;
+        }
+        .notfound-code {
+            font-size: 3.6em;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--accent);
+            margin: 0;
+        }
+        .notfound-title {
+            margin: 12px 0 6px;
+            font-size: 1.25em;
+            color: var(--text);
+        }
+        .notfound-text {
+            margin: 0 auto 22px;
+            max-width: 46ch;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+        .notfound-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .notfound-links a {
+            font-size: 0.9em;
+            font-weight: 600;
+            padding: 6px 15px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .notfound-links a:hover {
+            color: var(--text);
+            border-color: var(--accent);
+            background-color: rgba(37, 99, 235, 0.06);
+            text-decoration: none;
+        }
+        .notfound-links a.primary {
+            background: rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.3);
+            color: var(--accent);
+        }
+    </style>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="container">
         <header class="card">
-            <img class="sidebar-photo" src="Daniel_MartinezFelip.jpg" alt="" width="124" height="124">
             <div class="header-brand">
                 <h1>Daniel Martínez-Felip</h1>
                 <h2>Page not found</h2>
             </div>
-            <p class="sidebar-role">Behavioural and Experimental Economist<br>PhD, University of Western Australia (UWA)</p>
             <nav>
                 <ul>
-                    <li><a href="/index.html#about">About</a></li>
-                    <li><a href="/index.html#research">Research</a></li>
-                    <li><a href="/index.html#conferences">Conferences &amp; Seminars</a></li>
-                    <li><a href="/index.html#teaching">Teaching</a></li>
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/research.html">Research</a></li>
+                    <li><a href="/conferences.html">Conferences &amp; Seminars</a></li>
+                    <li><a href="/teaching.html">Teaching</a></li>
                     <li><a href="/curriculum_vitae.html" data-cv-trigger>CV</a></li>
                 </ul>
             </nav>
             <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
-            <div class="sidebar-contact">
-                <p>Castellón de la Plana, Spain</p>
-                <ul>
-                    <li><a href="mailto:martinezfelipd@gmail.com">Email</a></li>
-                    <li><a href="https://www.uji.es/institucional/estructura/personal?p_departamento=93&amp;p_profesor=557126">UJI</a></li>
-                    <li><a href="https://orcid.org/0009-0000-6979-904X">ORCID</a></li>
-                    <li><a href="https://scholar.google.com/citations?user=IZFSPNoAAAAJ&amp;hl=en">Google Scholar</a></li>
-                </ul>
-            </div>
         </header>
 
         <main class="content card" id="main-content">
@@ -48,9 +87,9 @@
                 <p class="notfound-text">The link may be out of date, or the page may have moved. The sections below cover everything on the site.</p>
                 <div class="notfound-links">
                     <a class="primary" href="/index.html">Home</a>
-                    <a href="/index.html#research">Research</a>
-                    <a href="/index.html#conferences">Conferences &amp; Seminars</a>
-                    <a href="/index.html#teaching">Teaching</a>
+                    <a href="/research.html">Research</a>
+                    <a href="/conferences.html">Conferences &amp; Seminars</a>
+                    <a href="/teaching.html">Teaching</a>
                     <a href="/curriculum_vitae.html">CV</a>
                 </div>
             </div>

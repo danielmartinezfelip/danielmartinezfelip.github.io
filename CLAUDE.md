@@ -9,9 +9,8 @@ stylesheet, script, image, font or document), update the footer's
 1. Set `SITE_UPDATED` at the top of `site.js`, e.g. `'December 2026'`.
 2. Set the matching no-JS fallback in every page's footer:
    `<span class="footer-updated">Updated December 2026</span>`
-   (`index.html`, `curriculum_vitae.html`, `404.html`; `research.html`,
-   `conferences.html` and `teaching.html` are only redirects to sections
-   of `index.html` and have no footer).
+   (`index.html`, `research.html`, `conferences.html`, `teaching.html`,
+   `curriculum_vitae.html`, `404.html`).
 
 `scripts/validate_site.py` fails if the pages and `site.js` disagree, and
 the `updated-date` CI job (`scripts/check_updated_date.py`) fails any pull
@@ -21,8 +20,5 @@ a new date.
 
 ## Other site conventions
 
-See `README.md`: the site is one page (`index.html`); shared behaviour lives
-in `site.js`, all styling in `styles.css` (earlier designs, written for the
-previous multi-page layout, in `styles-manpage.css`, `styles-exhibition.css`,
-`styles-sidebar.css`, `styles-notebook.css` and `styles-classic.css`), and
-`python3 scripts/validate_site.py` must pass.
+See `README.md`: shared behaviour lives in `site.js`, shared styling in
+`styles.css`, and `python3 scripts/validate_site.py` must pass.
