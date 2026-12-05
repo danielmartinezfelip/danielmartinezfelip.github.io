@@ -1742,3 +1742,9 @@ body.page-cv {
     background: var(--surface) !important;
     color: var(--text) !important;
 }
+
+/* Sidebar-only header items (photo, role, contacts) belong to the
+   "Sidebar Profile" design in styles.css; this design hides them. */
+.sidebar-photo,
+.sidebar-role,
+.sidebar-contact { display: none; }
