@@ -36,6 +36,11 @@ at the top of `site.js`. The text in each page's footer is only a fallback
 for visitors with JavaScript disabled — if you change one, change both, or
 CI will flag the mismatch.
 
+**Every change to the site must update this date to the current month.**
+A pull request that changes any page, stylesheet, script, image or font
+fails the `updated-date` check until `SITE_UPDATED` and the footer
+fallbacks say the current month.
+
 The home page's job-market-paper card is populated from `research.html` at
 runtime, so the paper's title, authors and status only need editing in one
 place.
@@ -88,6 +93,9 @@ resolve, canonical URLs, JSON-LD parses, the sitemap matches the real pages,
 that no CDN dependency has crept back in, that the footer fallback date
 agrees with `site.js`, and that the declared `og:image` dimensions match the
 actual image file.
+
+`check_updated_date.py` runs on pull requests: if the PR changes the
+website, the footer date must be the current month.
 
 `check_links.py` runs too, but is advisory only — journals, DOI resolvers and
 university repositories go down or block CI runners, and that should not

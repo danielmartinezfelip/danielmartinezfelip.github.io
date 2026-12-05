@@ -24,6 +24,24 @@ jobs:
       - name: Run site checks
         run: python3 scripts/validate_site.py
 
+  updated-date:
+    name: Footer "last updated" date
+    # Only pull requests: a PR that changes the site must also move the
+    # footer date to the current month.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check footer date was updated
+        run: python3 scripts/check_updated_date.py origin/${{ github.base_ref }}
+
   external-links:
     name: External links
     runs-on: ubuntu-latest
