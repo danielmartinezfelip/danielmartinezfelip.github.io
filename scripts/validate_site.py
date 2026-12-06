@@ -126,9 +126,18 @@ def check_internal_links() -> None:
                 if anchor and anchor not in ids:
                     fail("links", f"{page}: '{href}' points at no element on the page")
                 continue
-            target = (ROOT / href.lstrip("/")).resolve()
+            path, _, fragment = href.partition("#")
+            target = (ROOT / path.lstrip("/")).resolve()
             if not target.exists():
                 fail("links", f"{page}: href '{href}' does not exist on disk")
+                continue
+            # Cross-page anchors (e.g. research.html → conferences.html#aares-2026)
+            # must point at a real id on the target page.
+            if fragment and target.suffix == ".html":
+                other = TagBalance()
+                other.feed(target.read_text(encoding="utf-8"))
+                if fragment not in other.ids:
+                    fail("links", f"{page}: '{href}' points at no element on {path}")
 
         for src in p.srcs:
             if src.startswith(("http://", "https://", "data:")):
