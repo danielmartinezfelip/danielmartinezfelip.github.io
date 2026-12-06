@@ -179,6 +179,24 @@
             font-weight: 600;
         }
 
+        /* Highlight the paper a conferences.html "Paper:" link points to */
+        .paper-entry[id] { scroll-margin-top: 190px; }
+        .paper-entry:target {
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--accent) 8%, transparent);
+            box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent);
+            outline: 2px solid var(--accent);
+            outline-offset: 10px;
+            animation: paper-target-pulse 1.6s ease-out 2;
+        }
+        @keyframes paper-target-pulse {
+            0%   { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 0 12px color-mix(in srgb, var(--accent) 45%, transparent); }
+            100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 0 26px transparent; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .paper-entry:target { animation: none; }
+        }
+
         /* --- Presentations (links to conferences.html) --------- */
         .paper-presentations {
             margin-top: 5px;
@@ -331,7 +349,7 @@
                     <h2>Publications</h2>
                 </div>
 
-                <div class="paper-entry">
+                <div class="paper-entry" id="paper-norm-heterogeneity">
                     <div class="paper-badges">
                         <span class="badge badge-forthcoming">Forthcoming</span>
                     </div>
@@ -373,7 +391,7 @@
 
                 <div class="year-label">2026</div>
 
-                <div class="paper-entry">
+                <div class="paper-entry" id="paper-experienced-behaviour">
                     <div class="paper-badges">
                         <span class="badge badge-jmp">Job Market Paper</span>
                         <span class="badge badge-oa">Open Access</span>
@@ -426,7 +444,7 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
                     <h2>Under Review</h2>
                 </div>
 
-                <div class="paper-entry">
+                <div class="paper-entry" id="paper-social-exclusion">
                     <p>
                         <strong class="paper-title">From disapproval to social exclusion: the endogenous formation of non-financial incentives for collectively beneficial behaviours</strong>
                         <em class="paper-authors">with Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell</em>
