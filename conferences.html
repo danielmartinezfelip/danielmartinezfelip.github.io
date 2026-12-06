@@ -123,6 +123,27 @@
             color: var(--muted);
         }
 
+        /* Highlight the talk a research.html "Presented at" link points to */
+        .tl-entry[id] { scroll-margin-top: 150px; }
+        .tl-entry:target .tl-content {
+            background: color-mix(in srgb, var(--accent) 12%, transparent);
+            box-shadow: 0 0 0 2px var(--accent);
+            border-radius: 8px;
+            padding: 6px 10px;
+            margin: -6px 0 -6px 4px;
+            animation: tl-target-pulse 1.6s ease-out 2;
+        }
+        .tl-entry:target .tl-dot {
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent);
+        }
+        @keyframes tl-target-pulse {
+            0%   { box-shadow: 0 0 0 2px var(--accent), 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+            100% { box-shadow: 0 0 0 2px var(--accent), 0 0 0 12px transparent; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tl-entry:target .tl-content { animation: none; }
+        }
+
         .tl-meta {
             font-size: 0.8em;
             color: var(--muted);
@@ -257,7 +278,7 @@
                 <div class="timeline-col">
                     <ul class="timeline">
 
-                        <li class="tl-entry">
+                        <li class="tl-entry" id="wcere-2026">
                             <span class="tl-year">2026</span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
@@ -267,7 +288,7 @@
                             </div>
                         </li>
 
-                        <li class="tl-entry">
+                        <li class="tl-entry" id="aares-2026">
                             <span class="tl-year"></span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
@@ -276,7 +297,7 @@
                             </div>
                         </li>
 
-                        <li class="tl-entry">
+                        <li class="tl-entry" id="uji-seminar-2025">
                             <span class="tl-year">2025</span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
@@ -285,7 +306,7 @@
                             </div>
                         </li>
 
-                        <li class="tl-entry">
+                        <li class="tl-entry" id="been-2025">
                             <span class="tl-year"></span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
@@ -294,7 +315,7 @@
                             </div>
                         </li>
 
-                        <li class="tl-entry">
+                        <li class="tl-entry" id="aares-2025">
                             <span class="tl-year"></span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
@@ -303,7 +324,7 @@
                             </div>
                         </li>
 
-                        <li class="tl-entry">
+                        <li class="tl-entry" id="reecap-2024">
                             <span class="tl-year">2024</span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
@@ -312,7 +333,7 @@
                             </div>
                         </li>
 
-                        <li class="tl-entry">
+                        <li class="tl-entry" id="aares-2024">
                             <span class="tl-year"></span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
