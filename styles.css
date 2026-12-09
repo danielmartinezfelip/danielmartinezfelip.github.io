@@ -175,10 +175,10 @@ nav ul li a.nav-active {
 }
 
 .profile-sidebar img {
-    max-width: 100%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    object-fit: cover;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
     border: 1px solid var(--border);
 }
 
