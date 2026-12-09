@@ -177,7 +177,9 @@ nav ul li a.nav-active {
 .profile-sidebar img {
     display: block;
     width: 100%;
+    max-width: 180px;
     height: auto;
+    margin: 0 auto;
     border-radius: 6px;
     border: 1px solid var(--border);
 }
