@@ -71,7 +71,6 @@ body {
     margin: auto;
     padding: 32px 0 48px;
     flex-grow: 1;
-    animation: fadeIn 0.45s ease-out both;
 }
 
 /* --- Header / Nav ----------------------------------------- */
@@ -96,39 +95,30 @@ header {
 }
 
 h1 {
-    font-family: 'Inter', 'Aptos', 'Segoe UI', sans-serif;
     font-size: 1.65em;
-    font-variant: normal;
     letter-spacing: 0.01em;
     margin: 0;
     color: var(--text);
 }
 
-
-nav {
-    margin-top: 0;
-}
-
 nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
     padding: 0;
     list-style: none;
     margin: 0;
-}
-
-nav ul li {
-    display: inline;
-    margin: 0 15px;
 }
 
 nav ul li a {
     color: var(--muted);
     text-decoration: none;
     font-weight: 600;
-    font-variant: normal;
     letter-spacing: 0.01em;
     padding: 6px 14px;
     border-radius: 12px;
     border: 1px solid transparent;
+    display: inline-block;
     transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
 }
 
@@ -189,56 +179,9 @@ nav ul li a.nav-active {
     min-width: 0;
 }
 
-/* --- Job market banner ------------------------------------ */
-.job-market-banner {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    padding: 9px 14px;
-    border-radius: var(--radius-soft);
-    background: rgba(22, 163, 74, 0.06);
-    border: 1px solid rgba(22, 163, 74, 0.3);
-    font-size: 0.88em;
-}
-
-.job-market-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #16a34a;
-    flex-shrink: 0;
-    animation: pulse 2s ease-in-out infinite;
-}
-
-.job-market-text {
-    color: var(--muted);
-}
-
-.job-market-text strong {
-    color: #16a34a;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.4; }
-}
-
-@media (prefers-color-scheme: dark) {
-    .job-market-banner {
-        background: rgba(22, 163, 74, 0.08);
-        border-color: rgba(74, 222, 128, 0.3);
-        border-left-color: #4ade80;
-    }
-    .job-market-dot { background: #4ade80; }
-    .job-market-text strong { color: #4ade80; }
-}
-
 h2 {
-    font-family: 'Inter', 'Aptos', 'Segoe UI', sans-serif;
     font-size: 1.25em;
     font-weight: 700;
-    font-variant: normal;
     letter-spacing: 0.01em;
     color: var(--text);
     margin-top: 28px;
@@ -247,8 +190,8 @@ h2 {
 
 /* Header subtitle and modal title */
 header h2,
+.header-tagline,
 .cv-modal-title {
-    font-variant: normal;
     letter-spacing: 0.01em;
     font-size: 0.88em;
     font-weight: 500;
@@ -258,10 +201,8 @@ header h2,
 }
 
 h3 {
-    font-family: 'Inter', 'Aptos', 'Segoe UI', sans-serif;
     font-size: 0.88em;
     font-weight: 600;
-    font-variant: normal;
     letter-spacing: 0.01em;
     color: var(--muted);
     margin-top: 18px;
@@ -274,7 +215,6 @@ input,
 select,
 textarea {
     font-family: inherit;
-    font-variant: normal;
     font-size: inherit;
     letter-spacing: inherit;
 }
@@ -476,12 +416,6 @@ body.cv-modal-open .cv-modal {
     margin: 18px 0 0;
 }
 
-/* --- Animations ------------------------------------------- */
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
 /* --- Theme toggle button ---------------------------------- */
 .theme-toggle {
     position: static;
@@ -519,7 +453,7 @@ body.cv-modal-open .cv-modal {
 [data-theme="dark"]  .theme-toggle::before { content: '☀'; }
 [data-theme="light"] .theme-toggle::before { content: '☽'; }
 
-/* --- Paper keywords --------------------------------------- */
+/* --- Paper badges and keywords (research.html) ----------- */
 .paper-badges {
     display: flex;
     flex-wrap: wrap;
@@ -531,7 +465,7 @@ body.cv-modal-open .cv-modal {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
 .keyword-tag {
@@ -575,14 +509,6 @@ body.cv-modal-open .cv-modal {
     --shadow-hover: 0 22px 50px rgba(15, 23, 42, 0.18);
 }
 
-[data-theme="light"] .job-market-banner {
-    background: rgba(22, 163, 74, 0.06);
-    border-color: rgba(22, 163, 74, 0.3);
-    border-left-color: #16a34a;
-}
-
-[data-theme="light"] .job-market-dot { background: #16a34a; }
-[data-theme="light"] .job-market-text strong { color: #16a34a; }
 
 /* --- Force dark mode -------------------------------------- */
 [data-theme="dark"] {
@@ -598,14 +524,6 @@ body.cv-modal-open .cv-modal {
     --shadow-hover: 0 22px 50px rgba(0, 0, 0, 0.55);
 }
 
-[data-theme="dark"] .job-market-banner {
-    background: rgba(22, 163, 74, 0.08);
-    border-color: rgba(74, 222, 128, 0.3);
-    border-left-color: #4ade80;
-}
-
-[data-theme="dark"] .job-market-dot { background: #4ade80; }
-[data-theme="dark"] .job-market-text strong { color: #4ade80; }
 
 /* --- Scroll-to-top button --------------------------------- */
 .scroll-top-btn {
@@ -694,7 +612,6 @@ body.cv-modal-open .cv-modal {
     }
     nav.nav-collapsible ul li {
         display: block;
-        margin: 0;
     }
     nav.nav-collapsible ul li a {
         display: block;
@@ -757,14 +674,17 @@ body.cv-modal-open .cv-modal {
     opacity: 0.5;
 }
 
-/* --- BibTeX cite button ----------------------------------- */
-.cite-btn {
+/* --- Paper action buttons (research.html) ---------------- */
+/* Preprint, Replication, Abstract and Cite share one pill style. */
+.cite-btn,
+.abstract-toggle,
+.preprint-button,
+.replication-button {
     background: transparent;
     border: 1px solid var(--border);
     border-radius: 99px;
     padding: 3px 11px;
     color: var(--muted);
-    font-family: 'Inter', 'Aptos', 'Segoe UI', sans-serif;
     font-size: 0.82em;
     font-weight: 600;
     cursor: pointer;
@@ -773,10 +693,14 @@ body.cv-modal-open .cv-modal {
     gap: 5px;
     transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
-.cite-btn:hover {
+.cite-btn:hover,
+.abstract-toggle:hover,
+.preprint-button:hover,
+.replication-button:hover {
     color: var(--text);
     border-color: var(--accent);
     background-color: rgba(37, 99, 235, 0.06);
+    text-decoration: none;
 }
 .cite-btn.copied {
     color: #15803d;
@@ -788,59 +712,173 @@ body.cv-modal-open .cv-modal {
     :root:not([data-theme]) .cite-btn.copied { color: #4ade80; }
 }
 
-/* --- Statement snippets (research / teaching) ------------- */
-.statement-card {
-    margin: 20px 0 4px;
-    padding: 14px 16px;
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-soft);
-    font-size: 0.92em;
-}
-.statement-card-label {
-    font-size: 0.68em;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--accent);
-    margin-bottom: 7px;
-}
-.statement-excerpt {
-    color: var(--muted);
-    line-height: 1.65;
-    margin: 0 0 8px;
-}
-.statement-more-btn {
-    background: transparent;
-    border: none;
-    padding: 0;
-    color: var(--accent);
-    font-size: 0.85em;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    letter-spacing: inherit;
-}
-.statement-more-btn:hover { text-decoration: underline; }
-
-.statement-full {
-    display: none;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    line-height: 1.65;
-}
-.statement-full.open {
-    display: block;
-    animation: fadeIn 0.2s ease-out both;
-}
-
 /* --- Last updated (footer) -------------------------------- */
 .footer-updated {
     font-size: 0.82em;
     color: var(--muted);
     opacity: 0.65;
+}
+
+/* --- Paper and teaching entries --------------------------- */
+/* Flat rows separated by a rule. The negative side margins let an entry
+   lift into a card on hover without shifting its text. */
+.paper-entry,
+.teaching-entry {
+    position: relative;
+    padding: 18px 16px;
+    margin: 0 -16px;
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                background-color 0.25s ease, border-color 0.25s ease;
+}
+.paper-entry:last-child,
+.teaching-entry:last-child {
+    border-bottom-color: transparent;
+}
+
+/* Accent edge that slides in on hover. */
+.paper-entry::before,
+.teaching-entry::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+    .paper-entry:hover,
+    .teaching-entry:hover {
+        transform: translateY(-2px);
+        background-color: var(--surface);
+        border-bottom-color: transparent;
+        box-shadow: var(--shadow);
+    }
+    .paper-entry:hover::before,
+    .teaching-entry:hover::before {
+        transform: scaleY(1);
+    }
+}
+
+/* --- Abstract toggles (research.html) ---------------------- */
+/* site.js animates the height when opening and closing. */
+.abstract-toggle .toggle-icon {
+    font-size: 0.8em;
+    transition: transform 0.25s ease;
+    display: inline-block;
+}
+.abstract-toggle.open .toggle-icon {
+    transform: rotate(180deg);
+}
+.abstract-body {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    font-size: 0.88em;
+    color: var(--muted);
+    line-height: 1.6;
+}
+.abstract-body.open {
+    display: block;
+}
+
+/* --- Reveal on scroll -------------------------------------- */
+/* site.js adds .reveal only to content that starts below the fold
+   (and to the conference timeline), then .is-visible as it scrolls into
+   view. Uses `translate`, not `transform`, so it doesn't fight the hover
+   lift on entries. */
+.reveal {
+    opacity: 0;
+    translate: 0 18px;
+    transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.25s ease, box-shadow 0.25s ease,
+                background-color 0.25s ease, border-color 0.25s ease;
+    transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, 0ms, 0ms;
+}
+.reveal.is-visible {
+    opacity: 1;
+    translate: none;
+}
+
+/* --- Home page tagline (typewriter) ------------------------ */
+.header-tagline {
+    min-height: 1.5em;
+}
+.typewriter-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.12em;
+    background: var(--accent);
+    animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+    50% { opacity: 0; }
+}
+
+/* --- Network background (home page) ------------------------ */
+.network-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- Reading progress bar (research.html) ------------------ */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 1200;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* --- Theme change ------------------------------------------ */
+/* Browsers with View Transitions get a circle that grows from the toggle
+   (site.js). Others get a short colour fade via .theme-fading. */
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+    transition: background-color 0.35s ease, color 0.35s ease,
+                border-color 0.35s ease, box-shadow 0.35s ease !important;
+}
+html[data-vt="theme"]::view-transition-old(root),
+html[data-vt="theme"]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* --- Page transitions -------------------------------------- */
+/* Same-site navigations cross-fade; the header stays put. Browsers
+   without cross-document View Transitions just load the page. */
+@view-transition {
+    navigation: auto;
+}
+html:not([data-vt="theme"]) header {
+    view-transition-name: site-header;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.28s;
 }
 
 /* --- Print ------------------------------------------------- */
@@ -870,7 +908,6 @@ body.cv-modal-open .cv-modal {
         max-width: none;
         margin: 0;
         padding: 0;
-        animation: none;
     }
 
     .card,
@@ -881,7 +918,6 @@ body.cv-modal-open .cv-modal {
         box-shadow: none;
         padding: 0;
         margin: 0 0 12pt;
-        animation: none;
     }
 
     /* Interactive-only chrome has no meaning on paper. */
@@ -894,16 +930,15 @@ body.cv-modal-open .cv-modal {
     .cv-modal,
     .abstract-toggle,
     .cite-btn,
-    .statement-more-btn,
     #conf-map,
     .map-legend,
-    .job-market-banner a {
+    .reading-progress,
+    .network-bg {
         display: none !important;
     }
 
     /* Collapsed sections must print open — otherwise the page is empty. */
-    .abstract-body,
-    .statement-full {
+    .abstract-body {
         display: block !important;
         border: 1px solid #ccc;
         background: #fff;
@@ -941,15 +976,33 @@ body.cv-modal-open .cv-modal {
     .profile-sidebar {
         width: 100%;
     }
+
+    .reveal {
+        opacity: 1 !important;
+        translate: none !important;
+    }
+
+    .paper-entry,
+    .teaching-entry {
+        margin: 0;
+        padding: 10pt 0;
+    }
 }
 
 /* --- Reduced motion --------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-    header { animation: none; }
-    .container { animation: none; }
     .card { transition: none; }
     .scroll-top-btn { transition: none; }
     .hamburger-line { transition: none; }
+    .paper-entry,
+    .teaching-entry,
+    .paper-entry::before,
+    .teaching-entry::before,
+    .abstract-toggle .toggle-icon { transition: none; }
+    .paper-entry:hover,
+    .teaching-entry:hover { transform: none; }
+    .typewriter-caret { animation: none; }
+    @view-transition { navigation: none; }
 }
 
 /* --- Responsive ------------------------------------------- */
@@ -977,9 +1030,5 @@ body.cv-modal-open .cv-modal {
 
     .cv-modal-body {
         padding: 12px;
-    }
-
-    .job-market-banner {
-        flex-wrap: wrap;
     }
 }
