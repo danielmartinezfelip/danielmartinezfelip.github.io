@@ -31,11 +31,9 @@
             position: relative;
         }
 
-        /*
-         * Vertical line: CSS Grid gives exact track widths regardless of
-         * box-sizing. Tracks: 40px (year) | 20px (dot zone) | 1fr (content)
-         * Line center = 40 + 10 = 50px from left edge; adjusted to 45px.
-         */
+        /* Vertical line through the dot column. Grid tracks:
+           40px (year) | 20px (dot) | 1fr (content), so the dots are centred
+           at 50px; the 2px line starts at 49px. */
         .timeline::before {
             content: '';
             position: absolute;
@@ -94,15 +92,6 @@
             border: 2px dashed var(--accent);
         }
 
-        .tl-tag {
-            display: inline-block;
-            font-size: 0.72em;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-top: 3px;
-        }
 
         /* Content */
         .tl-content {
@@ -233,6 +222,20 @@
 
         /* Marker base class (no Leaflet default icon styling) */
         .conf-map-marker { background: none; border: none; }
+
+        /* Pins drop onto the map one by one; delays are set inline. */
+        .conf-pin {
+            display: block;
+            line-height: 0;
+            animation: pin-drop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+        @keyframes pin-drop {
+            from { opacity: 0; transform: translateY(-18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .conf-pin { animation: none; }
+        }
 
         @media (max-width: 820px) {
             .conf-layout {
@@ -417,7 +420,7 @@
         }).addTo(map);
 
         /* Custom SVG markers matching the timeline dots */
-        function makeIcon(type) {
+        function makeIcon(type, index) {
             var cfg = {
                 presented: { fill: '#2563eb', stroke: '#1d4ed8', dash: '' },
                 upcoming:  { fill: 'none',    stroke: '#2563eb', dash: 'stroke-dasharray="3 2"' },
@@ -428,8 +431,9 @@
                 + '<circle cx="7" cy="7" r="5" fill="' + cfg.fill + '" stroke="' + cfg.stroke + '" stroke-width="2" ' + cfg.dash + '/>'
                 + '</svg>';
 
+            /* Pins drop in one after another (see .conf-pin in the styles). */
             return L.divIcon({
-                html: svg,
+                html: '<span class="conf-pin" style="animation-delay:' + (250 + index * 110) + 'ms">' + svg + '</span>',
                 className: 'conf-map-marker',
                 iconSize: [14, 14],
                 iconAnchor: [7, 7],
@@ -485,16 +489,16 @@
 
         var bounds = [];
 
-        venues.forEach(function (v) {
+        venues.forEach(function (v, i) {
             var labelColor = v.type === 'attended' ? '#9ca3af' : '#2563eb';
-            var label = v.tag ? v.tag : (v.type === 'attended' ? 'Attended' : 'Presented');
+            var label = { presented: 'Presented', upcoming: 'Forthcoming', attended: 'Attended' }[v.type];
             var html = '<div style="max-width:210px">'
                 + '<strong style="font-size:0.84em;line-height:1.4;display:block;margin-bottom:3px">' + v.title + '</strong>'
                 + '<span style="color:#6b7280;font-size:0.79em">' + v.meta + '</span><br>'
                 + '<span style="color:' + labelColor + ';font-size:0.74em;font-weight:700;text-transform:uppercase;letter-spacing:0.05em">' + label + '</span>'
                 + '</div>';
 
-            L.marker([v.lat, v.lng], { icon: makeIcon(v.type) })
+            L.marker([v.lat, v.lng], { icon: makeIcon(v.type, i) })
                 .addTo(map)
                 .bindPopup(html, { maxWidth: 240 });
 

@@ -30,6 +30,26 @@ BibTeX cite buttons, the scroll-to-top button, the mobile menu, and the
 footer date are all defined once in `site.js` and apply to every page that
 loads it. Don't copy them back into individual pages.
 
+The animations live there too, and all of them switch off for visitors whose
+system asks for reduced motion:
+
+- Paper, teaching and timeline entries below the fold fade in as they scroll
+  into view; the conference timeline appears entry by entry.
+- The theme toggle spreads the new theme out in a circle from the button
+  (browsers with View Transitions) or fades the colours (others).
+- Abstracts slide open and closed.
+- Moving between pages cross-fades while the header stays put
+  (`@view-transition` in `styles.css`).
+- Paper and teaching entries lift on hover, with an accent edge.
+- Pages opt in to two extras with an attribute on `<body>`:
+  `data-reading-progress` (progress bar, used on `research.html`) and
+  `data-network-background` (drifting network, used on `index.html`).
+- An element with `data-typewriter="A|B|C"` types and deletes each phrase in
+  turn (the tagline under the name on `index.html`).
+
+The map pins on `conferences.html` drop in one by one; that animation is in
+the page's own styles.
+
 The footer's "last updated" text comes from a single `SITE_UPDATED` constant
 at the top of `site.js`. The text in each page's footer is only a fallback
 for visitors with JavaScript disabled — if you change one, change both, or
