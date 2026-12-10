@@ -44,8 +44,6 @@ system asks for reduced motion:
 - Pages opt in to two extras with an attribute on `<body>`:
   `data-reading-progress` (progress bar, used on `research.html`) and
   `data-network-background` (drifting network, used on `index.html`).
-- An element with `data-typewriter="A|B|C"` types and deletes each phrase in
-  turn (the tagline under the name on `index.html`).
 
 The map pins on `conferences.html` drop in one by one; that animation is in
 the page's own styles.

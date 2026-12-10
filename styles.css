@@ -190,7 +190,6 @@ h2 {
 
 /* Header subtitle and modal title */
 header h2,
-.header-tagline,
 .cv-modal-title {
     letter-spacing: 0.01em;
     font-size: 0.88em;
@@ -810,23 +809,6 @@ body.cv-modal-open .cv-modal {
     translate: none;
 }
 
-/* --- Home page tagline (typewriter) ------------------------ */
-.header-tagline {
-    min-height: 1.5em;
-}
-.typewriter-caret {
-    display: inline-block;
-    width: 2px;
-    height: 1em;
-    margin-left: 2px;
-    vertical-align: -0.12em;
-    background: var(--accent);
-    animation: caret-blink 1s steps(1) infinite;
-}
-@keyframes caret-blink {
-    50% { opacity: 0; }
-}
-
 /* --- Network background (home page) ------------------------ */
 .network-bg {
     position: fixed;
@@ -1001,7 +983,6 @@ html:not([data-vt="theme"]) header {
     .abstract-toggle .toggle-icon { transition: none; }
     .paper-entry:hover,
     .teaching-entry:hover { transform: none; }
-    .typewriter-caret { animation: none; }
     @view-transition { navigation: none; }
 }
 

@@ -10,7 +10,6 @@
      · Scroll-to-top button and reading progress bar
      · Mobile hamburger menu
      · Reveal-on-scroll animations
-     · Typewriter tagline                   index.html
      · Network background                   index.html
 
    Every animation is skipped for visitors whose system asks for
@@ -364,53 +363,6 @@
             el.style.transition = '';
             revealObserver.observe(el);
         });
-    }
-
-    /* ── Typewriter tagline (index.html) ───────────────────── */
-    /* <p data-typewriter="A|B|C">A</p> types and deletes each phrase in
-       turn. Screen readers get the full list once, not the animation. */
-    var typewriter = document.querySelector('[data-typewriter]');
-    if (typewriter && !reduceMotion) {
-        var phrases = typewriter.getAttribute('data-typewriter').split('|');
-        typewriter.setAttribute('aria-label', phrases.join(', '));
-        typewriter.textContent = '';
-
-        var typed = document.createElement('span');
-        typed.setAttribute('aria-hidden', 'true');
-        typed.textContent = phrases[0];
-        var caret = document.createElement('span');
-        caret.className = 'typewriter-caret';
-        caret.setAttribute('aria-hidden', 'true');
-        typewriter.appendChild(typed);
-        typewriter.appendChild(caret);
-
-        var phrase = 0;
-        var chars = phrases[0].length;
-        var deleting = true;
-
-        var tick = function () {
-            var text = phrases[phrase];
-            var delay;
-            if (deleting) {
-                chars -= 1;
-                delay = 35;
-                if (chars === 0) {
-                    deleting = false;
-                    phrase = (phrase + 1) % phrases.length;
-                    delay = 350;
-                }
-            } else {
-                chars += 1;
-                delay = 70;
-                if (chars === text.length) {
-                    deleting = true;
-                    delay = 2200;
-                }
-            }
-            typed.textContent = phrases[phrase].slice(0, chars);
-            setTimeout(tick, delay);
-        };
-        setTimeout(tick, 2600);
     }
 
     /* ── Network background (index.html) ───────────────────── */
