@@ -11,7 +11,7 @@
      · Scroll-to-top button and reading progress bar
      · Mobile hamburger menu
      · Reveal-on-scroll animations
-     · Network background                   index.html
+     · Network background                   every page
 
    Every animation is skipped for visitors whose system asks for
    reduced motion.
@@ -382,10 +382,9 @@
         });
     }
 
-    /* ── Network background (index.html) ───────────────────── */
-    /* Faint dots drift and link up when close, behind the page.
-       Opt in with <body data-network-background>. */
-    if (document.body.hasAttribute('data-network-background') && !reduceMotion) {
+    /* ── Network background (every page) ───────────────────── */
+    /* Faint dots drift and link up when close, behind the page. */
+    if (!reduceMotion) {
         var canvas = document.createElement('canvas');
         canvas.className = 'network-bg';
         canvas.setAttribute('aria-hidden', 'true');
