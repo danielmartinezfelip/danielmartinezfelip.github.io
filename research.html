@@ -87,26 +87,26 @@
             align-items: center;
             gap: 5px;
             padding: 2px 8px;
-            border-radius: 99px;
+            border-radius: var(--radius-pill);
             font-size: 0.68em;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
         }
         .badge-jmp {
-            background: rgba(124, 58, 237, 0.08);
-            border: 1px solid rgba(124, 58, 237, 0.3);
-            color: #7c3aed;
+            background: color-mix(in srgb, var(--jmp) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--jmp) 30%, transparent);
+            color: var(--jmp);
         }
         .badge-oa {
-            background: rgba(217, 119, 6, 0.08);
-            border: 1px solid rgba(217, 119, 6, 0.3);
-            color: #d97706;
+            background: color-mix(in srgb, var(--open-access) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--open-access) 30%, transparent);
+            color: var(--open-access);
         }
         .badge-forthcoming {
-            background: rgba(5, 150, 105, 0.08);
-            border: 1px solid rgba(5, 150, 105, 0.3);
-            color: #059669;
+            background: color-mix(in srgb, var(--forthcoming) 8%, transparent);
+            border: 1px solid color-mix(in srgb, var(--forthcoming) 30%, transparent);
+            color: var(--forthcoming);
         }
 
 
@@ -170,7 +170,7 @@
             min-width: 1.6em;
             padding: 0 5px;
             border: 1px solid var(--accent);
-            border-radius: 999px;
+            border-radius: var(--radius-pill);
             color: var(--accent);
             font-weight: 600;
             text-align: center;

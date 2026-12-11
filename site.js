@@ -7,6 +7,7 @@
      · Document modal (CV, thesis summary, …)
      · Abstract toggles (animated)          research.html
      · BibTeX cite buttons                  research.html
+     · Toast messages (showToast)
      · Scroll-to-top button and reading progress bar
      · Mobile hamburger menu
      · Reveal-on-scroll animations
@@ -214,41 +215,57 @@
         });
     });
 
-    /* ── BibTeX cite buttons ───────────────────────────────── */
-    function flashCopied(btn) {
-        btn.textContent = 'Copied!';
-        btn.classList.add('copied');
+    /* ── Toast messages ────────────────────────────────────── */
+    /* A short notice in the bottom corner, read out by screen readers. */
+    var toastRegion = document.createElement('div');
+    toastRegion.className = 'toast-region';
+    toastRegion.setAttribute('role', 'status');
+    toastRegion.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toastRegion);
+
+    function showToast(message, isError) {
+        var toast = document.createElement('div');
+        toast.className = 'toast' + (isError ? ' toast-error' : '');
+        toast.textContent = message;
+        toastRegion.appendChild(toast);
+        requestAnimationFrame(function () { toast.classList.add('visible'); });
         setTimeout(function () {
-            btn.textContent = 'Cite';
-            btn.classList.remove('copied');
-        }, 2000);
+            toast.classList.remove('visible');
+            setTimeout(function () { toast.remove(); }, 300);
+        }, 2600);
     }
 
-    function copyFallback(text, done) {
+    /* ── BibTeX cite buttons ───────────────────────────────── */
+    function copyFallback(text) {
         var ta = document.createElement('textarea');
         ta.value = text;
         ta.setAttribute('readonly', '');
         ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
         document.body.appendChild(ta);
         ta.select();
-        try {
-            document.execCommand('copy');
-            done();
-        } catch (e) { /* clipboard unavailable — leave the button alone */ }
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
         document.body.removeChild(ta);
+        return ok;
     }
 
     document.querySelectorAll('.cite-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var bib = btn.getAttribute('data-bib') || '';
-            var done = function () { flashCopied(btn); };
+            var done = function () {
+                btn.classList.add('copied');
+                setTimeout(function () { btn.classList.remove('copied'); }, 2000);
+                showToast('BibTeX copied to clipboard');
+            };
+            var fallback = function () {
+                if (copyFallback(bib)) done();
+                else showToast('Couldn\u2019t copy \u2014 your browser blocked the clipboard', true);
+            };
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(bib).then(done, function () {
-                    copyFallback(bib, done);
-                });
+                navigator.clipboard.writeText(bib).then(done, fallback);
             } else {
-                copyFallback(bib, done);
+                fallback();
             }
         });
     });

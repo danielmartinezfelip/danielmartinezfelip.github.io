@@ -26,11 +26,23 @@ manager: what is in the repository is what is served.
 ### Shared code lives in `site.js`
 
 Theme toggle, the document modal (CV and thesis summary), abstract toggles,
-BibTeX cite buttons, the scroll-to-top button, the mobile menu, and the
-footer date are all defined once in `site.js` and apply to every page that
+BibTeX cite buttons, toast messages (`showToast`), the scroll-to-top button,
+the mobile menu, and the footer date are all defined once in `site.js` and apply to every page that
 loads it. Don't copy them back into individual pages.
 
-The animations live there too, and all of them switch off for visitors whose
+### Colours and corners live in `styles.css` variables
+
+The `:root` block at the top of `styles.css` names every colour and corner
+size the site uses: the theme colours, accent tints (`--accent-soft`,
+`--accent-tint`, `--accent-line`), status colours (`--success`, `--jmp`,
+`--open-access`, `--forthcoming`) and corners (`--radius`, `--radius-soft`,
+`--radius-sm`, `--radius-pill`). Use these instead of writing raw values, so
+a colour change happens in one place. Dark mode overrides them in one block
+for the system setting and one for the toggle.
+
+### Animations
+
+The animations live in `site.js` too, and all of them switch off for visitors whose
 system asks for reduced motion:
 
 - Paper, teaching and timeline entries below the fold fade in as they scroll
