@@ -42,8 +42,25 @@
     --border: rgba(15, 23, 42, 0.12);
     --shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
     --shadow-hover: 0 22px 50px rgba(15, 23, 42, 0.18);
-    --radius: 16px;
-    --radius-soft: 12px;
+
+    /* Tints of the accent blue, the same in light and dark mode */
+    --accent-soft: rgba(37, 99, 235, 0.06);   /* hover backgrounds */
+    --accent-tint: rgba(37, 99, 235, 0.08);   /* selected backgrounds */
+    --accent-line: rgba(37, 99, 235, 0.35);   /* selected borders */
+
+    /* Status colours */
+    --success: #15803d;                        /* done, copied */
+    --success-soft: rgba(22, 163, 74, 0.07);
+    --success-line: rgba(22, 163, 74, 0.4);
+    --jmp: #7c3aed;                            /* job market paper */
+    --open-access: #d97706;
+    --forthcoming: #059669;
+
+    /* Corners */
+    --radius: 16px;        /* page cards */
+    --radius-soft: 12px;   /* inner cards, buttons */
+    --radius-sm: 8px;      /* small boxes */
+    --radius-pill: 999px;  /* pills and tags */
 }
 
 /* --- Base -------------------------------------------------- */
@@ -116,7 +133,7 @@ nav ul li a {
     font-weight: 600;
     letter-spacing: 0.01em;
     padding: 6px 14px;
-    border-radius: 12px;
+    border-radius: var(--radius-soft);
     border: 1px solid transparent;
     display: inline-block;
     transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
@@ -125,13 +142,13 @@ nav ul li a {
 nav ul li a:hover {
     color: var(--text);
     border-color: rgba(15, 23, 42, 0.15);
-    background-color: rgba(37, 99, 235, 0.06);
+    background-color: var(--accent-soft);
 }
 
 nav ul li a.nav-active {
     color: var(--accent);
-    border-color: rgba(37, 99, 235, 0.35);
-    background-color: rgba(37, 99, 235, 0.08);
+    border-color: var(--accent-line);
+    background-color: var(--accent-tint);
 }
 
 /* --- Content / Cards -------------------------------------- */
@@ -170,7 +187,7 @@ nav ul li a.nav-active {
     max-width: 180px;
     height: auto;
     margin: 0 auto;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--border);
 }
 
@@ -362,7 +379,7 @@ body.cv-modal-open .cv-backdrop {
     flex: 1;
     width: 100%;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius-soft);
     background: var(--surface);
     box-shadow: var(--shadow);
 }
@@ -470,16 +487,18 @@ body.cv-modal-open .cv-modal {
 .keyword-tag {
     font-size: 0.7em;
     padding: 2px 8px;
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     background: var(--surface-alt);
     border: 1px solid var(--border);
     color: var(--muted);
     font-family: inherit;
 }
 
-/* --- Dark mode (system preference) ------------------------ */
+/* --- Dark mode -------------------------------------------- */
+/* Follows the system setting unless the visitor chose light with the
+   toggle; [data-theme="dark"] is the toggle's choice. */
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
         --background: #111111;
         --surface: #1e1e1e;
         --surface-alt: #282828;
@@ -488,28 +507,12 @@ body.cv-modal-open .cv-modal {
         --accent: #60a5fa;
         --accent-strong: #93c5fd;
         --border: rgba(255, 255, 255, 0.10);
-        --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-        --shadow-hover: 0 22px 50px rgba(0, 0, 0, 0.45);
+        --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        --shadow-hover: 0 22px 50px rgba(0, 0, 0, 0.55);
+        --success: #4ade80;
     }
-
 }
 
-/* --- Force light mode (overrides system dark) ------------- */
-[data-theme="light"] {
-    --background: #f5f3ef;
-    --surface: #ffffff;
-    --surface-alt: #f3f4f6;
-    --text: #1f2937;
-    --muted: #4b5563;
-    --accent: #2563eb;
-    --accent-strong: #1d4ed8;
-    --border: rgba(15, 23, 42, 0.12);
-    --shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
-    --shadow-hover: 0 22px 50px rgba(15, 23, 42, 0.18);
-}
-
-
-/* --- Force dark mode -------------------------------------- */
 [data-theme="dark"] {
     --background: #111111;
     --surface: #1e1e1e;
@@ -521,8 +524,8 @@ body.cv-modal-open .cv-modal {
     --border: rgba(255, 255, 255, 0.10);
     --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     --shadow-hover: 0 22px 50px rgba(0, 0, 0, 0.55);
+    --success: #4ade80;
 }
-
 
 /* --- Scroll-to-top button --------------------------------- */
 .scroll-top-btn {
@@ -557,6 +560,40 @@ body.cv-modal-open .cv-modal {
     background: var(--surface-alt);
     color: var(--text);
     border-color: var(--muted);
+}
+
+/* --- Toast messages --------------------------------------- */
+.toast-region {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 1300;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+.toast {
+    padding: 10px 18px;
+    border-radius: var(--radius-soft);
+    background: var(--text);
+    color: var(--surface);
+    font-size: 0.9em;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.toast-error {
+    background: #b91c1c;
+    color: #fff;
 }
 
 /* --- Mobile hamburger menu -------------------------------- */
@@ -650,17 +687,13 @@ body.cv-modal-open .cv-modal {
 }
 .pipeline-stage.done {
     background: transparent;
-    border-color: rgba(22, 163, 74, 0.35);
-    color: #15803d;
+    border-color: var(--success-line);
+    color: var(--success);
     opacity: 1;
 }
-[data-theme="dark"] .pipeline-stage.done { color: #4ade80; }
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .pipeline-stage.done { color: #4ade80; }
-}
 .pipeline-stage.active {
-    background: rgba(37, 99, 235, 0.08);
-    border-color: rgba(37, 99, 235, 0.4);
+    background: var(--accent-tint);
+    border-color: var(--accent-line);
     color: var(--accent);
     font-weight: 700;
     opacity: 1;
@@ -681,7 +714,7 @@ body.cv-modal-open .cv-modal {
 .replication-button {
     background: transparent;
     border: 1px solid var(--border);
-    border-radius: 99px;
+    border-radius: var(--radius-pill);
     padding: 3px 11px;
     color: var(--muted);
     font-size: 0.82em;
@@ -698,17 +731,13 @@ body.cv-modal-open .cv-modal {
 .replication-button:hover {
     color: var(--text);
     border-color: var(--accent);
-    background-color: rgba(37, 99, 235, 0.06);
+    background-color: var(--accent-soft);
     text-decoration: none;
 }
 .cite-btn.copied {
-    color: #15803d;
-    border-color: rgba(22, 163, 74, 0.4);
-    background: rgba(22, 163, 74, 0.07);
-}
-[data-theme="dark"] .cite-btn.copied { color: #4ade80; }
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) .cite-btn.copied { color: #4ade80; }
+    color: var(--success);
+    border-color: var(--success-line);
+    background: var(--success-soft);
 }
 
 /* --- Last updated (footer) -------------------------------- */
@@ -780,7 +809,7 @@ body.cv-modal-open .cv-modal {
     display: none;
     margin-top: 10px;
     padding: 10px 13px;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--surface-alt);
     border: 1px solid var(--border);
     font-size: 0.88em;
@@ -915,6 +944,8 @@ html:not([data-vt="theme"]) header {
     #conf-map,
     .map-legend,
     .reading-progress,
+    .toast-region,
+    .home-actions,
     .network-bg {
         display: none !important;
     }
@@ -975,6 +1006,7 @@ html:not([data-vt="theme"]) header {
 @media (prefers-reduced-motion: reduce) {
     .card { transition: none; }
     .scroll-top-btn { transition: none; }
+    .toast { transition: none; }
     .hamburger-line { transition: none; }
     .paper-entry,
     .teaching-entry,
