@@ -53,9 +53,9 @@ system asks for reduced motion:
 - Moving between pages cross-fades while the header stays put
   (`@view-transition` in `styles.css`).
 - Paper and teaching entries lift on hover, with an accent edge.
-- Pages opt in to two extras with an attribute on `<body>`:
-  `data-reading-progress` (progress bar, used on `research.html`) and
-  `data-network-background` (drifting network, used on `index.html`).
+- Faint dots drift and link up behind every page (the network background).
+- Pages opt in to a reading-progress bar with `<body data-reading-progress>`
+  (used on `research.html`).
 
 The map pins on `conferences.html` drop in one by one; that animation is in
 the page's own styles.
