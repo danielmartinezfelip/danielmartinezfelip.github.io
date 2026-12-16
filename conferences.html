@@ -107,13 +107,26 @@
             line-height: 1.4;
         }
 
+        /* Talk number, used by the "Presented at" links on research.html */
+        .tl-num {
+            display: inline-block;
+            margin-right: 4px;
+            padding: 0 5px;
+            border: 1px solid var(--accent-line);
+            border-radius: var(--radius-sm);
+            color: var(--accent);
+            font-size: 0.86em;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
         .tl-venue.attended {
             font-weight: 400;
             color: var(--muted);
         }
 
         /* Highlight the talk a research.html "Presented at" link points to */
-        .tl-entry[id] { scroll-margin-top: 150px; }
+        .tl-entry[id] { scroll-margin-top: 110px; }
         .tl-entry:target .tl-content {
             background: color-mix(in srgb, var(--accent) 12%, transparent);
             box-shadow: 0 0 0 2px var(--accent);
@@ -254,8 +267,11 @@
     <div class="container">
         <header class="card">
             <div class="header-brand">
-                <h1>Daniel Martínez-Felip</h1>
-                <h2>Conferences &amp; Seminars</h2>
+                <a class="header-avatar-link" href="index.html" aria-label="Home"><img class="header-avatar" src="DanielMartinezFelip.jpg" alt="" width="46" height="46"></a>
+                <div class="header-text">
+                    <h1>Daniel Martínez-Felip</h1>
+                    <h2>Conferences &amp; Seminars</h2>
+                </div>
             </div>
             <nav>
                 <ul>
@@ -285,9 +301,10 @@
                             <span class="tl-year">2026</span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://wcere2026.org/" target="_blank" rel="noopener">7th World Congress of Environmental and Resource Economists (WCERE)</a></div>
+                                <div class="tl-venue"><span class="tl-num" title="Talk 7">#7</span> Presentation at the <a href="https://wcere2026.org/" target="_blank" rel="noopener">7th World Congress of Environmental and Resource Economists (WCERE)</a></div>
                                 <div class="tl-meta">Carcavelos, Portugal · July 2026</div>
                                 <div class="tl-meta">Session: Thresholds, Cooperation, and Behaviour</div>
+                                <div class="tl-meta tl-paper">Paper: <a href="research.html#paper-norm-heterogeneity">Norm heterogeneity and the emergence of cooperation</a></div>
                             </div>
                         </li>
 
@@ -295,8 +312,9 @@
                             <span class="tl-year"></span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://www.aares.org.au/conference-2026/" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
+                                <div class="tl-venue"><span class="tl-num" title="Talk 6">#6</span> Presentation at the <a href="https://www.aares.org.au/conference-2026/" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
                                 <div class="tl-meta">Adelaide, Australia · Feb 2026</div>
+                                <div class="tl-meta tl-paper">Paper: <a href="research.html#paper-social-exclusion">From disapproval to social exclusion</a></div>
                             </div>
                         </li>
 
@@ -304,8 +322,9 @@
                             <span class="tl-year">2025</span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
-                                <div class="tl-venue">Presentation at the Department of Economics, Universitat Jaume I</div>
+                                <div class="tl-venue"><span class="tl-num" title="Talk 5">#5</span> Presentation at the Department of Economics, Universitat Jaume I</div>
                                 <div class="tl-meta">Castellón de la Plana, Spain · Oct 2025</div>
+                                <div class="tl-meta tl-paper">Paper: <a href="research.html#paper-social-exclusion">From disapproval to social exclusion</a></div>
                             </div>
                         </li>
 
@@ -313,8 +332,9 @@
                             <span class="tl-year"></span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://sites.unica.it/beencagliari/" target="_blank" rel="noopener">14th Behavioral and Experimental Economics Network (BEEN) Meeting</a></div>
+                                <div class="tl-venue"><span class="tl-num" title="Talk 4">#4</span> Presentation at the <a href="https://sites.unica.it/beencagliari/" target="_blank" rel="noopener">14th Behavioral and Experimental Economics Network (BEEN) Meeting</a></div>
                                 <div class="tl-meta">University of Cagliari, Italy · Sep 2025</div>
+                                <div class="tl-meta tl-paper">Paper: <a href="research.html#paper-social-exclusion">From disapproval to social exclusion</a></div>
                             </div>
                         </li>
 
@@ -322,8 +342,9 @@
                             <span class="tl-year"></span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://www.aares.org.au/events/AARES-2025-Conference" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
+                                <div class="tl-venue"><span class="tl-num" title="Talk 3">#3</span> Presentation at the <a href="https://www.aares.org.au/events/AARES-2025-Conference" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
                                 <div class="tl-meta">Brisbane, Australia · Feb 2025</div>
+                                <div class="tl-meta tl-paper">Paper: <a href="research.html#paper-normative-expectations">How does experienced behaviour change normative expectations…?</a></div>
                             </div>
                         </li>
 
@@ -331,8 +352,9 @@
                             <span class="tl-year">2024</span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
-                                <div class="tl-venue">Presentation and session chair at the <a href="https://sites.google.com/view/reecap/reecap-events/other-events-and-webinars/2024-webinars?authuser=0" target="_blank" rel="noopener">REECAP Webinar</a></div>
+                                <div class="tl-venue"><span class="tl-num" title="Talk 2">#2</span> Presentation and session chair at the <a href="https://sites.google.com/view/reecap/reecap-events/other-events-and-webinars/2024-webinars?authuser=0" target="_blank" rel="noopener">REECAP Webinar</a></div>
                                 <div class="tl-meta">Online · Nov 2024</div>
+                                <div class="tl-meta tl-paper">Paper: <a href="research.html#paper-normative-expectations">How does experienced behaviour change normative expectations…?</a></div>
                             </div>
                         </li>
 
@@ -340,7 +362,7 @@
                             <span class="tl-year"></span>
                             <div class="tl-dot-col"><span class="tl-dot"></span></div>
                             <div class="tl-content">
-                                <div class="tl-venue">Presentation at the <a href="https://www.aares.org.au/AARES2024" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
+                                <div class="tl-venue"><span class="tl-num" title="Talk 1">#1</span> Presentation at the <a href="https://www.aares.org.au/AARES2024" target="_blank" rel="noopener">Australasian Agricultural and Resource Economics Society (AARES) Conference</a></div>
                                 <div class="tl-meta">Canberra, Australia · Feb 2024</div>
                             </div>
                         </li>
@@ -422,10 +444,10 @@
         /* Custom SVG markers matching the timeline dots */
         function makeIcon(type, index) {
             var cfg = {
-                presented: { fill: '#2563eb', stroke: '#1d4ed8', dash: '' },
-                upcoming:  { fill: 'none',    stroke: '#2563eb', dash: 'stroke-dasharray="3 2"' },
+                presented: { fill: '#6b3fb8', stroke: '#56309a', dash: '' },
+                upcoming:  { fill: 'none',    stroke: '#6b3fb8', dash: 'stroke-dasharray="3 2"' },
                 attended:  { fill: 'none',    stroke: '#9ca3af', dash: '' }
-            }[type] || { fill: '#2563eb', stroke: '#1d4ed8', dash: '' };
+            }[type] || { fill: '#6b3fb8', stroke: '#56309a', dash: '' };
 
             var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14">'
                 + '<circle cx="7" cy="7" r="5" fill="' + cfg.fill + '" stroke="' + cfg.stroke + '" stroke-width="2" ' + cfg.dash + '/>'
@@ -446,36 +468,42 @@
             {
                 lat: 38.688, lng: -9.333,
                 type: 'presented',
+                num: 7,
                 title: '7th World Congress of Environmental and Resource Economists (WCERE)',
                 meta: 'Carcavelos, Portugal · July 2026 · Session: Thresholds, Cooperation, and Behaviour'
             },
             {
                 lat: -34.929, lng: 138.601,
                 type: 'presented',
+                num: 6,
                 title: 'Australasian Agricultural and Resource Economics Society (AARES) Conference',
                 meta: 'Adelaide, Australia · Feb 2026'
             },
             {
                 lat: 39.986, lng: -0.051,
                 type: 'presented',
+                num: 5,
                 title: 'Department of Economics, Universitat Jaume I',
                 meta: 'Castellón de la Plana, Spain · Oct 2025'
             },
             {
                 lat: 39.224, lng: 9.122,
                 type: 'presented',
+                num: 4,
                 title: '14th Behavioral and Experimental Economics Network (BEEN) Meeting',
                 meta: 'University of Cagliari, Italy · Sep 2025'
             },
             {
                 lat: -27.470, lng: 153.025,
                 type: 'presented',
+                num: 3,
                 title: 'Australasian Agricultural and Resource Economics Society (AARES) Conference',
                 meta: 'Brisbane, Australia · Feb 2025'
             },
             {
                 lat: -35.281, lng: 149.130,
                 type: 'presented',
+                num: 1,
                 title: 'Australasian Agricultural and Resource Economics Society (AARES) Conference',
                 meta: 'Canberra, Australia · Feb 2024'
             },
@@ -490,10 +518,10 @@
         var bounds = [];
 
         venues.forEach(function (v, i) {
-            var labelColor = v.type === 'attended' ? '#9ca3af' : '#2563eb';
+            var labelColor = v.type === 'attended' ? '#9ca3af' : '#6b3fb8';
             var label = { presented: 'Presented', upcoming: 'Forthcoming', attended: 'Attended' }[v.type];
             var html = '<div style="max-width:210px">'
-                + '<strong style="font-size:0.84em;line-height:1.4;display:block;margin-bottom:3px">' + v.title + '</strong>'
+                + '<strong style="font-size:0.84em;line-height:1.4;display:block;margin-bottom:3px">' + (v.num ? '#' + v.num + ' · ' : '') + v.title + '</strong>'
                 + '<span style="color:#6b7280;font-size:0.79em">' + v.meta + '</span><br>'
                 + '<span style="color:' + labelColor + ';font-size:0.74em;font-weight:700;text-transform:uppercase;letter-spacing:0.05em">' + label + '</span>'
                 + '</div>';

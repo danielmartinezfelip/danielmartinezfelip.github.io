@@ -18,7 +18,7 @@ manager: what is in the repository is what is served.
 | `404.html` | Not-found page |
 | `styles.css` | All shared styling, including dark mode and print |
 | `site.js` | All shared behaviour (see below) |
-| `fonts/` | Self-hosted Inter (variable, latin + latin-ext) |
+| `fonts/` | Self-hosted Inter (body) and Source Serif 4 (headings, paper titles); variable, latin + latin-ext |
 | `vendor/leaflet/` | Self-hosted Leaflet 1.9.4 for the conference map |
 | `scripts/` | Validation scripts run by CI |
 | `og-card.jpg` | 1200×630 social preview card |
@@ -47,12 +47,12 @@ system asks for reduced motion:
 
 - Paper, teaching and timeline entries below the fold fade in as they scroll
   into view; the conference timeline appears entry by entry.
-- The theme toggle spreads the new theme out in a circle from the button
-  (browsers with View Transitions) or fades the colours (others).
 - Abstracts slide open and closed.
 - Moving between pages cross-fades while the header stays put
   (`@view-transition` in `styles.css`).
-- Paper and teaching entries lift on hover, with an accent edge.
+- Paper and teaching entries are cards whose border lights up on hover.
+
+The theme toggle switches light/dark instantly, with no transition.
 - Faint dots drift and link up behind every page (the network background).
 - Pages opt in to a reading-progress bar with `<body data-reading-progress>`
   (used on `research.html`).
@@ -115,8 +115,13 @@ block a merge.
 ## Adding a publication
 
 Edit `research.html` only. Each entry is a `.paper-entry` block; copy an
-existing one. The `Cite` button reads its BibTeX from the button's `data-bib`
-attribute. Adding the `badge-jmp` badge marks an entry as the job market
+existing one. The `BibTeX` button reads its BibTeX from the button's `data-bib`
+attribute. Keywords sit inside the abstract, so they show only when it is open.
+
+Talks on `conferences.html` are numbered oldest first (`#1` is the earliest);
+a paper's "Presented at" links show those same numbers and point to the talk's
+id, and each talk links back to its paper. When adding a talk, give it the
+next number on both pages and in the map's `venues` list. Adding the `badge-jmp` badge marks an entry as the job market
 paper, which is what the home page card looks for.
 
 ## Custom domain
