@@ -61,135 +61,102 @@
     }
     </script>
 <style>
-    /* --- Profile / sidebar ---------------------------------- */
-    .contact-icons {
+    /* --- Home layout ---------------------------------------- */
+    /* Every block of text sits on a card, so the network background
+       only shows in the gaps between them (as on research.html). */
+    .home-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+    }
+    .home-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-soft);
+        box-shadow: var(--shadow);
+        padding: 22px 26px;
+    }
+    .home-card h2 {
+        margin: 0 0 10px;
+    }
+    .home-card p {
+        margin: 0 0 14px;
+    }
+    .home-card p:last-child {
+        margin-bottom: 0;
+    }
+    .home-about    { grid-column: 1; grid-row: 1; }
+    .home-side     { grid-column: 2; grid-row: 1 / span 2; padding: 20px 22px; }
+    .home-interests { grid-column: 1; grid-row: 2; }
+
+    /* --- Side card: facts and links ------------------------- */
+    .home-side h3 {
+        margin: 0 0 6px;
+        font-size: 0.72em;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+    .home-side h3:not(:first-child) {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+    }
+    .home-side p {
+        margin: 0;
+        font-size: 0.92em;
+    }
+    .interest-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 18px;
-        margin: 4px 0 8px;
+        gap: 6px;
+    }
+    .interest-tags span {
+        font-size: 0.8em;
+        padding: 2px 9px;
+        border-radius: var(--radius-sm);
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+    .contact-icons {
+        display: grid;
+        gap: 6px;
     }
     .contact-link {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 9px;
         color: var(--muted) !important;
+        font-size: 0.92em;
         text-decoration: none;
-        transition: color 0.3s ease;
+        transition: color 0.2s ease;
     }
     .contact-link:hover {
-        color: var(--accent-strong) !important;
+        color: var(--accent) !important;
+        text-decoration: none;
     }
     .contact-link svg {
+        width: 1em;
         height: 1em;
-        width: auto;
+        flex-shrink: 0;
     }
-    .contact-link span {
-        font-size: 0.85em;
-        text-align: center;
-        white-space: nowrap;
-    }
-    /* --- Quick facts ---------------------------------------- */
-    .quick-facts {
-        margin: 12px 0 14px;
-        padding: 12px 14px;
-        border-radius: var(--radius-soft);
-        background: var(--surface-alt);
-        border: 1px solid var(--border);
-        font-size: 0.9em;
-    }
-    .quick-facts ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: grid;
-        gap: 5px;
-        color: var(--muted);
-    }
-    .quick-facts strong {
-        color: var(--text);
-    }
-    /* --- JMP feature card ----------------------------------- */
-    .jmp-card {
-        margin: 14px 0 16px;
-        padding: 14px 16px;
-        border-radius: var(--radius-soft);
-        background: color-mix(in srgb, var(--jmp) 4%, transparent);
-        border: 1px solid color-mix(in srgb, var(--jmp) 18%, transparent);
-        transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .jmp-card:hover {
-        border-color: color-mix(in srgb, var(--jmp) 30%, transparent);
-        box-shadow: var(--shadow-hover);
-    }
-    .jmp-card-label {
-        font-size: 0.7em;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.09em;
-        color: var(--jmp);
-        margin-bottom: 6px;
-    }
-    .jmp-card-title {
-        font-weight: 700;
-        font-size: 0.97em;
-        color: var(--text);
-        margin: 0 0 4px;
-        line-height: 1.4;
-    }
-    .jmp-card-title a {
-        color: var(--jmp);
-        text-decoration: none;
-    }
-    .jmp-card-title a:hover {
-        text-decoration: underline;
-    }
-    .jmp-card-authors {
-        font-size: 0.84em;
-        color: var(--muted);
-        margin: 0 0 3px;
-        font-style: normal;
-    }
-    .jmp-card-status {
-        font-size: 0.84em;
-        color: var(--muted);
-        font-weight: 600;
-        margin: 0 0 10px;
-    }
-    .jmp-card-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        align-items: center;
-    }
-    .jmp-card-actions a {
-        font-size: 0.84em;
-        font-weight: 600;
-        padding: 3px 11px;
-        border-radius: var(--radius-pill);
-        text-decoration: none;
-        border: 1px solid var(--border);
-        color: var(--muted);
-        transition: color 0.2s, border-color 0.2s, background-color 0.2s;
-    }
-    .jmp-card-actions a:hover {
-        color: var(--text);
-        border-color: var(--accent);
-        background-color: var(--accent-soft);
-        text-decoration: none;
-    }
+
     /* --- View CV / Email me --------------------------------- */
     .home-actions {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin: 4px 0 8px;
+        margin-top: 18px;
     }
     .home-action {
         display: inline-block;
-        padding: 8px 18px;
-        border-radius: var(--radius-soft);
+        padding: 7px 18px;
+        border-radius: var(--radius-sm);
         border: 1px solid var(--border);
-        background: var(--surface);
+        background: var(--surface-alt);
         color: var(--text);
         font-size: 0.92em;
         font-weight: 600;
@@ -197,7 +164,7 @@
     }
     .home-action:hover {
         color: var(--text);
-        border-color: var(--accent);
+        border-color: var(--accent-line);
         background: var(--accent-soft);
         text-decoration: none;
     }
@@ -211,21 +178,11 @@
         border-color: var(--accent-strong);
         color: var(--surface);
     }
-    .oa-label {
-        color: var(--open-access);
-        font-weight: 600;
-    }
-    .jmp-card-labels {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        margin-bottom: 6px;
-    }
-    .jmp-card-labels .jmp-card-label {
-        margin-bottom: 0;
-    }
-    .jmp-card-label-oa {
-        color: var(--open-access);
+
+    @media (max-width: 820px) {
+        .home-grid { grid-template-columns: minmax(0, 1fr); }
+        .home-about, .home-side, .home-interests { grid-column: 1; grid-row: auto; }
+        .home-card { padding: 18px 18px; }
     }
 </style>
 </head>
@@ -251,35 +208,30 @@
             <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
         </header>
         <main class="content card" id="main-content">
-            <div class="profile-layout">
-                <div class="profile-main">
+            <div class="home-grid">
+                <section class="home-card home-about">
                     <h2>About Me</h2>
-                    <div class="quick-facts card">
-                        <ul>
-                            <li><strong>Location:</strong> Castellón de la Plana, Spain</li>
-                            <li><strong>Research interests:</strong> Behavioural and experimental economics · Collective action · Social change · Norms · Institutions</li>
-                        </ul>
-                    </div>
-                    <div class="jmp-card">
-                        <div class="jmp-card-labels">
-                            <div class="jmp-card-label">Job Market Paper</div>
-                            <div class="jmp-card-label jmp-card-label-oa">Open Access</div>
-                        </div>
-                        <p class="jmp-card-title"><a href="https://doi.org/10.1016/j.socec.2026.102559" target="_blank" rel="noopener">How does experienced behaviour change normative expectations regarding socially beneficial actions?</a></p>
-                        <p class="jmp-card-authors">with Steven G.M. Schilizzi and Chi Nguyen</p>
-                        <p class="jmp-card-status">Published · <em>Journal of Behavioral and Experimental Economics</em> · <span class="oa-label">Open Access</span></p>
-                        <div class="jmp-card-actions">
-                            <a href="research.html">All Research →</a>
-                        </div>
-                    </div>
-
                     <p>I completed my PhD at the University of Western Australia (UWA), supervised by Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell. Using laboratory experiments and agent-based modelling, my PhD focused on studying the role of social norms and incentive mechanisms in shaping cooperative behaviour and collective action. My job market paper has been published in the <em>Journal of Behavioral and Experimental Economics</em>. My thesis is available online <a href="https://research-repository.uwa.edu.au/en/publications/the-interaction-of-non-financial-incentives-and-normative-expecta/" target="_blank" rel="noopener">here</a>; for a summary of the thesis and the main findings of each chapter, see <a href="https://drive.google.com/file/d/1JQnQrwjociHyd4RyVjcxcjJ1sLwfFOoq/view?usp=drivesdk" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1JQnQrwjociHyd4RyVjcxcjJ1sLwfFOoq/preview" data-modal-title="PhD Thesis Summary">this document</a>.</p>
-
                     <div class="home-actions">
                         <a class="home-action home-action-primary" href="curriculum_vitae.html" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1kkBXlPWw7fP7WqRtiiAlXHvcyDDM0kmU/preview" data-modal-title="Curriculum Vitae">View CV</a>
                         <a class="home-action" href="mailto:martinezfelipd@gmail.com">Email me</a>
                     </div>
+                </section>
 
+                <aside class="home-card home-side" aria-label="At a glance">
+                    <h3>Location</h3>
+                    <p>Castellón de la Plana, Spain</p>
+
+                    <h3>Research interests</h3>
+                    <div class="interest-tags">
+                        <span>Behavioural and experimental economics</span>
+                        <span>Collective action</span>
+                        <span>Social change</span>
+                        <span>Norms</span>
+                        <span>Institutions</span>
+                    </div>
+
+                    <h3>Links</h3>
                     <div class="contact-icons">
                         <a href="mailto:martinezfelipd@gmail.com" class="contact-link">
                             <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
@@ -306,10 +258,12 @@
                             <span>Scholar</span>
                         </a>
                     </div>
+                </aside>
 
+                <section class="home-card home-interests">
                     <h2>Research Interests</h2>
                     <p>My research interests include the economics of behaviour and behavioural change, collective action, and social change. More specifically, my current work focuses on the modelling and experimental study of the interplay between actual behaviour and normative expectations in collective action problems: which norms emerge and under what conditions, how they are sustained or destabilised, and when prosocial norms can arise endogenously without continuous external enforcement. I am also particularly interested in the drivers of endogenous behavioural change, both prosocial and antisocial, and the social enforcement mechanisms behind such dynamics, including norm breakdown and polarisation.</p>
-                </div>
+                </section>
             </div>
         </main>
         <footer class="site-footer card">
@@ -321,28 +275,6 @@
             <div>© 2026 Daniel Martínez-Felip · <span class="footer-updated">Updated December 2026</span></div>
         </footer>
     </div>
-    <script>
-        /* Sync JMP card from research.html — single source of truth */
-        (function () {
-            fetch('research.html')
-                .then(function (r) { return r.text(); })
-                .then(function (html) {
-                    var doc = new DOMParser().parseFromString(html, 'text/html');
-                    var jmpEntry = Array.from(doc.querySelectorAll('.paper-entry'))
-                        .find(function (el) { return el.querySelector('.badge-jmp'); });
-                    if (!jmpEntry) return;
-
-                    var title   = jmpEntry.querySelector('.paper-title');
-                    var authors = jmpEntry.querySelector('.paper-authors');
-                    var status  = jmpEntry.querySelector('.paper-status');
-
-                    if (title)   document.querySelector('.jmp-card-title').innerHTML      = title.innerHTML;
-                    if (authors) document.querySelector('.jmp-card-authors').textContent  = authors.textContent;
-                    if (status)  document.querySelector('.jmp-card-status').innerHTML     = status.innerHTML;
-                })
-                .catch(function () {}); /* silently keep static fallback on failure */
-        })();
-    </script>
     <script src="site.js"></script>
 </body>
 </html>
