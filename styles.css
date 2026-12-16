@@ -52,16 +52,16 @@
 :root {
     color-scheme: light dark;
     --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-    --background: #f6f5f2;
-    --surface: #ffffff;
-    --surface-alt: #f1f0ec;
-    --text: #1c1d22;
-    --muted: #5a5d68;
+    --background: #f4eddf;    /* cream */
+    --surface: #fbf7ee;       /* lighter cream for cards */
+    --surface-alt: #eee5d3;
+    --text: #2a251f;
+    --muted: #675e52;
     --accent: #6b3fb8;
     --accent-strong: #56309a;
-    --border: rgba(20, 20, 30, 0.11);
-    --shadow: 0 1px 2px rgba(20, 20, 30, 0.05);
-    --shadow-hover: 0 8px 24px rgba(20, 20, 30, 0.08);
+    --border: rgba(74, 56, 30, 0.15);
+    --shadow: 0 1px 2px rgba(74, 56, 30, 0.06);
+    --shadow-hover: 0 8px 24px rgba(74, 56, 30, 0.10);
 
     /* Tints of the accent, following it in light and dark mode */
     --accent-soft: color-mix(in srgb, var(--accent) 7%, transparent);   /* hover backgrounds */
@@ -140,8 +140,8 @@ header {
 }
 
 .header-avatar {
-    width: 46px;
-    height: 46px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     object-fit: cover;
     object-position: 50% 20%;
@@ -532,14 +532,14 @@ body.cv-modal-open .cv-modal {
    toggle; [data-theme="dark"] is the toggle's choice. */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-        --background: #131419;
-        --surface: #1c1d24;
-        --surface-alt: #25272f;
-        --text: #ecebe8;
-        --muted: #a4a6b0;
+        --background: #1b1915;
+        --surface: #24211b;
+        --surface-alt: #2f2b24;
+        --text: #f0e8d8;
+        --muted: #b0a593;
         --accent: #c9aef5;
         --accent-strong: #ddc9fb;
-        --border: rgba(255, 255, 255, 0.09);
+        --border: rgba(240, 225, 195, 0.11);
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
         --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
         --success: #86efac;
@@ -550,14 +550,14 @@ body.cv-modal-open .cv-modal {
 }
 
 [data-theme="dark"] {
-    --background: #131419;
-    --surface: #1c1d24;
-    --surface-alt: #25272f;
-    --text: #ecebe8;
-    --muted: #a4a6b0;
+    --background: #1b1915;
+    --surface: #24211b;
+    --surface-alt: #2f2b24;
+    --text: #f0e8d8;
+    --muted: #b0a593;
     --accent: #c9aef5;
     --accent-strong: #ddc9fb;
-    --border: rgba(255, 255, 255, 0.09);
+    --border: rgba(240, 225, 195, 0.11);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
     --success: #86efac;
@@ -773,11 +773,6 @@ body.cv-modal-open .cv-modal {
     border-color: var(--accent-line);
     background-color: var(--accent-soft);
     text-decoration: none;
-}
-.replication-button {
-    color: var(--success);
-    border-color: var(--success-line);
-    background: var(--success-soft);
 }
 .cite-btn.copied {
     color: var(--success);
@@ -1065,8 +1060,8 @@ header {
     }
 
     .header-avatar {
-        width: 38px;
-        height: 38px;
+        width: 48px;
+        height: 48px;
     }
 
     h1 {
