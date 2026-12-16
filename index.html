@@ -62,26 +62,16 @@
     </script>
 <style>
     /* --- Profile / sidebar ---------------------------------- */
-    .profile-photo {
-        margin: 0;
-    }
-    .photo-caption {
-        margin-top: 8px;
-        font-size: 0.85em;
-        color: var(--muted);
-        text-align: center;
-    }
     .contact-icons {
         display: flex;
         flex-wrap: wrap;
-        gap: 15px;
-        margin-top: 10px;
-        justify-content: center;
+        gap: 8px 18px;
+        margin: 4px 0 8px;
     }
     .contact-link {
-        display: flex;
-        flex-direction: column;
+        display: inline-flex;
         align-items: center;
+        gap: 6px;
         color: var(--muted) !important;
         text-decoration: none;
         transition: color 0.3s ease;
@@ -90,12 +80,11 @@
         color: var(--accent-strong) !important;
     }
     .contact-link svg {
-        margin-bottom: 4px;
         height: 1em;
         width: auto;
     }
     .contact-link span {
-        font-size: 0.75em;
+        font-size: 0.85em;
         text-align: center;
         white-space: nowrap;
     }
@@ -245,7 +234,7 @@
     <div class="container">
         <header class="card">
             <div class="header-brand">
-                <a class="header-avatar-link" href="index.html" aria-label="Home"><img class="header-avatar" src="DanielMartinezFelip.jpg" alt="" width="46" height="46"></a>
+                <a class="header-avatar-link" href="index.html" aria-label="Home"><img class="header-avatar" src="DanielMartinezFelip.jpg" alt="" width="60" height="60"></a>
                 <div class="header-text">
                     <h1>Daniel Martínez-Felip</h1>
                 </div>
@@ -263,39 +252,6 @@
         </header>
         <main class="content card" id="main-content">
             <div class="profile-layout">
-                <div class="profile-sidebar">
-                    <figure class="profile-photo">
-                        <img src="DanielMartinezFelip.jpg" alt="Daniel Martínez Felip">
-                        <figcaption class="photo-caption">PhD · University of Western Australia (UWA)</figcaption>
-                    </figure>
-
-                    <div class="contact-icons">
-                        <a href="mailto:martinezfelipd@gmail.com" class="contact-link">
-                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
-                                <path d="M2 6.2A2.2 2.2 0 0 1 4.2 4h15.6A2.2 2.2 0 0 1 22 6.2v.5l-9.51 5.33a1 1 0 0 1-.98 0L2 6.7v-.5zm0 2.79 9.03 5.06a2 2 0 0 0 1.94 0L22 8.99v8.81A2.2 2.2 0 0 1 19.8 20H4.2A2.2 2.2 0 0 1 2 17.8V8.99z"/>
-                            </svg>
-                            <span>Email</span>
-                        </a>
-                        <a href="https://www.uji.es/institucional/estructura/personal?p_departamento=93&amp;p_profesor=557126" class="contact-link">
-                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
-                                <path d="M12 3 1 8l11 5 9-4.09V15a1 1 0 0 0 2 0V8L12 3zM5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82l-6.16 2.8a2 2 0 0 1-1.68 0L5 13.18z"/>
-                            </svg>
-                            <span>UJI</span>
-                        </a>
-                        <a href="https://orcid.org/0009-0000-6979-904X" class="contact-link">
-                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
-                                <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947-.525 0-.946-.422-.946-.947 0-.516.421-.947.946-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.588-1.444 3.588-3.722 0-2.016-1.088-3.722-3.588-3.722h-2.297z"/>
-                            </svg>
-                            <span>ORCiD</span>
-                        </a>
-                        <a href="https://scholar.google.com/citations?user=IZFSPNoAAAAJ&hl=en" class="contact-link">
-                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
-                                <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
-                            </svg>
-                            <span>Scholar</span>
-                        </a>
-                    </div>
-                </div>
                 <div class="profile-main">
                     <h2>About Me</h2>
                     <div class="quick-facts card">
@@ -322,6 +278,33 @@
                     <div class="home-actions">
                         <a class="home-action home-action-primary" href="curriculum_vitae.html" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1kkBXlPWw7fP7WqRtiiAlXHvcyDDM0kmU/preview" data-modal-title="Curriculum Vitae">View CV</a>
                         <a class="home-action" href="mailto:martinezfelipd@gmail.com">Email me</a>
+                    </div>
+
+                    <div class="contact-icons">
+                        <a href="mailto:martinezfelipd@gmail.com" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
+                                <path d="M2 6.2A2.2 2.2 0 0 1 4.2 4h15.6A2.2 2.2 0 0 1 22 6.2v.5l-9.51 5.33a1 1 0 0 1-.98 0L2 6.7v-.5zm0 2.79 9.03 5.06a2 2 0 0 0 1.94 0L22 8.99v8.81A2.2 2.2 0 0 1 19.8 20H4.2A2.2 2.2 0 0 1 2 17.8V8.99z"/>
+                            </svg>
+                            <span>Email</span>
+                        </a>
+                        <a href="https://www.uji.es/institucional/estructura/personal?p_departamento=93&amp;p_profesor=557126" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
+                                <path d="M12 3 1 8l11 5 9-4.09V15a1 1 0 0 0 2 0V8L12 3zM5 13.18V17c0 1.66 3.13 3 7 3s7-1.34 7-3v-3.82l-6.16 2.8a2 2 0 0 1-1.68 0L5 13.18z"/>
+                            </svg>
+                            <span>UJI</span>
+                        </a>
+                        <a href="https://orcid.org/0009-0000-6979-904X" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
+                                <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947-.525 0-.946-.422-.946-.947 0-.516.421-.947.946-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.588-1.444 3.588-3.722 0-2.016-1.088-3.722-3.588-3.722h-2.297z"/>
+                            </svg>
+                            <span>ORCiD</span>
+                        </a>
+                        <a href="https://scholar.google.com/citations?user=IZFSPNoAAAAJ&hl=en" class="contact-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" height="1.1em" fill="currentColor">
+                                <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+                            </svg>
+                            <span>Scholar</span>
+                        </a>
                     </div>
 
                     <h2>Research Interests</h2>
