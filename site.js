@@ -320,7 +320,7 @@
        it), except the conference timeline, whose entries always appear one
        after another. Elements that appear together are staggered. */
     var REVEAL = '.section-heading, .year-label, .paper-entry, .teaching-entry, '
-        + '.tl-entry, .profile-main > *';
+        + '.tl-entry, .home-card';
     var ALWAYS_ANIMATE = '.tl-entry';
 
     if (!reduceMotion && 'IntersectionObserver' in window) {

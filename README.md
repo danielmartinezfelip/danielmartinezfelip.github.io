@@ -70,9 +70,9 @@ A pull request that changes any page, stylesheet, script, image or font
 fails the `updated-date` check until `SITE_UPDATED` and the footer
 fallbacks say the current month.
 
-The home page's job-market-paper card is populated from `research.html` at
-runtime, so the paper's title, authors and status only need editing in one
-place.
+Text never sits directly on the network background: on every page it is
+on a card (papers, courses, the home page blocks, the conference timeline)
+or on the solid header and footer. Keep new text inside a card.
 
 ## Earlier design experiments
 
@@ -88,8 +88,7 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000>. Opening the files directly with `file://`
-mostly works, but the home page's job-market card will not populate, because
-it fetches `research.html`.
+mostly works too.
 
 ## Checks
 
@@ -121,8 +120,8 @@ attribute. Keywords sit inside the abstract, so they show only when it is open.
 Talks on `conferences.html` are numbered oldest first (`#1` is the earliest);
 a paper's "Presented at" links show those same numbers and point to the talk's
 id, and each talk links back to its paper. When adding a talk, give it the
-next number on both pages and in the map's `venues` list. Adding the `badge-jmp` badge marks an entry as the job market
-paper, which is what the home page card looks for.
+next number on both pages and in the map's `venues` list. The `badge-jmp`
+badge marks an entry as the job market paper.
 
 ## Custom domain
 
