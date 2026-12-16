@@ -3,7 +3,7 @@
    Keep it here so a fix lands once instead of on every page.
 
      · Footer "last updated" stamp
-     · Theme toggle (with an animated transition)
+     · Theme toggle (instant, no animation)
      · Document modal (CV, thesis summary, …)
      · Abstract toggles (animated)          research.html
      · BibTeX cite buttons                  research.html
@@ -43,48 +43,17 @@
     }
 
     if (themeToggle) {
+        /* The theme switches instantly, with no animation: transitions are
+           switched off for the frame in which the colours change. */
         themeToggle.addEventListener('click', function () {
             var next = isDarkTheme() ? 'light' : 'dark';
-            var apply = function () {
-                root.setAttribute('data-theme', next);
-                localStorage.setItem('theme', next);
-            };
-
-            if (reduceMotion) {
-                apply();
-                return;
-            }
-
-            /* Where supported, the new theme spreads out in a circle from
-               the toggle button. */
-            if (document.startViewTransition) {
-                var rect = themeToggle.getBoundingClientRect();
-                var x = rect.left + rect.width / 2;
-                var y = rect.top + rect.height / 2;
-                var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-
-                root.setAttribute('data-vt', 'theme');
-                var transition = document.startViewTransition(apply);
-                transition.ready.then(function () {
-                    root.animate({
-                        clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)',
-                                   'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)']
-                    }, {
-                        duration: 500,
-                        easing: 'ease-in-out',
-                        pseudoElement: '::view-transition-new(root)'
-                    });
-                }).catch(function () {});
-                transition.finished.finally(function () {
-                    root.removeAttribute('data-vt');
-                });
-                return;
-            }
-
-            /* Otherwise, fade the colours. */
-            root.classList.add('theme-fading');
-            apply();
-            setTimeout(function () { root.classList.remove('theme-fading'); }, 400);
+            root.classList.add('theme-switching');
+            root.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            void root.offsetHeight;
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () { root.classList.remove('theme-switching'); });
+            });
         });
     }
 
@@ -395,11 +364,11 @@
         var nodes = [];
         var width = 0;
         var height = 0;
-        var colour = '37, 99, 235';
+        var colour = '107, 63, 184';
         var frame = null;
 
         var readColour = function () {
-            colour = isDarkTheme() ? '96, 165, 250' : '37, 99, 235';
+            colour = isDarkTheme() ? '201, 174, 245' : '107, 63, 184';
         };
 
         var resize = function () {

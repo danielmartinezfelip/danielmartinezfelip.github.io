@@ -82,62 +82,57 @@
         }
 
         /* --- Badges --------------------------------------------- */
+        .paper-badges {
+            margin-bottom: 6px;
+        }
         .badge {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            padding: 2px 8px;
-            border-radius: var(--radius-pill);
-            font-size: 0.68em;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
+            padding: 1px 7px;
+            border-radius: var(--radius-sm);
+            font-size: 0.66em;
+            font-weight: 650;
+            letter-spacing: 0.02em;
+            --badge: var(--success);
+            color: var(--badge);
+            background: color-mix(in srgb, var(--badge) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--badge) 22%, transparent);
         }
-        .badge-jmp {
-            background: color-mix(in srgb, var(--jmp) 8%, transparent);
-            border: 1px solid color-mix(in srgb, var(--jmp) 30%, transparent);
-            color: var(--jmp);
-        }
-        .badge-oa {
-            background: color-mix(in srgb, var(--open-access) 8%, transparent);
-            border: 1px solid color-mix(in srgb, var(--open-access) 30%, transparent);
-            color: var(--open-access);
-        }
-        .badge-forthcoming {
-            background: color-mix(in srgb, var(--forthcoming) 8%, transparent);
-            border: 1px solid color-mix(in srgb, var(--forthcoming) 30%, transparent);
-            color: var(--forthcoming);
-        }
-
+        .badge-peer        { --badge: var(--success); }
+        .badge-jmp         { --badge: var(--jmp); }
+        .badge-oa          { --badge: var(--open-access); }
+        .badge-forthcoming { --badge: var(--forthcoming); }
 
         /* --- Paper content -------------------------------------- */
         .paper-title {
-            font-size: 1.02em;
-            line-height: 1.4;
-            font-weight: 700;
+            font-family: var(--serif);
+            font-size: 1.08em;
+            line-height: 1.35;
+            font-weight: 650;
             color: var(--text);
         }
         .paper-title a {
-            color: var(--accent);
+            color: inherit;
             text-decoration: none;
         }
         .paper-title a:hover {
+            color: var(--accent);
             text-decoration: underline;
         }
         .paper-authors {
             display: block;
-            margin-top: 3px;
+            margin-top: 2px;
             color: var(--muted);
             font-style: normal;
-            font-size: 0.88em;
+            font-size: 0.85em;
         }
         .paper-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 4px 6px;
             align-items: center;
-            margin-top: 5px;
-            font-size: 0.84em;
+            margin-top: 2px;
+            font-size: 0.85em;
         }
         .paper-meta-item {
             display: inline-flex;
@@ -145,42 +140,36 @@
             gap: 4px;
             color: var(--muted);
         }
-        .paper-meta-item::before {
+        .paper-meta-item + .paper-meta-item::before {
             content: '·';
-            margin-right: 4px;
-        }
-        .paper-meta-item:first-child::before {
-            content: none;
+            margin-right: 2px;
         }
         .paper-status {
-            font-weight: 600;
-        }
-
-        /* --- Presentations (links to conferences.html) --------- */
-        .paper-presentations {
-            margin-top: 5px;
-            font-size: 0.84em;
-            color: var(--muted);
-        }
-        .paper-presentations-label {
-            font-style: italic;
-        }
-        .pres-ref {
-            display: inline-block;
-            min-width: 1.6em;
-            padding: 0 5px;
-            border: 1px solid var(--accent);
-            border-radius: var(--radius-pill);
             color: var(--accent);
             font-weight: 600;
-            text-align: center;
+        }
+        .paper-status em {
+            font-style: normal;
+        }
+
+        /* --- Presentations: numbers match conferences.html ------ */
+        .pres-ref {
+            display: inline-block;
+            padding: 0 5px;
+            border: 1px solid var(--accent-line);
+            border-radius: var(--radius-sm);
+            color: var(--accent);
+            font-size: 0.92em;
+            font-weight: 600;
+            line-height: 1.45;
             text-decoration: none;
-            line-height: 1.5;
         }
         .pres-ref:hover,
         .pres-ref:focus-visible {
             background: var(--accent);
-            color: #fff;
+            border-color: var(--accent);
+            color: var(--surface);
+            text-decoration: none;
         }
 
         /* --- Action buttons ------------------------------------- */
@@ -191,6 +180,11 @@
             margin-top: 10px;
             align-items: center;
         }
+
+        /* Keywords sit inside the abstract, so they show only with it. */
+        .abstract-body .paper-keywords {
+            margin-top: 10px;
+        }
     </style>
 </head>
 <body data-reading-progress>
@@ -198,8 +192,11 @@
     <div class="container">
         <header class="card">
             <div class="header-brand">
-                <h1>Daniel Martínez-Felip</h1>
-                <h2>Research</h2>
+                <a class="header-avatar-link" href="index.html" aria-label="Home"><img class="header-avatar" src="DanielMartinezFelip.jpg" alt="" width="46" height="46"></a>
+                <div class="header-text">
+                    <h1>Daniel Martínez-Felip</h1>
+                    <h2>Research</h2>
+                </div>
             </div>
             <nav>
                 <ul>
@@ -216,13 +213,15 @@
         <main class="content card" id="main-content">
 
             <!-- ── Publications ─────────────────────────────────── -->
+            <!-- "Presented at" numbers are the talk numbers on conferences.html. -->
             <div class="page-section">
                 <div class="section-heading">
                     <h2>Publications</h2>
                 </div>
 
-                <div class="paper-entry">
+                <article class="paper-entry" id="paper-norm-heterogeneity">
                     <div class="paper-badges">
+                        <span class="badge badge-peer">Peer-reviewed</span>
                         <span class="badge badge-forthcoming">Forthcoming</span>
                     </div>
                     <p>
@@ -231,13 +230,11 @@
                     </p>
                     <div class="paper-meta">
                         <span class="paper-meta-item paper-status"><em>Journal of Artificial Societies and Social Simulation (JASSS)</em></span>
-                    </div>
-                    <div class="paper-presentations">
-                        <span class="paper-presentations-label">Presented before publication:</span> <a class="pres-ref" href="conferences.html#wcere-2026" title="7th World Congress of Environmental and Resource Economists (WCERE) · Carcavelos, Portugal · Jul 2026" aria-label="Presentation 1: 7th World Congress of Environmental and Resource Economists (WCERE) · Carcavelos, Portugal · Jul 2026">1</a>
+                        <span class="paper-meta-item">Presented at <a class="pres-ref" href="conferences.html#wcere-2026" title="#7 · 7th World Congress of Environmental and Resource Economists (WCERE) · Carcavelos, Portugal · Jul 2026" aria-label="Talk 7: 7th World Congress of Environmental and Resource Economists (WCERE) · Carcavelos, Portugal · Jul 2026">#7</a></span>
                     </div>
                     <div class="paper-actions">
-                        <a class="preprint-button" href="https://doi.org/10.31235/osf.io/4tfvj_v1">Preprint</a>
-                        <a class="replication-button" href="https://osf.io/ptu9s" target="_blank" rel="noopener">Replication</a>
+                        <a class="preprint-button" href="https://doi.org/10.31235/osf.io/4tfvj_v1" target="_blank" rel="noopener">Preprint</a>
+                        <a class="replication-button" href="https://www.comses.net/codebase-release/ce1ba867-ed61-4d95-9020-495b2ff9b7b3/" target="_blank" rel="noopener">Replication</a>
                         <button class="abstract-toggle" data-abstract-toggle="abstract-3" type="button">
                             Abstract <span class="toggle-icon">▾</span>
                         </button>
@@ -247,24 +244,25 @@
   journal      = {Journal of Artificial Societies and Social Simulation},
   year         = {forthcoming},
   note         = {Preprint available at https://doi.org/10.31235/osf.io/4tfvj\_v1}
-}">Cite</button>
+}">BibTeX</button>
                     </div>
                     <div class="abstract-body" id="abstract-3">
                         The resolution of collective-action problems often depends on social norms and pressure to conform to group behaviour, yet individuals typically differ in how strongly they perceive and internalise these norms. While existing models of norm change and social tipping often assume homogeneous and static normative expectations, recent evidence suggests substantial heterogeneity in the perceived norm strength. We study how different compositions of such heterogeneity within a community shape the emergence and internalisation of cooperative behaviour. We develop a spatial agent-based model in which agents follow a conditional-cooperation norm but differ in norm strength, characterised as either tight or loose. Agents interact locally and update their cooperation thresholds endogenously through a combination of payoff-driven learning and social learning from experiencing group behaviour. Our results show that introducing a moderate share of loose-norm individuals into otherwise tight-dominated communities can facilitate the emergence of cooperative tipping points by enabling cooperation to seed and spread locally, even when agents place zero weight on social-relative-to-financial learning. However, whether cooperation becomes internalised and persists depends critically on the relative weight given to social and financial learning. A higher weight on social learning amplifies local behavioural feedbacks, sharpens tipping-point dynamics, and allows agents with tight social norms to internalise cooperation such that it can be sustained with fewer cooperating group members. Once cooperation spreads, conformity pressure stabilises cooperative behaviour among loose-social-norm agents. Taken together, our findings highlight the importance of community composition and norm-strength heterogeneity for collective-action dynamics, and show how heterogeneity in perceived norm strength can generate abrupt and persistent transitions in cooperative behaviour.
+                        <div class="paper-keywords">
+                            <span class="keyword-tag">social norms</span>
+                            <span class="keyword-tag">conditional cooperation</span>
+                            <span class="keyword-tag">norm strength heterogeneity</span>
+                            <span class="keyword-tag">social tipping points</span>
+                            <span class="keyword-tag">spatial agent-based model</span>
+                        </div>
                     </div>
-                    <div class="paper-keywords">
-                        <span class="keyword-tag">social norms</span>
-                        <span class="keyword-tag">conditional cooperation</span>
-                        <span class="keyword-tag">norm strength heterogeneity</span>
-                        <span class="keyword-tag">social tipping points</span>
-                        <span class="keyword-tag">spatial agent-based model</span>
-                    </div>
-                </div>
+                </article>
 
                 <div class="year-label">2026</div>
 
-                <div class="paper-entry">
+                <article class="paper-entry" id="paper-normative-expectations">
                     <div class="paper-badges">
+                        <span class="badge badge-peer">Peer-reviewed</span>
                         <span class="badge badge-jmp">Job Market Paper</span>
                         <span class="badge badge-oa">Open Access</span>
                     </div>
@@ -274,11 +272,10 @@
                     </p>
                     <div class="paper-meta">
                         <span class="paper-meta-item paper-status"><em>Journal of Behavioral and Experimental Economics</em></span>
-                    </div>
-                    <div class="paper-presentations">
-                        <span class="paper-presentations-label">Presented before publication:</span> <a class="pres-ref" href="conferences.html#reecap-2024" title="REECAP Webinar · Online · Nov 2024" aria-label="Presentation 1: REECAP Webinar · Online · Nov 2024">1</a> <a class="pres-ref" href="conferences.html#aares-2025" title="69th AARES Annual Conference · Brisbane, Australia · Feb 2025" aria-label="Presentation 2: 69th AARES Annual Conference · Brisbane, Australia · Feb 2025">2</a>
+                        <span class="paper-meta-item">Presented at <a class="pres-ref" href="conferences.html#reecap-2024" title="#2 · REECAP Webinar · Online · Nov 2024" aria-label="Talk 2: REECAP Webinar · Online · Nov 2024">#2</a> <a class="pres-ref" href="conferences.html#aares-2025" title="#3 · AARES Annual Conference · Brisbane, Australia · Feb 2025" aria-label="Talk 3: AARES Annual Conference · Brisbane, Australia · Feb 2025">#3</a></span>
                     </div>
                     <div class="paper-actions">
+                        <a class="preprint-button" href="https://doi.org/10.1016/j.socec.2026.102559" target="_blank" rel="noopener">Journal Website</a>
                         <a class="replication-button" href="https://osf.io/v4q9b/files/osfstorage" target="_blank" rel="noopener">Replication</a>
                         <button class="abstract-toggle" data-abstract-toggle="abstract-1" type="button">
                             Abstract <span class="toggle-icon">▾</span>
@@ -295,19 +292,19 @@ url = {https://www.sciencedirect.com/science/article/pii/S2214804326000509},
 author = {Daniel Martinez-Felip and Steven G.M. Schilizzi and Chi Nguyen},
 keywords = {Social norms, Normative expectations, Normative change, Laboratory experiments, Collective action problems},
 abstract = {Social norms, understood as shared expectations of appropriate behaviour, can help resolve collective action problems by making salient collectively beneficial equilibria. However, achieving long-lasting behaviour of this type remains challenging, partly because how different social contexts shape individuals’ normative expectations is not well understood. This study uses a controlled laboratory experiment to collect panel data on how individuals’ normative expectations regarding public good (PG) contributions evolve across two sequential social contexts. Using the Krupka and Weber’s (2013) method, we elicited expectations at three points: before a repeated PG game, after it, and after a subsequent PG game in which group members can convey a normative signal through a social exclusion mechanism. Participants first experienced declining contributions in the Baseline PG game, followed by higher contributions when the exclusion mechanism was introduced. After the initial decline, participants’ norm profiles in uncooperative scenarios clustered around lower contributions. Conversely, after experiencing higher contributions under the exclusion mechanism—which provided a cooperative normative signal—normative expectations shifted towards favouring greater contributions. This effect was strongest among participants who initially perceived loose norms. Our findings highlight heterogeneity in how norms are perceived and change, offering experimental evidence on the factors that drive beneficial normative change.}
-}">Cite</button>
+}">BibTeX</button>
                     </div>
                     <div class="abstract-body" id="abstract-1">
                         Social norms, understood as shared expectations of appropriate behaviour, can help resolve collective action problems by making salient collectively beneficial equilibria. However, achieving long-lasting behaviour of this type remains challenging, partly because how different social contexts shape individuals' normative expectations is not well understood. This study uses a controlled laboratory experiment to collect panel data on how individuals' normative expectations regarding public good (PG) contributions evolve across two sequential social contexts. Using Krupka and Weber's (2013) method, we elicited expectations at three points: before a repeated PG game, after it, and after a subsequent PG game in which group members can convey a normative signal through a social exclusion mechanism. Participants first experienced declining contributions in the Baseline PG game, followed by higher contributions when the exclusion mechanism was introduced. After the initial decline, participants' norm profiles in uncooperative scenarios clustered around lower contributions. Conversely, after experiencing higher contributions under the exclusion mechanism—which provided a cooperative normative signal—normative expectations shifted towards favouring greater contributions. This effect was strongest among participants who initially perceived loose norms. Our findings highlight heterogeneity in how norms are perceived and change, offering experimental evidence on the factors that drive beneficial normative change.
+                        <div class="paper-keywords">
+                            <span class="keyword-tag">social norms</span>
+                            <span class="keyword-tag">normative expectations</span>
+                            <span class="keyword-tag">normative change</span>
+                            <span class="keyword-tag">laboratory experiments</span>
+                            <span class="keyword-tag">collective-action problems</span>
+                        </div>
                     </div>
-                    <div class="paper-keywords">
-                        <span class="keyword-tag">social norms</span>
-                        <span class="keyword-tag">normative expectations</span>
-                        <span class="keyword-tag">normative change</span>
-                        <span class="keyword-tag">laboratory experiments</span>
-                        <span class="keyword-tag">collective-action problems</span>
-                    </div>
-                </div>
+                </article>
             </div>
 
             <!-- ── Under Review ──────────────────────────────────── -->
@@ -316,30 +313,17 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
                     <h2>Under Review</h2>
                 </div>
 
-                <div class="paper-entry">
+                <article class="paper-entry" id="paper-social-exclusion">
                     <p>
                         <strong class="paper-title">From disapproval to social exclusion: the endogenous formation of non-financial incentives for collectively beneficial behaviours</strong>
                         <em class="paper-authors">with Steven G.M. Schilizzi, Chi Nguyen, and David J. Pannell</em>
                     </p>
                     <div class="paper-meta">
-                        <span class="paper-meta-item">Submitted 2026</span>
-                    </div>
-                    <div class="paper-presentations">
-                        <span class="paper-presentations-label">Presented at:</span> <a class="pres-ref" href="conferences.html#been-2025" title="14th Behavioural and Experimental Economics Network (BEEN) Meeting · Cagliari, Italy · Sep 2025" aria-label="Presentation 1: 14th Behavioural and Experimental Economics Network (BEEN) Meeting · Cagliari, Italy · Sep 2025">1</a> <a class="pres-ref" href="conferences.html#uji-seminar-2025" title="Department of Economics Seminar, Universitat Jaume I · Castellón, Spain · Oct 2025" aria-label="Presentation 2: Department of Economics Seminar, Universitat Jaume I · Castellón, Spain · Oct 2025">2</a> <a class="pres-ref" href="conferences.html#aares-2026" title="70th AARES Annual Conference · Adelaide, Australia · Feb 2026" aria-label="Presentation 3: 70th AARES Annual Conference · Adelaide, Australia · Feb 2026">3</a>
-                    </div>
-                    <div class="paper-pipeline">
-                        <div class="pipeline-step"><span class="pipeline-stage done">Draft</span></div>
-                        <div class="pipeline-connector"></div>
-                        <div class="pipeline-step"><span class="pipeline-stage done">Submitted</span></div>
-                        <div class="pipeline-connector"></div>
-                        <div class="pipeline-step"><span class="pipeline-stage active">Under Review</span></div>
-                        <div class="pipeline-connector"></div>
-                        <div class="pipeline-step"><span class="pipeline-stage">Accepted</span></div>
-                        <div class="pipeline-connector"></div>
-                        <div class="pipeline-step"><span class="pipeline-stage">Published</span></div>
+                        <span class="paper-meta-item paper-status">Submitted 2026</span>
+                        <span class="paper-meta-item">Presented at <a class="pres-ref" href="conferences.html#been-2025" title="#4 · 14th Behavioural and Experimental Economics Network (BEEN) Meeting · Cagliari, Italy · Sep 2025" aria-label="Talk 4: 14th Behavioural and Experimental Economics Network (BEEN) Meeting · Cagliari, Italy · Sep 2025">#4</a> <a class="pres-ref" href="conferences.html#uji-seminar-2025" title="#5 · Department of Economics Seminar, Universitat Jaume I · Castellón, Spain · Oct 2025" aria-label="Talk 5: Department of Economics Seminar, Universitat Jaume I · Castellón, Spain · Oct 2025">#5</a> <a class="pres-ref" href="conferences.html#aares-2026" title="#6 · AARES Annual Conference · Adelaide, Australia · Feb 2026" aria-label="Talk 6: AARES Annual Conference · Adelaide, Australia · Feb 2026">#6</a></span>
                     </div>
                     <div class="paper-actions">
-                        <a class="preprint-button" href="https://doi.org/10.2139/ssrn.6865317">Preprint</a>
+                        <a class="preprint-button" href="https://doi.org/10.2139/ssrn.6865317" target="_blank" rel="noopener">Preprint</a>
                         <a class="replication-button" href="https://osf.io/v4q9b/files/osfstorage" target="_blank" rel="noopener">Replication</a>
                         <button class="abstract-toggle" data-abstract-toggle="abstract-2" type="button">
                             Abstract <span class="toggle-icon">▾</span>
@@ -351,19 +335,19 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
   howpublished = {SocArXiv preprint},
   doi          = {10.31235/osf.io/j7usg\_v1},
   url          = {https://doi.org/10.31235/osf.io/j7usg\_v1}
-}">Cite</button>
+}">BibTeX</button>
                     </div>
                     <div class="abstract-body" id="abstract-2">
                         In analysing potential policy responses to improve outcomes in collective-action problems, economists often focus on financial disincentives to reduce the expected gains from free-riding and thereby promote within-group cooperation. In this study, we investigate the potential for groups to develop non-financial disincentives to free riding, thereby promoting convergence towards collectively beneficial actions. Using a within-subjects laboratory experiment, participants play two multi-period public goods games sequentially: without and then with non-financial incentives activated by allowing for the endogenous formation of a social exclusion mechanism. Participants can choose to bear a personal cost to allow them to assign exclusion tickets to other participants whose contributions to the public good they judge negatively. The member(s) who accumulate the most tickets are excluded from a group activity that involves no monetary payoffs and is not linked to the main game. We show that the threat of exclusion, and later the experience of it, acts as a non-financial social disincentive to free ride. Lower contributors receive more exclusion tickets, and the presence of the exclusion mechanism reverses the typical decline in contributions. Moreover, experiencing exclusion strengthens the effectiveness of the subsequent exclusion threat. Willingness to incur personal costs to assign exclusion tickets increases over time. This pattern is mainly driven by normative expectations, particularly among individuals who perceive low tolerance for deviation as group contributions become more dispersed. In the absence of financial disincentives, these patterns show how non-financial incentives, shaped by more cooperative normative expectations, can foster group coordination and higher public-good contributions.
+                        <div class="paper-keywords">
+                            <span class="keyword-tag">non-financial incentives</span>
+                            <span class="keyword-tag">social dilemmas</span>
+                            <span class="keyword-tag">public-goods game</span>
+                            <span class="keyword-tag">social exclusion</span>
+                            <span class="keyword-tag">laboratory experiments</span>
+                        </div>
                     </div>
-                    <div class="paper-keywords">
-                        <span class="keyword-tag">non-financial incentives</span>
-                        <span class="keyword-tag">social dilemmas</span>
-                        <span class="keyword-tag">public-goods game</span>
-                        <span class="keyword-tag">social exclusion</span>
-                        <span class="keyword-tag">laboratory experiments</span>
-                    </div>
-                </div>
+                </article>
             </div>
 
             <!-- ── Work in Progress ──────────────────────────────── -->
@@ -372,16 +356,16 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
                     <h2>Work in Progress</h2>
                 </div>
 
-                <div class="paper-entry">
+                <article class="paper-entry">
                     <p>
                         <strong class="paper-title">Visible but irrelevant? Polarisation, reference groups, and cooperation</strong>
                     </p>
                     <div class="paper-meta">
                         <span class="paper-meta-item">Early stage</span>
                     </div>
-                </div>
+                </article>
 
-                <div class="paper-entry">
+                <article class="paper-entry">
                     <p>
                         <strong class="paper-title">How can endogenous solution mechanisms be effective for reducing harmful environmental impacts from inappropriate economic incentives?</strong>
                         <em class="paper-authors">with Steven G.M. Schilizzi</em>
@@ -389,9 +373,9 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
                     <div class="paper-meta">
                         <span class="paper-meta-item">In preparation</span>
                     </div>
-                </div>
+                </article>
 
-                <div class="paper-entry">
+                <article class="paper-entry">
                     <p>
                         <strong class="paper-title">Economic experiments and agent-based models: beyond just complementarities</strong>
                         <em class="paper-authors">with Steven G.M. Schilizzi and Chi Nguyen</em>
@@ -399,7 +383,7 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
                     <div class="paper-meta">
                         <span class="paper-meta-item">In preparation</span>
                     </div>
-                </div>
+                </article>
 
             </div>
 
@@ -409,7 +393,7 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
                     <h2>PhD Thesis</h2>
                 </div>
 
-                <div class="paper-entry">
+                <article class="paper-entry" id="phd-thesis">
                     <p>
                         <strong class="paper-title"><a href="https://doi.org/10.26182/nr7e-j345" target="_blank" rel="noopener">The interaction of non-financial incentives and normative expectations in the dynamics of cooperative behaviour</a></strong>
                         <em class="paper-authors">Doctoral Thesis · Centre for Environmental Economics and Policy, Department of Agriculture and Resource Economics, The University of Western Australia</em>
@@ -420,6 +404,7 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
                     </div>
                     <div class="paper-actions">
                         <a class="preprint-button" href="https://research-repository.uwa.edu.au/en/publications/the-interaction-of-non-financial-incentives-and-normative-expecta/" target="_blank" rel="noopener">UWA Repository</a>
+                        <a class="preprint-button" href="https://drive.google.com/file/d/1JQnQrwjociHyd4RyVjcxcjJ1sLwfFOoq/view?usp=drivesdk" data-modal-trigger data-modal-src="https://drive.google.com/file/d/1JQnQrwjociHyd4RyVjcxcjJ1sLwfFOoq/preview" data-modal-title="PhD Thesis Summary">Thesis Summary</a>
                         <button class="abstract-toggle" data-abstract-toggle="abstract-thesis" type="button">
                             Abstract <span class="toggle-icon">▾</span>
                         </button>
@@ -427,7 +412,7 @@ abstract = {Social norms, understood as shared expectations of appropriate behav
                     <div class="abstract-body" id="abstract-thesis">
                         Communities face collective-action problems where free-riding undermines cooperation. This thesis asks how cooperation can emerge, stabilise, and self-sustain without financial incentives, focusing on normative expectations and non-financial social mechanisms. Combining laboratory experiments and agent-based modelling, it shows that normative expectations are not fixed but respond dynamically to experienced group behaviour. Non-financial incentives, activated through a social-exclusion mechanism, reverse declining contributions, with enforcement driven by cooperative normative expectations. Heterogeneity in perceived norm strength shapes how individuals update expectations and enforce norms, and can be key to triggering cooperative tipping points. Together, the findings show that non-financial incentives can sustain norm-consistent cooperation.
                     </div>
-                </div>
+                </article>
             </div>
 
         </main>
