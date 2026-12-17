@@ -23,7 +23,7 @@
     var SITE_UPDATED = 'December 2026';
 
     /* Fallback document shown by triggers that don't name their own. */
-    var CV_SRC = 'https://drive.google.com/file/d/1kkBXlPWw7fP7WqRtiiAlXHvcyDDM0kmU/preview';
+    var CV_SRC = 'https://drive.google.com/file/d/1KO7xvndtNd1a2OiTh8_wX5kNMElxdyVR/preview';
     var CV_TITLE = 'Curriculum Vitae';
 
     var root = document.documentElement;
